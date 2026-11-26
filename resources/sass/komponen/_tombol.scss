@@ -103,6 +103,11 @@
     &:hover { background: $latar-halaman; color: $teks; }
   }
 
+  // Tombol ikon bulat: alat di top bar (bantuan, lonceng)
+  &--bulat {
+    border-radius: 50%;
+  }
+
   // Tombol besar: bilah simpan di HP (52px, radius 14px)
   &--besar {
     height: 52px;

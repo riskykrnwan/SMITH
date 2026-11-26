@@ -1,4 +1,4 @@
-@props(['judul' => null])
+@props(['judul' => null, 'kepala' => null])
 <!DOCTYPE html>
 <html lang="id">
     <head>
@@ -7,6 +7,9 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>{{ $judul ? $judul.' | SMITH' : 'SMITH' }}</title>
+        <link rel="icon" href="{{ asset('aset/logo-smith.svg') }}" type="image/svg+xml">
+
+        {{ $kepala }}
 
         @vite(['resources/sass/app.scss', 'resources/js/app.js'])
     </head>

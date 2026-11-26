@@ -8,7 +8,8 @@ Sumber: logo kelompok (hijau, kuning, krem) dan desain di `screenshot/`. Semua n
 |---|---|---|
 | Hijau | `#2F6B45` | Tombol utama, menu aktif (teks/ikon), tautan teks ("Riwayat", "Ubah"), batang grafik hari ini |
 | Hijau tua | `#23472F` | Tombol gelap (Unduh rekap, Buat pesan ke pemasok), kartu "Masa uji coba", teks logo |
-| Kuning | `#F2B63F` | Penanda jumlah di kartu barang, langkah aktif stepper, tombol di kartu paket utama, avatar |
+| Kuning | `#F2B63F` | Penanda jumlah di kartu barang, langkah aktif stepper, tombol di kartu paket utama |
+| Kuning muda (avatar) | `#FBE3A6` | Lingkaran avatar berinisial di top bar dan laci (teks hijau tua) |
 | Krem | `#FCF5E9` | Latar gambar barang, latar panel kiri halaman masuk |
 | Daun | `#CFE0D0` | Batang grafik hari lain |
 | Latar halaman | `#F3F5F1` | Panel isi, latar input pencarian, header tabel |

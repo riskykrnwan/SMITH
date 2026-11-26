@@ -13,4 +13,7 @@ import '@phosphor-icons/web/regular';
 // Perilaku Bootstrap (collapse, offcanvas, modal, dropdown).
 import * as bootstrap from 'bootstrap';
 
+// Kerangka aplikasi (sidebar, laci, Ctrl K). Memakai window.bootstrap hanya di dalam event.
+import './kerangka';
+
 window.bootstrap = bootstrap;

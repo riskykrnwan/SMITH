@@ -1,0 +1,664 @@
+// Kerangka aplikasi (x-app-shell): sidebar, rel, top bar, panel isi, laci, menu tarik.
+// Nilai dari docs/desain/layar/00-kerangka.md dan sumber-canvas/App.src.html.
+// Breakpoint Bootstrap: md = tablet (700px), lg = laptop (1180px).
+
+// Lewati ke isi (terlihat hanya saat fokus keyboard)
+.s-lewati {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1100;
+  padding: 10px 16px;
+  border-radius: $radius-tombol;
+  background: $hijau;
+  color: $kartu;
+  font-weight: 700;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+    color: $kartu;
+  }
+}
+
+.s-app {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: $kartu;
+
+  &__kanan {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+}
+
+// Logo: gambar + teks SMITH
+.s-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: $target-sentuh;
+  border-radius: $radius-tombol;
+  color: $hijau-tua;
+  text-decoration: none;
+
+  &:hover {
+    color: $hijau-tua;
+    text-decoration: none;
+  }
+
+  &__gambar {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  &__teks {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    line-height: 1;
+    color: $hijau-tua;
+  }
+}
+
+// ---------------------------------------------------------------- Sidebar
+.s-samping {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  width: 264px;
+  height: 100%;
+  padding: 20px 16px 16px;
+  overflow: hidden;
+  background: $kartu;
+  transition: width .22s ease-in-out, padding .22s ease-in-out;
+
+  @include media-breakpoint-down(md) {
+    display: none;
+  }
+
+  &__kepala {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    height: $target-sentuh;
+  }
+
+  &__tombol {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid $garis-halus;
+    border-radius: $radius-tombol-ikon-kecil;
+    background: $kartu;
+    color: $teks-sekunder;
+    font-size: 16px;
+    cursor: pointer;
+
+    // Target sentuh 44px tanpa mengubah ukuran yang terlihat.
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+    }
+
+    &:hover {
+      background: $latar-halaman;
+      color: $teks;
+    }
+  }
+
+  &__lebarkan {
+    display: none;
+    margin: 12px auto 0;
+  }
+
+  // Tombol ciut hanya untuk laptop.
+  &__ciutkan {
+    @include media-breakpoint-down(lg) {
+      display: none;
+    }
+  }
+
+  // Area gulir dilebarkan sampai tepi sidebar supaya garis penanda (left: -16px) tidak terpotong.
+  &__nav {
+    flex: 1;
+    min-height: 0;
+    margin: 0 -16px;
+    padding: 16px 16px 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
+
+// ---------------------------------------------------------------- Item menu
+.s-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  &--laci {
+    gap: 4px;
+  }
+
+  &__judul {
+    padding: 0 12px 6px;
+    color: $teks-sekunder;
+    font-size: 14px;
+    font-weight: 600;
+
+    &--lanjut {
+      padding: 14px 12px 4px;
+
+      .s-nav--laci & {
+        padding: 18px 12px 6px;
+      }
+    }
+  }
+
+  &__pemisah {
+    display: none;
+    height: 1px;
+    margin: 10px 8px;
+    background: $garis-halus;
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 12px;
+    min-height: $target-sentuh;
+    padding: 0 12px;
+    border-radius: $radius-tombol;
+    color: $teks-tengah;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+
+    &:hover {
+      background: $latar-halaman;
+      color: $teks;
+      text-decoration: none;
+    }
+
+    &.is-aktif {
+      background: $ok-latar;
+      color: $ok-teks;
+      font-weight: 700;
+    }
+  }
+
+  &__ikon {
+    font-size: 22px;
+  }
+
+  &__label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // Garis hijau 4px di tepi kiri sidebar untuk item aktif (laptop, sidebar lebar).
+  &__penanda {
+    display: none;
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: -16px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: $hijau;
+  }
+}
+
+@include media-breakpoint-up(lg) {
+  .s-samping .s-nav__item.is-aktif .s-nav__penanda {
+    display: block;
+  }
+}
+
+// ---------------------------------------------------------------- Rel ikon 88px
+// Tablet selalu, laptop saat diciutkan. Nama item tetap ada di aria-label dan title.
+@mixin samping-rel {
+  width: 88px;
+  padding: 20px 12px 16px;
+
+  .s-samping__kepala {
+    justify-content: center;
+  }
+
+  .s-logo__teks,
+  .s-samping__ciutkan,
+  .s-nav__judul,
+  .s-nav__label,
+  .s-nav__penanda,
+  .s-promo {
+    display: none !important;
+  }
+
+  .s-nav__pemisah {
+    display: block;
+  }
+
+  .s-nav__item {
+    justify-content: center;
+    width: 48px;
+    min-height: 46px;
+    margin: 0 auto;
+    padding: 0;
+    gap: 0;
+  }
+
+  .s-nav__lencana {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: $kuning;
+    color: $teks;
+    font-size: 12px;
+    font-weight: 800;
+  }
+}
+
+@include media-breakpoint-between(md, lg) {
+  .s-samping {
+    @include samping-rel;
+  }
+}
+
+@include media-breakpoint-up(lg) {
+  .menu-ciut .s-samping {
+    @include samping-rel;
+
+    .s-samping__lebarkan {
+      display: flex;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Kartu "Masa uji coba"
+.s-promo {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 14px;
+  overflow: hidden;
+  border-radius: $radius-kartu;
+  background: $hijau;
+  color: $kartu;
+
+  &__kepala {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__logo {
+    display: block;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    padding: 3px;
+    border-radius: $radius-tombol-ikon-kecil;
+    background: $krem;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__judul {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  &__teks {
+    color: $daun;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  &__tombol.s-btn--secondary {
+    border-color: transparent;
+    color: $hijau-tua;
+
+    &:focus-visible {
+      outline-color: $kartu;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Top bar
+.s-topbar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  height: 76px;
+  padding: 0 24px 0 8px;
+
+  @include media-breakpoint-down(md) {
+    height: 64px;
+    padding: 0 12px;
+  }
+
+  .s-btn--icon {
+    color: $teks;
+  }
+
+  &__logo {
+    flex: 1;
+    gap: 8px;
+
+    .s-logo__teks {
+      font-size: 18px;
+    }
+  }
+
+  &__jarak {
+    flex: 1;
+  }
+}
+
+.s-cari {
+  flex: 1 1 420px;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 420px;
+  height: $tinggi-kontrol;
+  margin: 0;
+  padding: 0 8px 0 14px;
+  border-radius: $radius-tombol-besar;
+  background: $latar-halaman;
+  color: $teks-sekunder;
+  font-size: 18px;
+  cursor: text;
+
+  &:focus-within {
+    outline: 2px solid $hijau;
+    outline-offset: 2px;
+  }
+
+  &__isian {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: $teks;
+    font-family: inherit;
+    font-size: 15px;
+
+    &::placeholder {
+      color: $teks-sekunder;
+      opacity: 1;
+    }
+
+    &:focus,
+    &:focus-visible {
+      outline: 0;
+    }
+  }
+
+  &__pintas {
+    flex-shrink: 0;
+    padding: 2px 8px;
+    border: 1px solid $garis-halus;
+    border-radius: 8px;
+    background: $kartu;
+    color: $teks-sekunder;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+.s-lonceng {
+  position: relative;
+
+  &__titik {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    width: 9px;
+    height: 9px;
+    border: 2px solid $kartu;
+    border-radius: 50%;
+    background: $kuning;
+  }
+}
+
+.s-avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: $kuning-muda;
+  color: $hijau-tua;
+  font-size: 16px;
+  font-weight: 800;
+
+  &--kecil {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.s-akun {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  min-height: $target-sentuh;
+  padding: 0 0 0 4px;
+  border: 0;
+  border-radius: $radius-tombol;
+  background: transparent;
+  color: $teks;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &__nama {
+    flex-direction: column;
+    line-height: 1.3;
+
+    strong {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    span {
+      color: $teks-sekunder;
+      font-size: 14px;
+    }
+  }
+
+  &__panah {
+    color: $teks-sekunder;
+    font-size: 16px;
+  }
+}
+
+// ---------------------------------------------------------------- Menu tarik (akun, pemberitahuan)
+.s-tarik {
+  min-width: 240px;
+  padding: 8px;
+  border: 1px solid $garis-halus;
+  border-radius: $radius-tombol-besar;
+  box-shadow: $bayangan-dropdown;
+
+  &__kepala,
+  &__kosong {
+    margin: 0;
+    padding: 6px 12px;
+    color: $teks-sekunder;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &__kosong {
+    font-weight: 500;
+  }
+
+  &__akun {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 6px;
+    padding: 6px 12px 12px;
+    border-bottom: 1px solid $garis-sangat-halus;
+    line-height: 1.35;
+
+    span {
+      color: $teks-sekunder;
+      font-size: 14px;
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: $target-sentuh;
+    padding: 0 12px;
+    border-radius: $radius-tombol-ikon-kecil;
+    font-size: 15px;
+    font-weight: 600;
+
+    i {
+      color: $hijau;
+      font-size: 20px;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Panel isi
+.s-panel {
+  flex: 1;
+  min-height: 0;
+  margin: 0 16px 16px 0;
+  overflow-y: auto;
+  border-radius: $radius-panel;
+  background: $latar-halaman;
+
+  @include media-breakpoint-down(md) {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  &:focus {
+    outline: 0;
+  }
+
+  &__isi {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 32px 40px;
+
+    @include media-breakpoint-down(lg) {
+      padding: 24px 24px 36px;
+    }
+
+    @include media-breakpoint-down(md) {
+      padding: 20px 16px 28px;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Laci (HP dan tablet)
+.s-laci.offcanvas {
+  --bs-offcanvas-width: 292px;
+  max-width: 86%;
+  padding: 20px 16px 16px;
+  border-radius: 0 20px 20px 0;
+  box-shadow: $bayangan-dropdown;
+}
+
+.s-laci {
+  &__kepala {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 10px;
+    height: $target-sentuh;
+
+    .s-logo__teks {
+      flex: 1;
+    }
+  }
+
+  &__nav {
+    flex: 1;
+    min-height: 0;
+    padding-top: 20px;
+    overflow-y: auto;
+  }
+
+  &__dasar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid $garis-halus;
+  }
+
+  &__akun {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  &__nama {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+
+    strong {
+      font-weight: 700;
+    }
+
+    span {
+      color: $teks-sekunder;
+      font-size: 14px;
+    }
+  }
+
+  &__keluar {
+    height: $target-sentuh;
+  }
+}

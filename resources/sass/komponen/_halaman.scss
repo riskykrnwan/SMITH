@@ -1,0 +1,78 @@
+// Kepala halaman (x-page-head) dan kartu (x-card).
+
+.s-kepala-halaman {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  &__teks {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__judul {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+
+    @include media-breakpoint-down(md) {
+      font-size: 24px;
+    }
+  }
+
+  &__sub {
+    margin: 0;
+    color: $teks-sekunder;
+    font-size: 15px;
+  }
+
+  // Aksi halaman tampil di laptop dan tablet. Di HP aksi pindah ke isi atau bilah bawah.
+  &__aksi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    @include media-breakpoint-down(md) {
+      display: none;
+    }
+  }
+}
+
+// Tombol kembali: teks hijau. Tinggi sentuh 44px, posisi terlihat sama dengan desain (36px).
+.s-kembali {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 4px;
+  min-height: $target-sentuh;
+  margin: -4px 0;
+  color: $hijau;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+
+  i {
+    font-size: 18px;
+  }
+
+  &:hover {
+    color: $hijau-tua;
+  }
+}
+
+.s-kartu {
+  padding: 20px;
+  border-radius: $radius-kartu;
+  background: $kartu;
+
+  &--besar {
+    padding: 24px;
+  }
+}

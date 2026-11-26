@@ -6,6 +6,8 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -24,6 +26,18 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(fn (Request $request) => $request->user()->halamanAwal());
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Penolakan dari Policy (403) dicatat seperti penolakan peran (keamanan.md: "Percobaan ini tercatat.").
+        $exceptions->render(function (AccessDeniedHttpException $e, Request $request) {
+            Log::warning('Akses ditolak', [
+                'pengguna_id' => $request->user()?->id,
+                'rute' => $request->route()?->getName(),
+                'alasan' => $e->getMessage(),
+                'ip' => $request->ip(),
+            ]);
+
+            return null;
+        });
+
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

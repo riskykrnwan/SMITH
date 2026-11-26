@@ -3,7 +3,8 @@
         'Warna utama' => [
             ['Hijau', '#2F6B45', 'Tombol utama, menu aktif, tautan'],
             ['Hijau tua', '#23472F', 'Tombol gelap, teks logo'],
-            ['Kuning', '#F2B63F', 'Penanda jumlah, avatar'],
+            ['Kuning', '#F2B63F', 'Penanda jumlah, stepper'],
+            ['Kuning muda', '#FBE3A6', 'Avatar'],
             ['Krem', '#FCF5E9', 'Latar gambar barang'],
             ['Daun', '#CFE0D0', 'Batang grafik hari lain'],
         ],

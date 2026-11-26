@@ -1,0 +1,139 @@
+<?php
+
+namespace App\Support;
+
+use App\Models\Barang;
+use App\Models\Pengguna;
+use App\Models\Pesanan;
+use Illuminate\Support\Facades\Route;
+
+/**
+ * Isi menu per peran (docs/desain/layar/00-kerangka.md "Isi menu") dan nama layar per rute.
+ *
+ * Pemilik: grup Harian dan Kelola toko. Pekerja: Catat jual, Pesanan online, Sisa stok, Catatan toko,
+ * tanpa judul grup dan tanpa lencana stok. Menu hanya tampilan; rute tetap dijaga middleware peran.
+ */
+class Menu
+{
+    /**
+     * kunci => [label, rute, ikon Phosphor duotone, pola rute aktif]
+     */
+    private const ITEM = [
+        'beranda' => ['Beranda', 'beranda', 'squares-four', ['beranda']],
+        'jual' => ['Catat jual', 'jual', 'receipt', ['jual']],
+        'pesanan' => ['Pesanan online', 'pesanan.index', 'shopping-bag', ['pesanan.*']],
+        'stok' => ['Sisa stok', 'stok.index', 'package', ['stok.*']],
+        'barang-masuk' => ['Barang masuk', 'barang-masuk', 'tray-arrow-down', ['barang-masuk']],
+        'pesan-pemasok' => ['Pesan ke pemasok', 'pesan-pemasok', 'chat-circle-text', ['pesan-pemasok']],
+        'rekap' => ['Rekap harian', 'rekap', 'chart-bar', ['rekap']],
+        'barang' => ['Data barang', 'barang.index', 'tag', ['barang.*']],
+        'catatan' => ['Catatan toko', 'catatan.index', 'book-open-text', ['catatan.*']],
+        'penyesuaian' => ['Retur dan penyesuaian', 'penyesuaian', 'arrow-counter-clockwise', ['penyesuaian']],
+        'pemasok' => ['Pemasok', 'pemasok', 'truck', ['pemasok']],
+        'pengaturan' => ['Pengaturan', 'pengaturan', 'gear-six', ['pengaturan']],
+    ];
+
+    /** Nama layar untuk rute yang bukan item menu (dipakai halaman 403). */
+    private const NAMA_LAYAR = [
+        'pesanan.show' => 'Detail pesanan',
+        'stok.riwayat' => 'Riwayat',
+        'barang.create' => 'Tambah barang',
+        'barang.edit' => 'Ubah barang',
+        'catatan.create' => 'Tulis catatan',
+        'catatan.edit' => 'Ubah catatan',
+        'catatan.show' => 'Catatan toko',
+    ];
+
+    private ?array $lencana = null;
+
+    public function __construct(private readonly Pengguna $pengguna)
+    {
+    }
+
+    /**
+     * @return array<int, array{judul: ?string, item: array<int, array<string, mixed>>}>
+     */
+    public function grup(): array
+    {
+        if ($this->pengguna->adalahPekerja()) {
+            return [['judul' => null, 'item' => $this->susun(['jual', 'pesanan', 'stok', 'catatan'])]];
+        }
+
+        return [
+            ['judul' => 'Harian', 'item' => $this->susun(['beranda', 'jual', 'pesanan', 'stok', 'barang-masuk', 'pesan-pemasok', 'rekap'])],
+            ['judul' => 'Kelola toko', 'item' => $this->susun(['barang', 'catatan', 'penyesuaian', 'pemasok', 'pengaturan'])],
+        ];
+    }
+
+    /** Jumlah untuk lonceng: perlu dipesan (pemilik) dan pesanan baru. */
+    public function pemberitahuan(): array
+    {
+        $lencana = $this->lencana();
+        $daftar = [];
+
+        if ($lencana['pesanan'] > 0) {
+            $daftar[] = ['teks' => "{$lencana['pesanan']} pesanan online baru", 'url' => route('pesanan.index'), 'ikon' => 'shopping-bag'];
+        }
+        if ($lencana['stok'] > 0) {
+            $daftar[] = ['teks' => "{$lencana['stok']} barang perlu dipesan", 'url' => route('stok.index'), 'ikon' => 'package'];
+        }
+
+        return $daftar;
+    }
+
+    public static function namaLayar(?string $rute): ?string
+    {
+        if ($rute === null) {
+            return null;
+        }
+
+        foreach (self::ITEM as [$label, $ruteItem]) {
+            if ($ruteItem === $rute) {
+                return $label;
+            }
+        }
+
+        return self::NAMA_LAYAR[$rute] ?? null;
+    }
+
+    /** @param  array<int, string>  $kunci */
+    private function susun(array $kunci): array
+    {
+        $lencana = $this->lencana();
+
+        return array_map(function (string $k) use ($lencana) {
+            [$label, $rute, $ikon, $pola] = self::ITEM[$k];
+            $jumlah = $lencana[$k] ?? 0;
+
+            return [
+                'kunci' => $k,
+                'label' => $label,
+                'url' => route($rute),
+                'ikon' => $ikon,
+                'aktif' => request()->routeIs(...$pola),
+                'lencana' => $jumlah > 0 ? $jumlah : null,
+                'aria' => match (true) {
+                    $jumlah > 0 && $k === 'stok' => "{$label}, {$jumlah} perlu dipesan",
+                    $jumlah > 0 && $k === 'pesanan' => "{$label}, {$jumlah} pesanan baru",
+                    default => $label,
+                },
+            ];
+        }, $kunci);
+    }
+
+    /**
+     * Lencana menu. Sisa stok (hanya pemilik): barang yang perlu dipesan, yaitu sisa kurang dari batas pesan
+     * atau habis. Pesanan online: pesanan berstatus Baru. Query memakai global scope toko.
+     *
+     * @return array{stok: int, pesanan: int}
+     */
+    private function lencana(): array
+    {
+        return $this->lencana ??= [
+            'stok' => $this->pengguna->adalahPemilik()
+                ? Barang::where(fn ($q) => $q->whereRaw('stok_jual < batas_pesan * isi_per_satuan_beli')->orWhere('stok_jual', '<=', 0))->count()
+                : 0,
+            'pesanan' => Route::has('pesanan.index') ? Pesanan::where('status', Pesanan::BARU)->count() : 0,
+        ];
+    }
+}

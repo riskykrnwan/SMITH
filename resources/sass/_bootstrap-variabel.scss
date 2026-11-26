@@ -185,6 +185,11 @@ $form-feedback-valid-color: $hijau;
 $form-feedback-invalid-color: $bad-teks;
 $form-feedback-font-size: $font-size-sm;
 
+// Permukaan melayang (dropdown, dialog, laci) berlatar kartu putih, bukan latar halaman.
+$dropdown-bg: $kartu;
+$modal-content-bg: $kartu;
+$offcanvas-bg-color: $kartu;
+
 // Dropdown
 $dropdown-border-color: $garis-halus;
 $dropdown-border-radius: $radius-tombol-besar;
