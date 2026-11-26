@@ -1,0 +1,220 @@
+// Penimpaan variabel Bootstrap 5.3 sesuai token. Dimuat setelah bootstrap/scss/functions
+// dan sebelum bootstrap/scss/variables. Tujuannya: tidak ada warna atau bentuk bawaan Bootstrap
+// yang terlihat, termasuk lewat variabel CSS --bs-*.
+
+// Warna dasar. Semua diarahkan ke token supaya biru #0d6efd dan kawan-kawannya tidak pernah muncul.
+$blue: $hijau;
+$indigo: $hijau-tua;
+$purple: $hijau-tua;
+$pink: $bad-teks;
+$red: $bad-teks;
+$orange: $warn-teks;
+$yellow: $kuning;
+$green: $hijau;
+$teal: $hijau;
+$cyan: $hijau;
+
+$white: $kartu;
+$black: $teks;
+$gray-100: $latar-halaman;
+$gray-200: $garis-sangat-halus;
+$gray-300: $garis-halus;
+$gray-400: $tepi-netral;
+$gray-500: $tepi-input;
+$gray-600: $teks-sekunder;
+$gray-700: $teks-tengah;
+$gray-800: $teks;
+$gray-900: $teks;
+
+$primary: $hijau;
+$secondary: $teks-sekunder;
+$success: $hijau;
+$info: $hijau-tua;
+$warning: $kuning;
+$danger: $bad-teks;
+$light: $latar-halaman;
+$dark: $hijau-tua;
+
+// Varian lembut dan tegas (--bs-*-bg-subtle, -border-subtle, -text-emphasis) diarahkan ke pasangan
+// warna badge di token.md, supaya Bootstrap tidak menghitung warna turunan baru.
+$primary-text-emphasis: $ok-teks;
+$primary-bg-subtle: $ok-latar;
+$primary-border-subtle: $daun;
+$success-text-emphasis: $ok-teks;
+$success-bg-subtle: $ok-latar;
+$success-border-subtle: $daun;
+$info-text-emphasis: $ok-teks;
+$info-bg-subtle: $ok-latar;
+$info-border-subtle: $daun;
+$secondary-text-emphasis: $netral-teks;
+$secondary-bg-subtle: $netral-latar;
+$secondary-border-subtle: $tepi-netral;
+$warning-text-emphasis: $warn-teks;
+$warning-bg-subtle: $warn-latar;
+$warning-border-subtle: $kuning;
+$danger-text-emphasis: $bad-teks;
+$danger-bg-subtle: $bad-latar;
+$danger-border-subtle: $bad-teks;
+$light-text-emphasis: $teks-tengah;
+$light-bg-subtle: $latar-halaman;
+$light-border-subtle: $garis-halus;
+$dark-text-emphasis: $teks;
+$dark-bg-subtle: $tepi-netral;
+$dark-border-subtle: $tepi-input;
+
+// Fitur
+$enable-dark-mode: false;
+$enable-rfs: false;
+$enable-shadows: false;
+$enable-gradients: false;
+$enable-reduced-motion: true;
+
+// Breakpoint: md = tablet (700px), lg = laptop (1180px).
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: $bp-tablet,
+  lg: $bp-laptop,
+  xl: 1400px,
+  xxl: 1600px
+);
+$container-max-widths: (
+  sm: 540px,
+  md: 668px,
+  lg: 1140px,
+  xl: 1340px,
+  xxl: 1540px
+);
+$grid-gutter-width: 20px;
+
+// Permukaan dan teks
+$body-bg: $latar-halaman;
+$body-color: $teks;
+$body-emphasis-color: $teks;
+$body-secondary-color: $teks-sekunder;
+$body-secondary-bg: $garis-sangat-halus;
+$body-tertiary-color: $teks-sekunder;
+$body-tertiary-bg: $latar-halaman;
+$headings-color: $teks;
+$link-color: $hijau;
+$link-decoration: none;
+$link-hover-color: $hijau-tua;
+$link-hover-decoration: underline;
+$component-active-color: $kartu;
+$component-active-bg: $hijau;
+$mark-bg: $warn-latar;
+$code-color: $hijau-tua;
+$hr-border-color: $garis-sangat-halus;
+$hr-opacity: 1;
+
+// Font
+$font-family-sans-serif: $font-utama;
+$font-size-root: null;
+$font-size-base: .9375rem;   // 15px
+$font-size-sm: .875rem;      // 14px
+$font-size-lg: 1.0625rem;    // 17px
+$small-font-size: .875rem;   // 14px
+$line-height-base: 1.5;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-bolder: 800;
+$headings-font-weight: 700;
+$headings-line-height: 1.25;
+$headings-margin-bottom: 0;
+$h1-font-size: 1.75rem;      // 28px (HP 24px, lihat _dasar.scss)
+$h2-font-size: 1.0625rem;    // 17px, judul kartu
+$h3-font-size: .9375rem;
+$h4-font-size: .9375rem;
+$h5-font-size: .9375rem;
+$h6-font-size: .9375rem;
+
+// Tepi dan radius
+$border-color: $garis-halus;
+$border-color-translucent: $garis-halus;
+$border-radius: $radius-tombol;            // 12px: tombol, input, select
+$border-radius-sm: $radius-tombol-ikon-kecil; // 10px
+$border-radius-lg: $radius-kartu;          // 20px: kartu
+$border-radius-xl: $radius-panel;          // 24px: panel isi, dialog
+$border-radius-xxl: $radius-panel;
+$border-radius-pill: $radius-pil;
+
+// Bayangan (hampir tanpa bayangan)
+$box-shadow-sm: $bayangan-stepper;
+$box-shadow: $bayangan-tooltip;
+$box-shadow-lg: $bayangan-dialog;
+$box-shadow-inset: none;
+
+// Cincin fokus: 2px hijau dengan jarak 2px
+$focus-ring-width: 2px;
+$focus-ring-opacity: 1;
+$focus-ring-color: $hijau;
+$focus-ring-blur: 0;
+$focus-ring-box-shadow: 0 0 0 2px $kartu, 0 0 0 4px $hijau;
+
+// Input dan select: tinggi 46px, tepi 1px, fokus tepi 2px hijau
+$input-btn-padding-y: .625rem;
+$input-btn-padding-x: .875rem;
+$input-btn-font-size: $font-size-base;
+$input-btn-focus-width: 1px;
+$input-btn-focus-color: $hijau;
+$input-btn-focus-box-shadow: 0 0 0 1px $hijau;
+$input-height: $tinggi-kontrol;
+$input-font-weight: 500;
+$input-color: $teks;
+$input-bg: $kartu;
+$input-border-color: $tepi-input;
+$input-border-radius: $radius-tombol;
+$input-border-radius-sm: $radius-tombol;
+$input-border-radius-lg: $radius-tombol-besar;
+$input-focus-border-color: $hijau;
+$input-focus-box-shadow: 0 0 0 1px $hijau;
+$input-placeholder-color: $teks-sekunder;
+$input-disabled-bg: $latar-halaman;
+$input-disabled-border-color: $tepi-netral;
+$form-label-font-weight: 600;
+$form-label-margin-bottom: 6px;
+$form-text-color: $teks-sekunder;
+$form-text-font-size: $font-size-sm;
+$form-text-margin-top: 6px;
+$form-check-input-border: 1px solid $tepi-input;
+$form-range-thumb-active-bg: $hijau-tua;
+$form-range-track-bg: $garis-sangat-halus;
+$form-feedback-valid-color: $hijau;
+$form-feedback-invalid-color: $bad-teks;
+$form-feedback-font-size: $font-size-sm;
+
+// Dropdown
+$dropdown-border-color: $garis-halus;
+$dropdown-border-radius: $radius-tombol-besar;
+$dropdown-box-shadow: $bayangan-dropdown;
+$dropdown-link-color: $teks;
+$dropdown-link-hover-color: $teks;
+$dropdown-link-hover-bg: $latar-halaman;
+$dropdown-link-active-color: $ok-teks;
+$dropdown-link-active-bg: $ok-latar;
+
+// Dialog dan laci
+$modal-content-border-width: 0;
+$modal-content-border-radius: $radius-dialog;
+$modal-content-box-shadow-xs: $bayangan-dialog;
+$modal-content-box-shadow-sm-up: $bayangan-dialog;
+$modal-inner-padding: 24px;
+$modal-sm: 380px;
+$modal-backdrop-bg: $teks;
+$modal-backdrop-opacity: .45;
+$offcanvas-horizontal-width: 292px;
+$offcanvas-border-width: 0;
+$offcanvas-backdrop-bg: $teks;
+$offcanvas-backdrop-opacity: .45;
+
+// Tooltip
+$tooltip-bg: $teks;
+$tooltip-color: $kartu;
+$tooltip-font-size: $font-size-sm;
+$tooltip-border-radius: $radius-tombol-ikon-kecil;
+
+// Tombol tutup bawaan modal/offcanvas
+$btn-close-color: $teks;
+$btn-close-focus-shadow: $focus-ring-box-shadow;

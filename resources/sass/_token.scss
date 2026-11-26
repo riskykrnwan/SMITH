@@ -1,0 +1,66 @@
+// Token desain SMITH. Sumber: docs/desain/token.md.
+// Jangan menambah atau mengubah nilai di sini untuk menyesuaikan satu layar.
+
+// Warna utama
+$hijau: #2F6B45;
+$hijau-tua: #23472F;
+$kuning: #F2B63F;
+$krem: #FCF5E9;
+$daun: #CFE0D0;
+
+// Permukaan dan teks
+$latar-halaman: #F3F5F1;
+$kartu: #FFFFFF;
+$teks: #18241C;
+$teks-sekunder: #5C6760;
+$teks-tengah: #3E4A43;
+
+// Garis dan tepi
+$garis-halus: #E6E9E4;
+$garis-sangat-halus: #EEF0EC;
+$tepi-netral: #DDE2DC;
+$tepi-input: #8C968F;
+
+// Status (latar / teks)
+$ok-latar: #E7F0E8;
+$ok-teks: #23472F;
+$warn-latar: #FDF1DC;
+$warn-teks: #8A5300;
+$bad-latar: #FBEAE8;
+$bad-teks: #B3261E;
+$netral-latar: #F3F5F1;
+$netral-teks: #3E4A43;
+
+// Bilah kondisi stok
+$stok-aman: $hijau;
+$stok-menipis: $kuning;
+$stok-habis: #B3261E;
+
+// Font
+$font-utama: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+// Radius
+$radius-panel: 24px;
+$radius-dialog: 24px;
+$radius-kartu: 20px;
+$radius-kartu-barang: 16px;
+$radius-tombol: 12px;
+$radius-tombol-besar: 14px;
+$radius-tombol-ikon-kecil: 10px;
+$radius-ubin: 12px;
+$radius-pil: 999px;
+
+// Ukuran
+$tinggi-kontrol: 46px;
+$target-sentuh: 44px;
+
+// Bayangan
+$bayangan-stepper: 0 1px 2px rgba(24, 36, 28, .12);
+$bayangan-tooltip: 0 6px 20px rgba(24, 36, 28, .14);
+$bayangan-dropdown: 0 12px 32px rgba(24, 36, 28, .2);
+$bayangan-dialog: 0 20px 48px rgba(24, 36, 28, .25);
+$lapisan-gelap: rgba(24, 36, 28, .45);
+
+// Breakpoint: HP < 700px, tablet 700–1179px, laptop >= 1180px.
+$bp-tablet: 700px;
+$bp-laptop: 1180px;

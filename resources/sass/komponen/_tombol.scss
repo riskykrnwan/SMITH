@@ -1,0 +1,116 @@
+// Tombol (x-button). Nilai dari komponen.md dan sumber-canvas/App.src.html (btnP, btnDark, btnS, btnT).
+// Hover dan nonaktif tidak digambar di desain: hover memakai warna token yang lebih gelap, nonaktif memudar.
+
+.s-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: $tinggi-kontrol;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: $radius-tombol;
+  background: transparent;
+  color: $teks;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+
+  > .ph,
+  > .ph-bold,
+  > .ph-duotone {
+    font-size: 18px;
+    vertical-align: 0;
+  }
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $hijau;
+    outline-offset: 2px;
+  }
+
+  &:disabled,
+  &.disabled,
+  &[aria-disabled='true'] {
+    opacity: .5;
+    pointer-events: none;
+    cursor: default;
+  }
+
+  // Utama: Simpan penjualan, Tambah barang
+  &--primary {
+    background: $hijau;
+    color: $kartu;
+
+    &:hover { background: $hijau-tua; color: $kartu; }
+  }
+
+  // Gelap: Unduh rekap, Buat pesan ke pemasok
+  &--dark {
+    border-radius: $radius-tombol-besar;
+    background: $hijau-tua;
+    color: $kartu;
+
+    &:hover { background: $teks; color: $kartu; }
+  }
+
+  // Putih bertepi: Tambah baris, Impor dari Excel, Ubah
+  &--secondary {
+    border-color: $tepi-netral;
+    background: $kartu;
+    color: $teks;
+
+    &:hover { background: $latar-halaman; color: $teks; }
+  }
+
+  // Teks hijau: Riwayat, Ubah di tabel, Lihat semua.
+  // Desain memakai tinggi 38px; dinaikkan ke 44px untuk target sentuh minimal.
+  &--text {
+    height: auto;
+    min-height: $target-sentuh;
+    padding: 0 10px;
+    border-radius: $radius-tombol-ikon-kecil;
+    color: $hijau;
+
+    &:hover { background: $latar-halaman; color: $hijau-tua; }
+  }
+
+  // Tombol ikon persegi. Desain 42px; dinaikkan ke 44px untuk target sentuh minimal.
+  // Wajib diberi aria-label.
+  &--icon {
+    width: $target-sentuh;
+    height: $target-sentuh;
+    padding: 0;
+    border-color: $garis-halus;
+    background: $kartu;
+    color: $teks-tengah;
+
+    > .ph,
+    > .ph-bold,
+    > .ph-duotone {
+      font-size: 20px;
+    }
+
+    &:hover { background: $latar-halaman; color: $teks; }
+  }
+
+  // Tombol besar: bilah simpan di HP (52px, radius 14px)
+  &--besar {
+    height: 52px;
+    border-radius: $radius-tombol-besar;
+    font-size: 16px;
+  }
+
+  &--penuh {
+    width: 100%;
+  }
+}

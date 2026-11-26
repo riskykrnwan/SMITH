@@ -1,0 +1,123 @@
+// Gaya dasar di atas reboot Bootstrap.
+
+:root {
+  // Token yang juga dibutuhkan di luar Sass (SVG grafik, skrip).
+  --s-hijau: #{$hijau};
+  --s-hijau-tua: #{$hijau-tua};
+  --s-kuning: #{$kuning};
+  --s-krem: #{$krem};
+  --s-daun: #{$daun};
+  --s-latar-halaman: #{$latar-halaman};
+  --s-kartu: #{$kartu};
+  --s-teks: #{$teks};
+  --s-teks-sekunder: #{$teks-sekunder};
+  --s-garis-halus: #{$garis-halus};
+  --s-stok-aman: #{$stok-aman};
+  --s-stok-menipis: #{$stok-menipis};
+  --s-stok-habis: #{$stok-habis};
+}
+
+body {
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+// Judul halaman: 28px, HP 24px.
+h1,
+.h1 {
+  letter-spacing: -.02em;
+
+  @media (max-width: #{$bp-tablet - .02px}) {
+    font-size: 1.5rem;
+  }
+}
+
+// Skala huruf
+.teks-judul-halaman {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+
+  @media (max-width: #{$bp-tablet - .02px}) {
+    font-size: 1.5rem;
+  }
+}
+
+.teks-angka-besar,
+.teks-angka-rekap,
+.teks-total {
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.teks-angka-besar { font-size: 30px; }
+.teks-angka-rekap { font-size: 28px; }
+.teks-total { font-size: 26px; }
+
+.teks-judul-kartu {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.teks-isi { font-size: 15px; }
+.teks-label { font-size: 15px; font-weight: 600; }
+.teks-kecil { font-size: 14px; }
+.teks-keterangan { font-size: 13px; color: $teks-sekunder; }
+.teks-sekunder { color: $teks-sekunder; }
+
+.teks-logo {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: $hijau-tua;
+}
+
+// Kolom isian: tinggi 46px, fokus tepi 2px hijau (1px tepi + 1px bayangan).
+.form-control:not(textarea),
+.form-select {
+  min-height: $input-height;
+}
+
+// Fokus keyboard selalu terlihat.
+:focus-visible {
+  outline: 2px solid $hijau;
+  outline-offset: 2px;
+}
+
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-check-input:focus-visible {
+  outline: 0;
+}
+
+// Ikon Phosphor: ukuran mengikuti font-size, warna currentColor.
+.ph,
+.ph-bold,
+.ph-duotone {
+  flex-shrink: 0;
+  line-height: 1;
+  vertical-align: -.125em;
+}
+
+.ikon-16 { font-size: 16px; }
+.ikon-18 { font-size: 18px; }
+.ikon-20 { font-size: 20px; }
+.ikon-24 { font-size: 24px; }
+
+// Hanya gerak yang menjawab aksi pengguna, dan semuanya mati bila pengguna meminta.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

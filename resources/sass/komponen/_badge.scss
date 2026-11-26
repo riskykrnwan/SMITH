@@ -1,0 +1,50 @@
+// Badge (x-badge). Nilai dari komponen.md dan sumber-canvas/App.src.html (badge, badgeWide).
+
+.s-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: $radius-pil;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+
+  // Titik status 6px memakai currentColor.
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  // Badge angka kecil (mis. +6%) tanpa titik.
+  &--polos::before {
+    content: none;
+  }
+
+  &--ok { background: $ok-latar; color: $ok-teks; }
+  &--warn { background: $warn-latar; color: $warn-teks; }
+  &--bad { background: $bad-latar; color: $bad-teks; }
+  &--netral { background: $netral-latar; color: $netral-teks; }
+}
+
+// Lencana angka di menu (mis. jumlah barang perlu dipesan di "Sisa stok").
+.s-lencana {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 12px;
+  background: $warn-latar;
+  color: $warn-teks;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,119 @@
+// Halaman uji /_ui (hanya lingkungan lokal). Gaya di sini tidak dipakai layar aplikasi.
+
+.ui-uji {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 32px 40px;
+
+  @media (max-width: #{$bp-laptop - .02px}) { padding: 24px 24px 36px; }
+  @media (max-width: #{$bp-tablet - .02px}) { padding: 20px 16px 28px; }
+
+  &__kepala {
+    margin-bottom: 20px;
+  }
+
+  &__kartu {
+    margin-bottom: 20px;
+    padding: 24px;
+    border-radius: $radius-kartu;
+    background: $kartu;
+
+    @media (max-width: #{$bp-tablet - .02px}) {
+      margin-bottom: 12px;
+      padding: 20px;
+    }
+  }
+
+  &__subjudul {
+    margin: 20px 0 10px;
+    color: $teks-sekunder;
+    font-size: 14px;
+    font-weight: 600;
+
+    &:first-of-type { margin-top: 14px; }
+  }
+
+  &__baris {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  // Palet
+  &__palet {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 12px;
+  }
+
+  &__contoh-warna {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid $garis-halus;
+    border-radius: $radius-ubin;
+  }
+
+  &__petak {
+    height: 64px;
+    border-bottom: 1px solid $garis-halus;
+  }
+
+  &__nama-warna {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    font-size: 14px;
+    line-height: 1.35;
+
+    strong { font-weight: 700; }
+    code { color: $teks-sekunder; font-size: 13px; }
+  }
+
+  // Skala huruf
+  &__skala {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    align-items: baseline;
+    gap: 6px 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid $garis-sangat-halus;
+
+    &:last-child { border-bottom: 0; }
+
+    @media (max-width: #{$bp-tablet - .02px}) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  // Ikon
+  &__ikon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 10px;
+  }
+
+  &__ikon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: $teks-tengah;
+    font-size: 14px;
+  }
+
+  &__ubin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 1px solid $garis-halus;
+    border-radius: $radius-ubin;
+    color: $hijau;
+    font-size: 24px;
+  }
+}
