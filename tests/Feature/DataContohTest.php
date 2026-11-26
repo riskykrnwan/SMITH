@@ -1,0 +1,108 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Barang;
+use App\Models\NotaMasuk;
+use App\Models\Pengguna;
+use App\Models\Penjualan;
+use App\Models\Pesanan;
+use Database\Seeders\DataContohSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Tests\Concerns\MenyiapkanToko;
+use Tests\TestCase;
+
+/**
+ * Seeder data contoh cocok dengan docs/desain/data-contoh.md dan konsisten dengan riwayat_stok.
+ * RefreshDatabase hanya men-seed saat migrasi pertama, jadi seeder dipanggil di setUp.
+ */
+class DataContohTest extends TestCase
+{
+    use MenyiapkanToko, RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(DataContohSeeder::class);
+    }
+
+    public function test_sisa_stok_cocok_dan_konsisten_dengan_riwayat(): void
+    {
+        $harapan = [
+            'Beras' => ['1 karung', '25 kg', 'Menipis'],
+            'Minyak goreng' => ['3 karton', '36 botol', 'Menipis'],
+            'Gula pasir' => ['4 bal', '80 bungkus', 'Aman'],
+            'Mi instan' => ['6 dus', '240 bungkus', 'Aman'],
+            'Air mineral' => ['0 dus', '0 botol', 'Habis'],
+        ];
+
+        foreach ($harapan as $nama => [$sisa, $setara, $status]) {
+            $barang = Barang::where('nama', $nama)->with('satuanBeli', 'satuanJual')->firstOrFail();
+            $this->assertSame($sisa, $barang->teksSisa(), $nama);
+            $this->assertSame($setara, $barang->teksSetara(), $nama);
+            $this->assertSame($status, $barang->statusStok()->label(), $nama);
+        }
+
+        $this->assertSame(3, Barang::get()->filter->perluDipesan()->count());
+        $this->assertStokKonsisten();
+    }
+
+    public function test_angka_beranda_dan_rekap(): void
+    {
+        $hariIni = Penjualan::where('status', Penjualan::TERSIMPAN)->whereDate('waktu', today());
+
+        $this->assertSame(2_350_000, (int) (clone $hariIni)->sum('total'));
+        $this->assertSame(62, (clone $hariIni)->count());
+        $this->assertSame(2, NotaMasuk::whereDate('tanggal', today())->count());
+        $this->assertSame(1_150_000, (int) NotaMasuk::whereDate('tanggal', today())->sum('total'));
+
+        $grafik = Penjualan::where('status', Penjualan::TERSIMPAN)
+            ->selectRaw('DATE(waktu) as tanggal, SUM(total) as total')
+            ->groupBy('tanggal')->orderBy('tanggal')->pluck('total')->map(fn ($t) => (int) $t)->all();
+        $this->assertSame([1_900_000, 2_100_000, 2_000_000, 1_750_000, 2_450_000, 2_200_000, 2_350_000], $grafik);
+
+        $palingSering = DB::table('item_penjualan as i')
+            ->join('penjualan as p', 'p.id', '=', 'i.penjualan_id')
+            ->join('barang as b', 'b.id', '=', 'i.barang_id')
+            ->where('p.status', 'tersimpan')->whereDate('p.waktu', today())
+            ->selectRaw('b.nama, COUNT(DISTINCT p.id) as n')->groupBy('b.nama')->orderByDesc('n')->limit(3)
+            ->pluck('n', 'b.nama')->map(fn ($n) => (int) $n)->all();
+        $this->assertSame(['Mi instan' => 24, 'Air mineral' => 18, 'Beras' => 15], $palingSering);
+
+        $terakhir = Penjualan::with('pencatat')->whereDate('waktu', today())->orderByDesc('waktu')->limit(4)->get()
+            ->map(fn ($p) => [$p->waktu->format('H.i'), $p->pencatat->nama, $p->total, $p->status])->all();
+        $this->assertSame([
+            ['10.42', 'kasir1', 46_000, 'tersimpan'],
+            ['10.31', 'pelayan1', 17_500, 'tersimpan'],
+            ['10.18', 'kasir1', 8_000, 'dibatalkan'],
+            ['10.05', 'pelayan1', 17_000, 'tersimpan'],
+        ], $terakhir);
+    }
+
+    public function test_pesanan_online_dan_akun_contoh(): void
+    {
+        $status = Pesanan::selectRaw('status, COUNT(*) as n')->groupBy('status')->pluck('n', 'status')->map(fn ($n) => (int) $n);
+        $this->assertSame([2, 1, 1], [$status['baru'], $status['diproses'], $status['siap']]);
+
+        $rina = Pesanan::where('kode', 'PSN-7F3K')->firstOrFail();
+        $this->assertSame([123_000, 'antar', 'Pasar Sentral, Blok C no. 3'], [$rina->total, $rina->cara_terima, $rina->alamat_antar]);
+
+        $selesai = Pesanan::where('kode', 'PSN-4T8H')->with('penjualan.pencatat')->firstOrFail();
+        $this->assertSame(['09.55', 'kasir1', 38_000], [
+            $selesai->penjualan->waktu->format('H.i'), $selesai->penjualan->pencatat->nama, $selesai->penjualan->total,
+        ]);
+
+        $online7Hari = Penjualan::whereHas('pesanan')->where('status', 'tersimpan')
+            ->where('waktu', '>=', today()->subDays(6))->sum('total');
+        $this->assertSame(312_000, (int) $online7Hari);
+        $this->assertNotNull(Pesanan::where('status', 'dibatalkan')->value('alasan_batal'));
+
+        $this->assertSame(3, Pengguna::count());
+        $this->post('/masuk', ['nama_pengguna' => 'kasir1.berkah-jaya', 'kata_sandi' => DataContohSeeder::KATA_SANDI])
+            ->assertRedirect('/jual');
+        $this->post('/keluar');
+        $this->post('/masuk', ['nama_pengguna' => 'pemilik.berkah-jaya', 'kata_sandi' => DataContohSeeder::KATA_SANDI])
+            ->assertRedirect('/beranda');
+    }
+}

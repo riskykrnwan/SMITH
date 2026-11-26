@@ -248,6 +248,7 @@ Pesanan online dari pelanggan lewat halaman toko publik (Tugas 10). Pelanggan ti
 | `total` | unsigned bigint |  | Dihitung dari item saat pesanan dikirim |
 | `penjualan_id` | bigint null | FK | penjualan.id. Terisi saat status menjadi selesai |
 | `ditangani_oleh` | bigint null | FK | pengguna.id. Yang terakhir mengubah status |
+| `alasan_batal` | varchar(255) null |  | Alasan singkat dari dialog "Batalkan" di Pesanan online. Boleh kosong. Diisi hanya saat status menjadi dibatalkan (Keputusan 15) |
 | `created_at`, `updated_at` | timestamp | | |
 
 Unik: `(toko_id, kode)`.
@@ -437,6 +438,7 @@ erDiagram
     ubigint total
     bigint penjualan_id FK
     bigint ditangani_oleh FK
+    varchar alasan_batal
   }
   item_pesanan {
     bigint id PK
@@ -549,6 +551,8 @@ Isi dari `data-contoh.md`: satu `toko` (Toko Berkah Jaya, `paket` = `uji_coba`),
 ## Keputusan (yang bertanda DIPUTUSKAN sudah final; sisanya masih terbuka, tanyakan ke pengguna, jangan dikarang)
 
 1. **Nama pengguna pekerja. DIPUTUSKAN (saran Claude, disetujui pengguna).** Form masuk tidak diubah. Pemilik mengetik nama pendek (mis. `kasir1`), sistem menyimpan `kasir1.<kode-toko>` supaya unik global dan menampilkannya ke pemilik saat akun dibuat. Pekerja boleh juga masuk dengan nomor HP bila diisi. Alternatif bila nanti merepotkan: tambah kolom kode toko di form masuk.
+   - **Kode toko = `toko.slug`. DIPUTUSKAN (pengguna, tahap 2).** Contoh: `kasir1.berkah-jaya`. Tidak ada kolom kode baru. Nama pendek yang diketik pemilik: 3–30 karakter, huruf kecil, angka, titik, garis bawah; akhiran `.<slug>` ditambahkan sistem.
+   - **Nama pengguna pemilik. DIPUTUSKAN (pengguna, tahap 2).** Form Daftar tidak punya isian nama pengguna, jadi sistem membuat `pemilik.<slug>` (mis. `pemilik.berkah-jaya`). Pemilik masuk dengan nomor WhatsApp atau nama pengguna itu. Kolom `nama_pengguna` tetap wajib dan unik.
 2. **Sisa yang tidak habis dibagi. DIPUTUSKAN (saran Claude, disetujui pengguna).** Kolom Sisa menampilkan bilangan bulat satuan beli plus sisa satuan jual, mis. "3 karton 4 botol"; kolom Setara tetap "40 botol". Status Menipis dihitung dari `stok_jual` dibanding `batas_pesan` × `isi_per_satuan_beli`, jadi tidak terpengaruh pembulatan tampilan.
 3. **Menjual saat stok kurang. DIPUTUSKAN (saran Claude, disetujui pengguna).** Boleh, dengan peringatan "Stok tercatat X. Tetap catat?". Alasannya: stok sering terlambat dicatat, dan penjualan yang nyata tidak boleh hilang dari rekap. `stok_jual` boleh menjadi negatif (kolom sudah bertanda), ditampilkan sebagai Habis dan ditandai "perlu dicek"; koreksinya lewat penyesuaian hitung ulang atau barang masuk. Retur dan rusak tetap ditolak bila melebihi stok.
 4. **Jumlah pecahan.** Skema mengizinkan 3 desimal (mis. 1,5 kg). Putuskan bila barang tertentu harus bilangan bulat.
@@ -562,3 +566,6 @@ Isi dari `data-contoh.md`: satu `toko` (Toko Berkah Jaya, `paket` = `uji_coba`),
 12. **Reservasi stok untuk pesanan online. DIPUTUSKAN untuk MVP (saran Claude, disetujui pengguna).** Tidak ada reservasi; stok berkurang saat Selesai. Risiko dua pelanggan memesan barang terakhir yang sama ditangani lewat peringatan stok kurang saat Tandai selesai.
 14. **Ambang saran di tabel analisis Beranda.** Saat ini 3 dan 7 hari (aturan saran). Belum diputuskan apakah bisa diatur per toko atau mengikuti waktu kirim pemasok.
 13. **Ongkos kirim dan pembayaran online.** Tidak dirancang. Pembayaran saat ambil atau antar, dan tidak ada ongkos kirim.
+15. **Alasan pembatalan pesanan online. DIPUTUSKAN (pengguna, tahap 2).** Kolom `pesanan.alasan_batal` varchar(255) null menyimpan alasan singkat dari dialog "Batalkan" di Pesanan online. Boleh kosong. Pembatalan tetap tidak menyentuh stok.
+16. **Zona waktu. DIPUTUSKAN (pengguna, tahap 2).** Aplikasi memakai `Asia/Jakarta` (WIB). "Hari ini" di Beranda dan Rekap, dan batas "hari yang sama" untuk pembatalan oleh pekerja (Keputusan 5), dihitung dalam WIB.
+17. **Seeder data contoh. DIPUTUSKAN (pengguna, tahap 2).** Angka di `data-contoh.md` tidak semuanya bisa cocok bersamaan. Seeder mengutamakan Sisa stok, Beranda, dan Rekap hari ini (penjualan, 4 penjualan terakhir, 2 nota hari ini, grafik 7 hari, paling sering dibeli, pesanan). Riwayat minyak goreng dan analisis 7 hari per barang hanya mendekati (barang masuk minyak goreng tercatat hari ini, bukan kemarin). Tanggal mengikuti hari seeder dijalankan.

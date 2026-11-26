@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\Pengguna;
+use App\Models\Penjualan;
+use Illuminate\Auth\Access\Response;
+use Illuminate\Support\Carbon;
+
+class PenjualanPolicy
+{
+    /**
+     * Keputusan 5: pemilik boleh membatalkan penjualan mana pun kapan saja. Pekerja hanya
+     * penjualan yang ia catat sendiri, dan hanya pada hari yang sama (WIB, Keputusan 16).
+     */
+    public function batalkan(Pengguna $pengguna, Penjualan $penjualan): Response
+    {
+        if ((int) $pengguna->toko_id !== (int) $penjualan->toko_id) {
+            return Response::denyAsNotFound();
+        }
+
+        if ($pengguna->adalahPemilik()) {
+            return Response::allow();
+        }
+
+        $milikSendiri = (int) $penjualan->dicatat_oleh === (int) $pengguna->id;
+        $hariIni = $penjualan->waktu->isSameDay(Carbon::now());
+
+        return $milikSendiri && $hariIni
+            ? Response::allow()
+            : Response::deny('Pekerja hanya bisa membatalkan penjualan yang ia catat sendiri pada hari yang sama.');
+    }
+}

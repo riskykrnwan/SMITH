@@ -179,6 +179,7 @@ Table pesanan {
   total bigint [note: 'unsigned']
   penjualan_id bigint [null]
   ditangani_oleh bigint [null]
+  alasan_batal varchar(255) [null, note: 'Alasan singkat dari dialog Batalkan. Boleh kosong (Keputusan 15)']
   created_at timestamp
   updated_at timestamp
   indexes {
