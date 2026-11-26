@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SMITH, siapkan toko</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F3F5F1; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #18241C; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums">
+
+<header style="height: 72px; flex-shrink: 0; background: #FFFFFF">
+<div style="max-width: 960px; height: 100%; margin: 0 auto; padding: 0 20px; box-sizing: border-box; display: flex; align-items: center; gap: 10px">
+<span style="display: block; width: 36px; height: 36px"><!--SVG:logo:ob--></span>
+<span style="font-size: 20px; font-weight: 800; letter-spacing: 0.06em; color: #23472F">SMITH</span>
+<span style="margin-left: auto; padding: 4px 12px; border-radius: 999px; background: #F3F5F1; font-size: 14px; font-weight: 700; color: #3E4A43">Langkah {{ stepNo }} dari 4</span>
+</div>
+</header>
+
+<main style="flex: 1; padding: 28px 16px 48px">
+<div style="max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+
+<ol aria-label="Langkah" style="margin: 0; padding: 0; list-style: none; display: flex; align-items: center">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+<li aria-current="{{ st.current }}" style="{{ st.liStyle }}">
+<span style="display: flex; align-items: center; gap: 8px; flex-shrink: 0">
+<span style="{{ st.dot }}">
+<sc-if value="{{ st.done }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 256 256" fill="#FFFFFF" width="14" height="14" aria-label="Selesai" role="img"><!--IC:check:bold--></svg></sc-if>
+<sc-if value="{{ st.notDone }}" hint-placeholder-val="{{ true }}">{{ st.n }}</sc-if>
+</span>
+<span style="font-size: 15px; font-weight: {{ st.weight }}; color: {{ st.color }}; white-space: nowrap; display: {{ stepLabelDisp }}">{{ st.label }}</span>
+</span>
+<sc-if value="{{ st.line }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: 1; height: 3px; border-radius: 2px; margin: 0 12px; background: {{ st.lineColor }}; min-width: 16px"></span></sc-if>
+</li>
+</sc-for>
+</ol>
+
+<section style="background: #FFFFFF; border-radius: 24px">
+<div style="padding: 24px 28px 4px; display: flex; align-items: center; gap: 20px; padding-left: {{ padX }}; padding-right: {{ padX }}">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 26px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em">{{ stepTitle }}</h1>
+<p style="margin: 0; color: #5C6760">{{ stepLead }}</p>
+</div>
+<span aria-hidden="true" style="width: 150px; flex-shrink: 0; width: {{ ilusStepW }}; display: block">
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}"><!--SVG:toko:o1--></sc-if>
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}"><!--SVG:tas--></sc-if>
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}"><!--SVG:pekerja--></sc-if>
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}"><span style="display: flex; justify-content: center"><!--SVG:centang--></span></sc-if>
+</span>
+</div>
+
+<div style="padding: 20px 28px 24px; padding-left: {{ padX }}; padding-right: {{ padX }}">
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+<form style="display: flex; flex-direction: column; gap: 20px">
+<label style="{{ label }}">Nama toko<input type="text" value="Toko Berkah Jaya" style="{{ input }}"></label>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0; margin-bottom: 8px; font-weight: 600">Jenis toko</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ jenis }}" as="j" hint-placeholder-count="5"><button type="button" aria-pressed="{{ j.pressed }}" onClick="{{ j.pick }}" style="{{ j.style }}">{{ j.label }}</button></sc-for>
+<button type="button" aria-pressed="{{ lainPressed }}" onClick="{{ pickLain }}" style="{{ lainStyle }}"><svg viewBox="0 0 256 256" fill="currentColor" width="14" height="14" aria-hidden="true"><!--IC:plus:bold--></svg>Jenis lain</button>
+</div>
+<sc-if value="{{ isLain }}" hint-placeholder-val="{{ false }}"><label style="{{ label }}">Ketik jenis toko Anda<input type="text" placeholder="contoh: toko bangunan kecil" style="{{ input }}"></label></sc-if>
+</fieldset>
+<label style="{{ label }}">Lokasi<input type="text" value="Pasar Sentral, Blok B no. 12" style="{{ input }}"></label>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 600">Jam buka</span>
+<div style="display: flex; align-items: center; gap: 10px">
+<input aria-label="Jam buka" type="text" value="07.00" style="{{ input }} width: 112px; text-align: center">
+<span style="color: #5C6760">sampai</span>
+<input aria-label="Jam tutup" type="text" value="21.00" style="{{ input }} width: 112px; text-align: center">
+</div>
+<span style="font-size: 14px; color: #5C6760">Dipakai untuk menentukan kapan rekap harian ditutup.</span>
+</div>
+</form>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div role="radiogroup" aria-label="Cara mengisi" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<button type="button" role="radio" aria-checked="{{ prSendiri }}" onClick="{{ pickSendiri }}" style="{{ optSendiri }}"><span style="display: flex; align-items: center; gap: 10px"><span style="{{ radioSendiri }}"></span><span style="font-weight: 700">Isi sendiri</span></span><span style="font-size: 14px; color: #5C6760; padding-left: 28px">Ketik barang satu per satu atau impor dari Excel.</span></button>
+<button type="button" role="radio" aria-checked="{{ prBantu }}" onClick="{{ pickBantu }}" style="{{ optBantu }}"><span style="display: flex; align-items: center; gap: 10px"><span style="{{ radioBantu }}"></span><span style="font-weight: 700">Minta dibantu</span></span><span style="font-size: 14px; color: #5C6760; padding-left: 28px">Kirim foto daftar barang atau nota, tim kami yang mengisi.</span></button>
+</div>
+<sc-if value="{{ isSendiri }}" hint-placeholder-val="{{ true }}">
+<form style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px">
+<label style="{{ label }} grid-column: 1 / -1">Nama barang<input type="text" value="Air mineral 600 ml" style="{{ input }}"></label>
+<!--CB:cb.beli|cb-ob-dibeli-->
+<label style="{{ label }}"><span>Isi satu {{ cb.beli.value }}</span><input type="text" value="24 botol" style="{{ input }}"></label>
+<label style="{{ label }}">Harga jual per botol<input type="text" value="Rp4.000" style="{{ input }} text-align: right"></label>
+<label style="{{ label }}">Sisa sekarang<input type="text" value="4 {{ cb.beli.value }}" style="{{ input }}"></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" style="{{ btnS }}">Simpan dan tambah lagi</button>
+<button type="button" style="{{ btnS }}">Impor dari Excel</button>
+</div>
+</form>
+</sc-if>
+<sc-if value="{{ isBantu }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px; background: #FCF5E9; border-radius: 18px; padding: 18px 20px">
+<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: #3E4A43">
+<li>Foto daftar barang, rak, atau nota pembelian terakhir.</li>
+<li>Kirim lewat WhatsApp ke tim kami.</li>
+<li>Data barang muncul di toko Anda, lalu tinggal diperiksa.</li>
+</ol>
+<button type="button" style="{{ btnP }} align-self: flex-start">Kirim foto lewat WhatsApp</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #F7F8F5"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: #E7F0E8; color: #23472F; font-weight: 800; display: flex; align-items: center; justify-content: center">K</span><span style="flex: 1; display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700">kasir1</span><span style="font-size: 14px; color: #5C6760">Kasir. Kata sandi awal dikirim ke WhatsApp pekerja.</span></span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #F7F8F5"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: #FBE3A6; color: #23472F; font-weight: 800; display: flex; align-items: center; justify-content: center">P</span><span style="flex: 1; display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700">pelayan1</span><span style="font-size: 14px; color: #5C6760">Pelayan. Kata sandi awal dikirim ke WhatsApp pekerja.</span></span></div>
+</div>
+<form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: start">
+<label style="{{ label }}">Nama pengguna<input type="text" placeholder="contoh: kasir2" style="{{ input }}"></label>
+<!--CB:cb.peran|cb-ob-peran-->
+<button type="button" style="{{ btnS }} height: 46px; margin-top: 29px">Tambah akun</button>
+</form>
+<p style="margin: 0; font-size: 14px; color: #5C6760">Pekerja hanya melihat Catat jual dan Sisa stok. Akun bisa ditambah atau dinonaktifkan nanti di Pengaturan.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+<li style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: #F7F8F5"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #2F6B45; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg viewBox="0 0 256 256" fill="#FFFFFF" width="14" height="14"><!--IC:check:bold--></svg></span><span style="flex: 1; font-weight: 600">Profil toko</span><span style="color: #5C6760">Toko Berkah Jaya</span></li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: #F7F8F5"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #2F6B45; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg viewBox="0 0 256 256" fill="#FFFFFF" width="14" height="14"><!--IC:check:bold--></svg></span><span style="flex: 1; font-weight: 600">Data barang</span><span style="color: #5C6760">5 barang</span></li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: #F7F8F5"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #2F6B45; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg viewBox="0 0 256 256" fill="#FFFFFF" width="14" height="14"><!--IC:check:bold--></svg></span><span style="flex: 1; font-weight: 600">Akun pekerja</span><span style="color: #5C6760">2 akun</span></li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="BerandaLaptop.dc.html" style="{{ btnP }} text-decoration: none">Buka beranda toko</a>
+<a href="JualLaptop.dc.html" style="{{ btnS }} text-decoration: none">Catat penjualan pertama</a>
+</div>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 16px 28px 20px; border-top: 1px solid #EEF0EC; display: flex; align-items: center; gap: 10px; padding-left: {{ padX }}; padding-right: {{ padX }}">
+<sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ back }}" style="{{ btnS }}">Kembali</button></sc-if>
+<span style="flex: 1"></span>
+<sc-if value="{{ canSkip }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ next }}" style="height: 46px; padding: 0 12px; border: 0; border-radius: 12px; background: transparent; font-family: inherit; font-size: 15px; font-weight: 700; color: #2F6B45; cursor: pointer">Lewati dulu</button></sc-if>
+<button type="button" onClick="{{ next }}" style="{{ btnP }}">{{ nextLabel }}</button>
+</div>
+</sc-if>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"layout":{"editor":"enum","options":["auto","hp","laptop"],"default":"auto"},"step":{"editor":"enum","options":["1","2","3","4"],"default":"1"},"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { step: null, jenis: 'harian', opt: 'sendiri', cb: {}, cbOpen: null, lists: {} }; }
+renderVals() {
+const W = (typeof window !== 'undefined' && window.innerWidth) || 1280;
+const hp = this.props.layout === 'hp' || (this.props.layout !== 'laptop' && W < 640);
+const motion = !(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const s = this.state.step || (parseInt(this.props.step, 10) || 1);
+const cbS = this.state.cb || {};
+const lists = this.state.lists || {};
+const cbOpenKey = this.state.cbOpen;
+const cbOptStyle = (sel) => 'display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 0 10px; border: 0; border-radius: 10px; font-family: inherit; font-size: 15px; text-align: left; cursor: pointer;' + (sel ? ' background: #E7F0E8; color: #23472F; font-weight: 700;' : ' background: transparent; color: #18241C; font-weight: 500;');
+const tidy = (v, lower) => { const t = String(v || '').trim().replace(/\s+/g, ' '); return lower ? t.toLowerCase() : t.charAt(0).toUpperCase() + t.slice(1); };
+const mkCb = (key, c) => {
+const st = cbS[key] || {};
+const value = st.value !== undefined ? st.value : c.value;
+const isOpen = cbOpenKey === key;
+const typing = isOpen && typeof st.query === 'string';
+const q = typing ? st.query.trim().toLowerCase() : '';
+const all = c.options.concat(lists[c.list] || []);
+const opts = q ? all.filter((o) => o.toLowerCase().indexOf(q) >= 0) : all;
+const exact = all.some((o) => o.toLowerCase() === q);
+const canAdd = !!c.add && q.length > 0 && !exact;
+const name = typing ? tidy(st.query, c.lower) : '';
+const setVal = (v, added) => { const next = Object.assign({}, this.state.cb || {}); next[key] = { value: v, query: null, added: !!added }; this.setState({ cb: next, cbOpen: null }); };
+const doAdd = () => { if (!name) { return; } const l = Object.assign({}, this.state.lists || {}); l[c.list] = (l[c.list] || []).concat([name]); const next = Object.assign({}, this.state.cb || {}); next[key] = { value: name, query: null, added: true }; this.setState({ lists: l, cb: next, cbOpen: null }); };
+const added = !!st.added && !isOpen;
+return {
+label: c.label, text: typing ? st.query : value, placeholder: c.placeholder || 'Pilih atau ketik',
+expanded: isOpen ? 'true' : 'false', isOpen: isOpen,
+box: 'display: flex; align-items: center; height: 46px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; border: ' + (isOpen ? '2px solid #2F6B45' : '1px solid #8C968F') + ';',
+caretStyle: isOpen ? 'transform: rotate(180deg);' : '',
+showGroup: !q && opts.length > 0, groupLabel: c.groupLabel || 'Pilihan',
+opts: opts.map((o) => ({ label: o, sel: o === value ? 'true' : 'false', isSel: o === value, pick: () => setVal(o), style: cbOptStyle(o === value) })),
+empty: opts.length === 0, emptyText: c.add ? 'Belum ada di daftar.' : 'Tidak ada yang cocok.',
+canAdd: canAdd, addText: (c.addLabel || 'Tambah') + ' "' + name + '"', add: doAdd,
+open: () => { if (this.state.cbOpen !== key) { this.setState({ cbOpen: key }); } },
+toggle: () => { const next = Object.assign({}, this.state.cb || {}); next[key] = { value: value, query: null }; this.setState({ cb: next, cbOpen: isOpen ? null : key }); },
+type: (e) => { const v = e && e.target ? e.target.value : ''; const next = Object.assign({}, this.state.cb || {}); next[key] = { value: value, query: v }; this.setState({ cb: next, cbOpen: key }); },
+key: (e) => { if (!e) { return; } if (e.key === 'Escape') { this.setState({ cbOpen: null }); } else if (e.key === 'Enter') { e.preventDefault && e.preventDefault(); const hit = all.filter((o) => o.toLowerCase() === q)[0] || (q ? opts[0] : null); if (hit) { setVal(hit); } else if (canAdd) { doAdd(); } } },
+hasHint: added ? !!c.addedHint : !!c.hint, hint: added ? c.addedHint : (c.hint || ''),
+hintStyle: 'font-size: 14px; font-weight: 500; color: ' + (added ? '#23472F' : '#5C6760') + ';',
+value: value
+};
+};
+const cb = {
+beli: mkCb('beli', { label: 'Dibeli per', value: 'dus', options: ['karton', 'dus', 'bal', 'karung', 'sak', 'papan', 'renteng', 'pak', 'lusin', 'kodi', 'slop', 'ikat'], list: 'satuanBeli', add: true, lower: true, addLabel: 'Tambah satuan', groupLabel: 'Satuan yang sering dipakai', addedHint: 'Satuan baru tersimpan di daftar toko Anda.' }),
+peran: mkCb('peran', { label: 'Peran', value: 'Kasir', options: ['Kasir', 'Pelayan'], list: 'peran', add: true, addLabel: 'Tambah peran', addedHint: 'Peran baru tersimpan. Hak aksesnya sama dengan pekerja lain.' })
+};
+const titles = { 1: 'Kenalkan toko Anda', 2: 'Isi barang pertama', 3: 'Buat akun pekerja', 4: 'Toko siap dipakai' };
+const leads = { 1: 'Dipakai di pesan ke pemasok dan rekap harian.', 2: 'Mulai dari barang yang paling sering dibeli. Sisanya bisa ditambah kapan saja.', 3: 'Setiap pekerja punya akun sendiri supaya penjualan tercatat atas namanya.', 4: 'Bagikan nama pengguna ke pekerja, lalu mulai mencatat penjualan.' };
+const labels = ['Toko', 'Barang', 'Pekerja', 'Selesai'];
+const J = [['harian', 'Kebutuhan harian'], ['kelontong', 'Kelontong'], ['sembako', 'Sembako'], ['grosir', 'Grosir kecil'], ['minimarket', 'Minimarket']];
+const chip = (on) => 'height: 42px; padding: 0 16px; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;' + (on ? ' border: 1px solid #2F6B45; background: #E7F0E8; color: #23472F; font-weight: 700;' : ' border: 1px solid #DDE2DC; background: #FFFFFF; color: #3E4A43;');
+const card = (on) => 'display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 16px; font-family: inherit; font-size: 15px; color: #18241C; cursor: pointer;' + (on ? ' border: 2px solid #2F6B45; background: #F6FAF6; padding: 13px 15px;' : ' border: 1px solid #DDE2DC; background: #FFFFFF;');
+const radio = (on) => 'width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; flex-shrink: 0;' + (on ? ' border: 5px solid #2F6B45; background: #FFFFFF;' : ' border: 2px solid #8C968F; background: #FFFFFF;');
+const steps = labels.map((l, i) => {
+const n = i + 1, done = n < s, cur = n === s;
+return {
+n: String(n), label: l, done: done, notDone: !done, current: cur ? 'step' : 'false',
+liStyle: 'display: flex; align-items: center;' + (n < 4 ? ' flex: 1;' : ''),
+dot: 'width: 32px; height: 32px; box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800;' + (done ? ' background: #2F6B45; color: #FFFFFF;' : (cur ? ' background: #F2B63F; color: #18241C;' : ' background: #FFFFFF; color: #5C6760;')),
+weight: cur ? '700' : '600', color: n <= s ? '#18241C' : '#5C6760',
+line: n < 4, lineColor: done ? '#2F6B45' : '#DDE2DC'
+};
+});
+return {
+motion: motion, padX: hp ? '16px' : '28px', stepLabelDisp: hp ? 'none' : 'inline', ilusStepW: hp ? '96px' : '150px',
+label: 'display: flex; flex-direction: column; gap: 6px; font-weight: 600;',
+input: 'height: 48px; box-sizing: border-box; width: 100%; min-width: 0; border: 1px solid #8C968F; border-radius: 12px; padding: 0 14px; font-family: inherit; font-size: 15px; font-weight: 500; color: #18241C; background: #FFFFFF;',
+btnP: 'height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: #2F6B45; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;',
+btnS: 'height: 46px; padding: 0 18px; border: 1px solid #DDE2DC; border-radius: 12px; background: #FFFFFF; color: #18241C; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;',
+stepNo: String(s), stepTitle: titles[s], stepLead: leads[s], steps: steps,
+s1: s === 1, s2: s === 2, s3: s === 3, s4: s === 4,
+jenis: J.map((x) => ({ label: x[1], pressed: this.state.jenis === x[0] ? 'true' : 'false', style: chip(this.state.jenis === x[0]), pick: () => { this.setState({ jenis: x[0] }); } })),
+isSendiri: this.state.opt === 'sendiri', isBantu: this.state.opt === 'bantu',
+optSendiri: card(this.state.opt === 'sendiri'), optBantu: card(this.state.opt === 'bantu'),
+radioSendiri: radio(this.state.opt === 'sendiri'), radioBantu: radio(this.state.opt === 'bantu'),
+prSendiri: this.state.opt === 'sendiri' ? 'true' : 'false', prBantu: this.state.opt === 'bantu' ? 'true' : 'false',
+pickSendiri: () => { this.setState({ opt: 'sendiri' }); }, pickBantu: () => { this.setState({ opt: 'bantu' }); },
+cb: cb,
+isLain: this.state.jenis === 'lain', lainPressed: this.state.jenis === 'lain' ? 'true' : 'false', pickLain: () => { this.setState({ jenis: 'lain' }); },
+lainStyle: 'display: inline-flex; align-items: center; gap: 6px; ' + chip(this.state.jenis === 'lain') + (this.state.jenis === 'lain' ? '' : ' border-style: dashed;'),
+canBack: s > 1, canSkip: s === 2 || s === 3, notLast: s < 4,
+nextLabel: s === 3 ? 'Selesai' : 'Lanjut',
+next: () => { this.setState({ step: Math.min(4, s + 1) }); },
+back: () => { this.setState({ step: Math.max(1, s - 1) }); }
+};
+}
+}
+</script>
+</body>
+</html>

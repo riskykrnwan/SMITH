@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SMITH, halaman depan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="background: #FFFFFF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #18241C; font-size: 16px; line-height: 1.6; font-variant-numeric: tabular-nums">
+
+<header>
+<div style="max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: {{ padX }}; padding-right: {{ padX }}; box-sizing: border-box; height: 76px; display: flex; align-items: center; gap: 36px">
+<a href="Landing.dc.html" aria-label="SMITH, halaman depan" style="display: flex; align-items: center; gap: 10px; color: #23472F; text-decoration: none">
+<span style="display: block; width: 40px; height: 40px"><!--SVG:logo:hd--></span>
+<span style="font-size: 22px; font-weight: 800; letter-spacing: 0.06em">SMITH</span>
+</a>
+<nav aria-label="Bagian halaman" style="display: flex; gap: 28px; font-size: 15px; font-weight: 600; display: {{ navDisp }}">
+<a href="#fitur" style="color: #3E4A43; text-decoration: none">Fitur</a>
+<a href="#cara-kerja" style="color: #3E4A43; text-decoration: none">Cara kerja</a>
+<a href="#paket" style="color: #3E4A43; text-decoration: none">Paket</a>
+<a href="#tanya" style="color: #3E4A43; text-decoration: none">Pertanyaan</a>
+</nav>
+<span style="margin-left: auto; display: flex; align-items: center; gap: 8px">
+<a href="Auth.dc.html" style="height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 12px; color: #18241C; text-decoration: none; font-size: 15px; font-weight: 700; display: {{ hideSmDisp }}">Masuk</a>
+<a href="Auth.dc.html" style="height: 44px; padding: 0 18px; display: inline-flex; align-items: center; border-radius: 12px; background: #2F6B45; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700">Daftar toko</a>
+</span>
+</div>
+</header>
+
+<section style="padding-top: 56px; text-align: center; overflow: hidden">
+<div style="max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: {{ padX }}; padding-right: {{ padX }}; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<h1 style="margin: 0; font-size: clamp(38px, 5.2vw, 62px); line-height: 1.08; font-weight: 800; letter-spacing: -0.035em; max-width: 14em">Catat jualan, stok toko terhitung sendiri</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #3E4A43; max-width: 36em">SMITH membantu toko kebutuhan harian, kelontong, sembako, dan minimarket. Pekerja mencatat penjualan dari HP, pemilik melihat sisa stok dan rekap dari mana saja.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+<a href="Auth.dc.html" style="height: 52px; padding: 0 26px; display: inline-flex; align-items: center; border-radius: 14px; background: #2F6B45; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 700">Daftar toko gratis</a>
+<a href="#cara-kerja" style="height: 52px; padding: 0 26px; display: inline-flex; align-items: center; border-radius: 14px; border: 1px solid #DDE2DC; background: #FFFFFF; color: #18241C; text-decoration: none; font-size: 16px; font-weight: 700">Lihat cara kerja</a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5C6760">Gratis selama masa uji coba. Bisa dibuka di HP, tablet, dan laptop.</p>
+</div>
+<div style="margin-top: 40px; overflow: hidden; background: linear-gradient(to bottom, #FFFFFF 84.6%, #EEF1EC 84.6%)"><div style="{{ ilusStyle }}"><!--SVG:pasar--></div></div>
+</section>
+
+<section style="background: #EEF1EC; padding: 8px 0 96px">
+<div style="max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: {{ padX }}; padding-right: {{ padX }}; box-sizing: border-box;">
+<div style="max-width: 640px; margin: 0 auto 40px; text-align: center">
+<h2 style="margin: 0 0 12px; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.2; font-weight: 800; letter-spacing: -0.025em">Dari lapak ke layar pemilik</h2>
+<p style="margin: 0; font-size: 18px; color: #3E4A43">Setiap penjualan dan barang masuk langsung tampil di beranda pemilik.</p>
+</div>
+<div role="img" aria-label="Contoh beranda pemilik: penjualan hari ini, grafik tujuh hari, dan stok menipis" style="background: #FFFFFF; border-radius: 24px; padding: 12px; box-shadow: 0 24px 60px rgba(24, 36, 28, 0.12)">
+<div style="display: flex; border-radius: 16px; overflow: hidden">
+<div style="flex: 0 0 200px; box-sizing: border-box; padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; display: {{ sideDisp }}">
+<span style="display: flex; align-items: center; gap: 8px; padding: 0 6px 14px"><span style="display: block; width: 28px; height: 28px"><!--SVG:logo:pv--></span><b style="font-weight: 800; letter-spacing: 0.06em; color: #23472F">SMITH</b></span>
+<span style="padding: 8px 10px; border-radius: 10px; background: #E7F0E8; color: #23472F; font-weight: 700">Beranda</span>
+<span style="padding: 8px 10px; color: #3E4A43">Catat jual</span>
+<span style="padding: 8px 10px; color: #3E4A43; display: flex; justify-content: space-between">Sisa stok<b style="padding: 0 7px; border-radius: 9px; background: #FDF1DC; color: #8A5300; font-size: 13px">3</b></span>
+<span style="padding: 8px 10px; color: #3E4A43">Barang masuk</span>
+<span style="padding: 8px 10px; color: #3E4A43">Pesan ke pemasok</span>
+<span style="padding: 8px 10px; color: #3E4A43">Rekap harian</span>
+</div>
+<div style="flex: 1; min-width: 0; background: #F3F5F1; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; text-align: left">
+<span style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em">Selamat pagi</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+<div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #5C6760; font-weight: 600">Penjualan hari ini</span><span style="font-size: 22px; font-weight: 800">Rp2.350.000</span><span style="align-self: flex-start; padding: 1px 8px; border-radius: 999px; background: #E7F0E8; color: #23472F; font-size: 13px; font-weight: 700">62 transaksi</span></div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #5C6760; font-weight: 600">Barang masuk</span><span style="font-size: 22px; font-weight: 800">Rp1.150.000</span><span style="align-self: flex-start; padding: 1px 8px; border-radius: 999px; background: #F3F5F1; color: #3E4A43; font-size: 13px; font-weight: 700">2 nota</span></div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #5C6760; font-weight: 600">Perlu dipesan</span><span style="font-size: 22px; font-weight: 800">3 barang</span><span style="align-self: flex-start; padding: 1px 8px; border-radius: 999px; background: #FBEAE8; color: #B3261E; font-size: 13px; font-weight: 700">1 habis</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<div style="flex: 1.6 1 300px; min-width: 0; background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 700">Penjualan 7 hari terakhir</span>
+<div style="height: 150px; display: flex; align-items: flex-end; gap: 10px; border-bottom: 1px solid #C9D1CA; padding: 0 4px">
+<span style="flex: 1; height: 65%; border-radius: 6px 6px 3px 3px; background: #CFE0D0"></span><span style="flex: 1; height: 70%; border-radius: 6px 6px 3px 3px; background: #CFE0D0"></span><span style="flex: 1; height: 75%; border-radius: 6px 6px 3px 3px; background: #CFE0D0"></span><span style="flex: 1; height: 59%; border-radius: 6px 6px 3px 3px; background: #CFE0D0"></span><span style="flex: 1; height: 87%; border-radius: 6px 6px 3px 3px; background: #CFE0D0"></span><span style="flex: 1; height: 79%; border-radius: 6px 6px 3px 3px; background: #CFE0D0"></span><span style="flex: 1; height: 83%; border-radius: 6px 6px 3px 3px; background: #2F6B45"></span>
+</div>
+</div>
+<div style="flex: 1 1 220px; min-width: 0; background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<span style="font-size: 15px; font-weight: 700">Stok menipis</span>
+<span style="display: flex; align-items: center; gap: 10px"><img src="__G_air__" alt="" width="28" height="28" style="padding: 4px; border-radius: 8px; background: #FCF5E9"><span style="flex: 1; font-weight: 600">Air mineral</span><b style="color: #B3261E">Habis</b></span>
+<span style="display: flex; align-items: center; gap: 10px"><img src="__G_minyak__" alt="" width="28" height="28" style="padding: 4px; border-radius: 8px; background: #FCF5E9"><span style="flex: 1; font-weight: 600">Minyak goreng</span><b style="color: #8A5300">3 karton</b></span>
+<span style="display: flex; align-items: center; gap: 10px"><img src="__G_beras__" alt="" width="28" height="28" style="padding: 4px; border-radius: 8px; background: #FCF5E9"><span style="flex: 1; font-weight: 600">Beras</span><b style="color: #8A5300">1 karung</b></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p style="margin: 14px 0 0; text-align: center; font-size: 14px; color: #5C6760">Angka di atas hanya contoh tampilan.</p>
+</div>
+</section>
+
+<section id="fitur" style="padding: 96px 0 24px">
+<div style="max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: {{ padX }}; padding-right: {{ padX }}; box-sizing: border-box;">
+<div style="max-width: 640px; margin-bottom: 64px">
+<h2 style="margin: 0 0 12px; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.2; font-weight: 800; letter-spacing: -0.025em">Yang dikerjakan SMITH setiap hari</h2>
+<p style="margin: 0; font-size: 18px; color: #3E4A43">Empat pekerjaan yang biasanya dicatat di buku atau diingat-ingat, sekarang tersimpan di satu tempat.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 64px; padding-bottom: 88px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em">Penjualan tercatat dalam beberapa ketukan</h3>
+<p style="margin: 0; color: #3E4A43; max-width: 30em">Barang tampil sebagai tombol bergambar. Pekerja mengetuk barang, mengatur jumlah, lalu menyimpan. Stok berkurang saat itu juga, tanpa menulis ulang di buku.</p>
+<ul style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: #3E4A43">
+<li style="display: flex; gap: 10px"><svg viewBox="0 0 256 256" fill="#2F6B45" width="20" height="20" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><!--IC:check:bold--></svg>Salah catat bisa dibatalkan langsung setelah menyimpan</li>
+<li style="display: flex; gap: 10px"><svg viewBox="0 0 256 256" fill="#2F6B45" width="20" height="20" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><!--IC:check:bold--></svg>Setiap penjualan tercatat atas nama pekerja yang mencatat</li>
+</ul>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #F3F5F1; border-radius: 24px; padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="position: relative; background: #F6FAF6; border: 2px solid #2F6B45; border-radius: 16px; padding: 13px; display: flex; flex-direction: column; gap: 10px"><span style="width: 48px; height: 48px; border-radius: 12px; background: #FCF5E9; display: flex; align-items: center; justify-content: center"><img src="__G_beras__" alt="" width="32" height="32"></span><span style="display: flex; flex-direction: column; line-height: 1.4"><b style="font-weight: 700">Beras</b><span><b style="font-weight: 800">Rp14.000</b><span style="color: #5C6760"> / kg</span></span></span><span style="position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 50%; background: #F2B63F; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E6E9E4; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px"><span style="width: 48px; height: 48px; border-radius: 12px; background: #FCF5E9; display: flex; align-items: center; justify-content: center"><img src="__G_minyak__" alt="" width="32" height="32"></span><span style="display: flex; flex-direction: column; line-height: 1.4"><b style="font-weight: 700">Minyak goreng</b><span><b style="font-weight: 800">Rp18.000</b><span style="color: #5C6760"> / botol</span></span></span></div>
+<div style="background: #FFFFFF; border: 1px solid #E6E9E4; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px"><span style="width: 48px; height: 48px; border-radius: 12px; background: #FCF5E9; display: flex; align-items: center; justify-content: center"><img src="__G_gula__" alt="" width="32" height="32"></span><span style="display: flex; flex-direction: column; line-height: 1.4"><b style="font-weight: 700">Gula pasir</b><span><b style="font-weight: 800">Rp17.000</b><span style="color: #5C6760"> / bungkus</span></span></span></div>
+<div style="background: #FFFFFF; border: 1px solid #E6E9E4; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px"><span style="width: 48px; height: 48px; border-radius: 12px; background: #FCF5E9; display: flex; align-items: center; justify-content: center"><img src="__G_mi__" alt="" width="32" height="32"></span><span style="display: flex; flex-direction: column; line-height: 1.4"><b style="font-weight: 700">Mi instan</b><span><b style="font-weight: 800">Rp3.500</b><span style="color: #5C6760"> / bungkus</span></span></span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 64px; padding-bottom: 88px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em">Beli per karton, jual per botol</h3>
+<p style="margin: 0; color: #3E4A43; max-width: 30em">Isi satu karton, satu karung, atau satu dus cukup diatur sekali. Barang masuk dicatat dalam satuan beli, penjualan dalam satuan jual, dan sisa stok tampil dalam keduanya.</p>
+<p style="margin: 0; color: #3E4A43; max-width: 30em">Kalau sisa barang turun di bawah batas yang Anda tentukan, barang itu ditandai menipis.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; order: {{ flipOrder }}; background: #F3F5F1; border-radius: 24px; padding: 28px">
+<div style="background: #FFFFFF; border-radius: 18px; padding: 8px 16px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #EEF0EC"><span style="width: 44px; height: 44px; border-radius: 12px; background: #FCF5E9; display: flex; align-items: center; justify-content: center"><img src="__G_gula__" alt="" width="28" height="28"></span><span style="flex: 1; display: flex; flex-direction: column; line-height: 1.4"><b style="font-weight: 700">Gula pasir</b><span style="font-size: 14px; color: #5C6760">4 bal, setara 80 bungkus</span></span><span style="padding: 3px 10px; border-radius: 999px; background: #E7F0E8; color: #23472F; font-size: 14px; font-weight: 700">Aman</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #EEF0EC"><span style="width: 44px; height: 44px; border-radius: 12px; background: #FCF5E9; display: flex; align-items: center; justify-content: center"><img src="__G_minyak__" alt="" width="28" height="28"></span><span style="flex: 1; display: flex; flex-direction: column; line-height: 1.4"><b style="font-weight: 700">Minyak goreng</b><span style="font-size: 14px; color: #5C6760">3 karton, setara 36 botol</span></span><span style="padding: 3px 10px; border-radius: 999px; background: #FDF1DC; color: #8A5300; font-size: 14px; font-weight: 700">Menipis</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 0"><span style="width: 44px; height: 44px; border-radius: 12px; background: #FCF5E9; display: flex; align-items: center; justify-content: center"><img src="__G_air__" alt="" width="28" height="28"></span><span style="flex: 1; display: flex; flex-direction: column; line-height: 1.4"><b style="font-weight: 700">Air mineral</b><span style="font-size: 14px; color: #5C6760">0 dus</span></span><span style="padding: 3px 10px; border-radius: 999px; background: #FBEAE8; color: #B3261E; font-size: 14px; font-weight: 700">Habis</span></div>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 64px; padding-bottom: 88px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em">Pesan ke pemasok tanpa mengetik ulang</h3>
+<p style="margin: 0; color: #3E4A43; max-width: 30em">Barang yang menipis dikumpulkan per pemasok. Isi pesannya sudah tersusun, jumlahnya bisa diubah, lalu dikirim lewat WhatsApp seperti biasa.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #F3F5F1; border-radius: 24px; padding: 28px">
+<div style="background: #FFFFFF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<span style="display: flex; align-items: center; gap: 12px"><span style="width: 42px; height: 42px; border-radius: 50%; background: #FBE3A6; color: #23472F; font-weight: 800; display: flex; align-items: center; justify-content: center">A</span><span style="display: flex; flex-direction: column; line-height: 1.35"><b style="font-weight: 700">Agen Sembako Maju</b><span style="font-size: 14px; color: #5C6760">2 barang perlu dipesan</span></span></span>
+<div style="align-self: flex-start; background: #E7F0E8; border-radius: 16px 16px 16px 4px; padding: 12px 14px; white-space: pre-line; font-size: 15px">Halo Agen Sembako Maju, pesanan Toko Berkah Jaya:
+- Beras 3 karung
+- Minyak goreng 5 karton
+Terima kasih.</div>
+<span style="height: 46px; border-radius: 12px; background: #2F6B45; color: #FFFFFF; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">Kirim lewat WhatsApp</span>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 64px; padding-bottom: 72px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em">Rekap harian saat toko tutup</h3>
+<p style="margin: 0; color: #3E4A43; max-width: 30em">Total penjualan, barang yang masuk, dan selisih uang hari itu. Pemilik bisa membukanya dari rumah tanpa menunggu laporan dari pekerja.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; order: {{ flipOrder }}; background: #F3F5F1; border-radius: 24px; padding: 28px">
+<div style="background: #FFFFFF; border-radius: 18px; padding: 8px 18px">
+<div style="padding: 12px 0; border-bottom: 1px solid #EEF0EC; font-weight: 700">Senin, 7 Desember 2026</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #EEF0EC"><span style="color: #3E4A43">Penjualan, 62 transaksi</span><b style="font-weight: 700">Rp2.350.000</b></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #EEF0EC"><span style="color: #3E4A43">Barang masuk, 2 nota</span><b style="font-weight: 700">Rp1.150.000</b></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0"><span style="display: flex; flex-direction: column; line-height: 1.4"><b style="font-weight: 700">Selisih uang</b><span style="font-size: 14px; color: #5C6760">belum dikurangi sewa, listrik, gaji</span></span><span style="font-size: 22px; font-weight: 800">Rp1.200.000</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="cara-kerja" style="background: #FCF5E9; padding: 88px 0">
+<div style="max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: {{ padX }}; padding-right: {{ padX }}; box-sizing: border-box;">
+<div style="max-width: 640px; margin-bottom: 44px">
+<h2 style="margin: 0 0 12px; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.2; font-weight: 800; letter-spacing: -0.025em">Satu hari di toko pasar</h2>
+<p style="margin: 0; font-size: 18px; color: #3E4A43">Contoh alur di toko yang buka pukul 07.00 sampai 21.00.</p>
+</div>
+<ol style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none">
+<sc-for list="{{ hari }}" as="h" hint-placeholder-count="5">
+<li style="background: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: #23472F">{{ h.time }}</span><span aria-hidden="true" style="{{ h.tile }}"><svg viewBox="0 0 256 256" fill="currentColor" width="20" height="20"><path d="{{ h.iconT }}" opacity="0.2"></path><path d="{{ h.icon }}"></path></svg></span></span>
+<span style="font-weight: 700">{{ h.title }}</span>
+<span style="font-size: 15px; color: #3E4A43">{{ h.text }}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<section style="padding: 88px 0">
+<div style="max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: {{ padX }}; padding-right: {{ padX }}; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.2; font-weight: 800; letter-spacing: -0.025em">Pemilik dan pekerja melihat menu yang berbeda</h2>
+<p style="margin: 0; font-size: 18px; color: #3E4A43">Pekerja cukup dua halaman untuk bekerja. Harga, data barang, dan rekap uang tetap di tangan pemilik.</p>
+<span style="display: block; width: 200px; margin-top: 8px"><!--SVG:pekerja--></span>
+</div>
+<div style="flex: 1.4 1 420px; min-width: 0; background: #F3F5F1; border-radius: 24px; padding: 12px">
+<table style="width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; background: #FFFFFF; border-radius: 16px; overflow: hidden">
+<thead><tr><th scope="col" style="text-align: left; padding: 14px 18px; font-size: 14px; font-weight: 600; color: #5C6760; border-bottom: 1px solid #EEF0EC">Menu</th><th scope="col" style="text-align: center; padding: 14px 10px; font-size: 14px; font-weight: 600; color: #5C6760; border-bottom: 1px solid #EEF0EC; width: 72px">Pekerja</th><th scope="col" style="text-align: center; padding: 14px 10px; font-size: 14px; font-weight: 600; color: #5C6760; border-bottom: 1px solid #EEF0EC; width: 72px">Pemilik</th></tr></thead>
+<tbody>
+<sc-for list="{{ peran }}" as="r" hint-placeholder-count="7">
+<tr><th scope="row" style="text-align: left; padding: 13px 18px; border-bottom: 1px solid #EEF0EC; font-weight: 600">{{ r.menu }}</th>
+<td style="text-align: center; padding: 13px 10px; border-bottom: 1px solid #EEF0EC"><sc-if value="{{ r.pekerja }}" hint-placeholder-val="{{ true }}"><span role="img" aria-label="Ya" style="display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: #E7F0E8; align-items: center; justify-content: center; vertical-align: middle"><svg viewBox="0 0 256 256" fill="#23472F" width="15" height="15" aria-hidden="true"><!--IC:check:bold--></svg></span></sc-if><sc-if value="{{ r.tidak }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Tidak" style="display: inline-block; width: 12px; height: 2px; background: #B4BDB9; vertical-align: middle"></span></sc-if></td>
+<td style="text-align: center; padding: 13px 10px; border-bottom: 1px solid #EEF0EC"><span role="img" aria-label="Ya" style="display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: #E7F0E8; align-items: center; justify-content: center; vertical-align: middle"><svg viewBox="0 0 256 256" fill="#23472F" width="15" height="15" aria-hidden="true"><!--IC:check:bold--></svg></span></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="paket" style="padding: 0 0 88px">
+<div style="max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: {{ padX }}; padding-right: {{ padX }}; box-sizing: border-box;">
+<div style="max-width: 640px; margin-bottom: 40px">
+<h2 style="margin: 0 0 12px; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.2; font-weight: 800; letter-spacing: -0.025em">Paket</h2>
+<p style="margin: 0; font-size: 18px; color: #3E4A43">Selama masa uji coba semua fitur terbuka tanpa biaya. Harga setiap paket diumumkan setelah uji coba selesai.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+<sc-for list="{{ paket }}" as="k" hint-placeholder-count="3">
+<div style="{{ k.box }}">
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 21px; font-weight: 800">{{ k.name }}</h3><span style="color: {{ k.muted }}">{{ k.desc }}</span></div>
+<span style="font-size: 15px; font-weight: 700; color: {{ k.muted }}">Harga menyusul</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<sc-for list="{{ k.items }}" as="i" hint-placeholder-count="3"><li style="display: flex; gap: 10px; font-size: 15px"><svg viewBox="0 0 256 256" fill="{{ k.check }}" width="18" height="18" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><!--IC:check:bold--></svg>{{ i.t }}</li></sc-for>
+</ul>
+<a href="Auth.dc.html" style="{{ k.btn }}">{{ k.cta }}</a>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="tanya" style="padding: 0 0 96px">
+<div style="max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: {{ padX }}; padding-right: {{ padX }}; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 280px"><h2 style="margin: 0; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.2; font-weight: 800; letter-spacing: -0.025em">Pertanyaan yang sering muncul</h2></div>
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ faq }}" as="f" hint-placeholder-count="5">
+<details style="background: #F3F5F1; border-radius: 16px; padding: 0 20px">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-size: 17px; font-weight: 700; cursor: pointer">{{ f.q }}<svg viewBox="0 0 256 256" fill="#5C6760" width="20" height="20" aria-hidden="true" style="flex-shrink: 0; transition: transform 160ms"><!--IC:caret-down:bold--></svg></summary>
+<p style="margin: 0; padding: 0 0 20px; color: #3E4A43; max-width: 40em">{{ f.a }}</p>
+</details>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: {{ padX }}; padding-right: {{ padX }}; box-sizing: border-box; padding-bottom: 72px">
+<div style="background: #2F6B45; color: #FFFFFF; border-radius: 28px; padding: 44px 44px 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; overflow: hidden">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 14px; padding-bottom: 44px">
+<h2 style="margin: 0; font-size: clamp(26px, 2.8vw, 34px); line-height: 1.2; font-weight: 800; letter-spacing: -0.02em">Coba SMITH di toko Anda selama masa uji coba</h2>
+<p style="margin: 0; color: #DCEADF">Daftarkan toko, isi beberapa barang, lalu bagikan akses ke pekerja.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
+<a href="Auth.dc.html" style="height: 50px; padding: 0 24px; display: inline-flex; align-items: center; border-radius: 14px; background: #F2B63F; color: #18241C; text-decoration: none; font-weight: 700">Daftar toko gratis</a>
+<a href="Auth.dc.html" style="height: 50px; padding: 0 24px; display: inline-flex; align-items: center; border-radius: 14px; border: 1px solid #6FA182; color: #FFFFFF; text-decoration: none; font-weight: 700">Masuk</a>
+</div>
+</div>
+<span style="display: block; flex: 0 1 380px; background: #FCF5E9; border-radius: 22px 22px 0 0; padding: 20px 16px 0"><!--SVG:toko:cta--></span>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #E6E9E4">
+<div style="max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: {{ padX }}; padding-right: {{ padX }}; box-sizing: border-box; padding-top: 28px; padding-bottom: 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; color: #5C6760">
+<span style="display: flex; align-items: center; gap: 10px; color: #23472F; font-weight: 800; letter-spacing: 0.06em"><span style="display: block; width: 30px; height: 30px"><!--SVG:logo:ft--></span>SMITH</span>
+<nav aria-label="Tautan bawah" style="display: flex; flex-wrap: wrap; gap: 20px"><a href="#fitur" style="color: #3E4A43; text-decoration: none">Fitur</a><a href="#paket" style="color: #3E4A43; text-decoration: none">Paket</a><a href="Auth.dc.html" style="color: #3E4A43; text-decoration: none">Masuk</a></nav>
+<span>© 2026 SMITH</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"layout":{"editor":"enum","options":["auto","hp","laptop"],"default":"auto"},"$preview":{"width":1280,"height":6500}}'>
+class Component extends DCLogic {
+renderVals() {
+const p = this.props;
+const W = (typeof window !== 'undefined' && window.innerWidth) || 1280;
+const hp = p.layout === 'hp' || (p.layout !== 'laptop' && W < 720);
+const narrow = hp || (p.layout !== 'laptop' && W < 960);
+const motion = !(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const peran = [['Catat jual', true], ['Sisa stok', true], ['Beranda', false], ['Barang masuk', false], ['Pesan ke pemasok', false], ['Rekap harian', false], ['Data barang dan harga', false], ['Akun pekerja dan paket', false]].map((r) => ({ menu: r[0], pekerja: r[1], tidak: !r[1] }));
+const tile = (bg, fg) => 'width: 40px; height: 40px; border-radius: 12px; background: ' + bg + '; color: ' + fg + '; display: flex; align-items: center; justify-content: center;';
+const hari = [
+{ time: '07.00', title: 'Toko buka', text: 'Pekerja masuk ke SMITH dari HP masing-masing.', icon: '__ICD_storefront__', iconT: '__ICT_storefront__', tile: tile('#E7F0E8', '#23472F') },
+{ time: '10.00', title: 'Pembeli ramai', text: 'Setiap penjualan dicatat dengan beberapa ketukan.', icon: '__ICD_receipt__', iconT: '__ICT_receipt__', tile: tile('#E7F0E8', '#23472F') },
+{ time: '13.20', title: 'Minyak menipis', text: 'Minyak goreng masuk daftar barang yang perlu dipesan.', icon: '__ICD_warning__', iconT: '__ICT_warning__', tile: tile('#FDF1DC', '#8A5300') },
+{ time: '15.00', title: 'Pesan ke pemasok', text: 'Pemilik mengirim pesanan lewat WhatsApp dari daftar itu.', icon: '__ICD_chat-circle-text__', iconT: '__ICT_chat-circle-text__', tile: tile('#E7F0E8', '#23472F') },
+{ time: '21.00', title: 'Toko tutup', text: 'Rekap hari itu sudah tersedia untuk pemilik.', icon: '__ICD_chart-bar__', iconT: '__ICT_chart-bar__', tile: tile('#E7F0E8', '#23472F') }
+];
+const btn = 'height: 48px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center;';
+const mk = (name, desc, items, cta, main) => ({ name: name, desc: desc, items: items.map((t) => ({ t: t })), cta: cta,
+box: 'border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 16px;' + (main ? ' background: #23472F; color: #FFFFFF;' : ' background: #F3F5F1; color: #18241C;'),
+muted: main ? '#C9DCCB' : '#5C6760', check: main ? '#F2B63F' : '#2F6B45',
+btn: btn + (main ? ' background: #F2B63F; color: #18241C;' : ' background: #FFFFFF; color: #18241C; border: 1px solid #DDE2DC;') });
+return {
+motion: motion, padX: hp ? '20px' : '32px', flipOrder: hp ? '0' : '-1', sideDisp: narrow ? 'none' : 'flex', navDisp: hp ? 'none' : 'flex', hideSmDisp: hp ? 'none' : 'inline-flex',
+ilusStyle: hp ? 'width: 760px; position: relative; left: 50%; transform: translateX(-50%);' : 'max-width: 1200px; margin: 0 auto;',
+peran: peran, hari: hari,
+paket: [
+mk('Gratis', 'Untuk mencoba di toko kecil.', ['Satu akun pemilik', 'Catat jual dan sisa stok', 'Jumlah barang dibatasi'], 'Daftar toko', false),
+mk('Toko', 'Untuk toko dengan pekerja.', ['Semua fitur', 'Beberapa akun pekerja', 'Beranda, rekap harian, dan riwayat stok'], 'Daftar toko', true),
+mk('Pendampingan', 'Untuk toko yang ingin langsung jalan.', ['Semua fitur paket Toko', 'Data barang kami isikan', 'Pekerja dilatih di toko'], 'Tanya lewat WhatsApp', false)
+],
+faq: [
+{ q: 'Apakah SMITH bisa dipakai di HP?', a: 'Bisa. SMITH dibuka lewat browser dan tampilannya menyesuaikan HP, tablet, maupun laptop. Tidak perlu memasang aplikasi dari Play Store.' },
+{ q: 'Bagaimana kalau barang dibeli per karton tapi dijual per botol?', a: 'Atur isi satu karton di data barang. Setelah itu barang masuk dicatat per karton, penjualan per botol, dan sisa stok dihitung otomatis.' },
+{ q: 'Siapa yang membuat akun pekerja?', a: 'Pemilik, dari halaman Pengaturan. Pekerja hanya melihat Catat jual dan Sisa stok.' },
+{ q: 'Data barang saya banyak. Harus diketik satu per satu?', a: 'Tidak harus. Data bisa diimpor dari file Excel, atau pilih paket Pendampingan supaya tim kami yang mengisinya.' },
+{ q: 'Berapa harganya?', a: 'Selama masa uji coba tidak dipungut biaya. Harga setiap paket diumumkan setelah uji coba selesai.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+# Kerangka aplikasi (semua layar setelah masuk)
+
+Screenshot: `App.png` (master laptop), `MenuLaptopCiut.png`, `MenuTabletBuka.png`, `MenuHPBuka.png`, `MenuPekerjaHPBuka.png`, dan setiap layar di tiga ukuran.
+
+## Tiga tata letak
+
+| | Laptop ≥ 1180px | Tablet 700–1179px | HP < 700px |
+|---|---|---|---|
+| Menu | Sidebar 264px dengan label. Tombol `caret-double-left` menciutkannya jadi rel 88px (tombol berubah `caret-double-right`) | Rel ikon 88px permanen. Tombol `list` di top bar membuka laci 292px di atas rel | Tanpa sidebar. Tombol `list` membuka laci 292px dari kiri |
+| Top bar | 76px: cari, bantuan, lonceng, menu avatar | 76px: tombol menu, cari, bantuan, lonceng, avatar | 64px: tombol menu, logo + SMITH, lonceng, avatar |
+| Panel isi | Latar `#F3F5F1`, radius 24px, margin kanan dan bawah 16px, padding `28px 32px 40px` | Sama, padding `24px 24px 36px` | Penuh lebar, tanpa radius, padding `20px 16px 28px`, h1 24px |
+| Aksi halaman | Tombol di kanan judul | Tombol di kanan judul | Tidak ada di kepala halaman. Aksi dipindah ke dalam isi atau bilah bawah |
+
+Logo di sidebar: `aset/logo-smith.svg` 36px + teks "SMITH" 18px/800, spasi huruf 0,06em.
+
+## Isi menu
+
+Grup **Harian**: Beranda, Catat jual, **Pesanan online** (lencana jumlah pesanan Baru, `shopping-bag`), Sisa stok (lencana 3), Barang masuk, Pesan ke pemasok, Rekap harian.
+Grup **Kelola toko**: Data barang, **Catatan toko** (`book-open-text`), Retur dan penyesuaian, Pemasok, Pengaturan.
+
+Pekerja: Catat jual, Pesanan online (dengan lencana), Sisa stok, Catatan toko (tanpa judul grup, tanpa lencana stok, tanpa kartu "Masa uji coba"). Halaman Riwayat dapat dibuka dari Sisa stok.
+
+Menu baru (Pesanan online, Catatan toko) ditambahkan untuk tugas MIS 10 dan 11; acuan: `screenshot/baru/MenuBaruHPBuka.png`, `MenuBaruPekerjaHPBuka.png`, dan sidebar di papan laptop baru. Dengan 12 item, sidebar laptop setinggi 800px tidak muat bersama kartu "Masa uji coba": daftar menu boleh digulir (overflow-y auto) dan kartu tetap di dasar.
+
+Item aktif mengikuti halaman. Riwayat menandai "Sisa stok" aktif, Tambah barang menandai "Data barang" aktif. Laptop: item aktif punya garis hijau 4px (radius kanan 4px) di tepi kiri sidebar.
+
+## Top bar
+
+- Cari: placeholder "Cari barang, nota, atau pemasok", petunjuk keyboard "Ctrl K" (laptop). Pencarian global boleh diimplementasikan belakangan; tampilan wajib ada.
+- Bantuan (`question`), lonceng (`bell`, titik kuning bila ada pemberitahuan), avatar + nama ("Pemilik toko") + peran ("Pemilik") + panah. Menu avatar berisi "Keluar".
+- HP: "Keluar" ada di dasar laci, di samping avatar dan nama.
+
+## Laci (HP dan tablet)
+
+Lebar 292px, dari kiri, lapisan gelap di belakang. Kepala: logo + tombol silang. Isi: dua grup menu. Dasar: garis tipis, avatar, nama + peran, tombol "Keluar" (putih bertepi). Menutup lewat tombol silang, klik di luar, Esc, atau memilih item menu. `aria-modal`, fokus terkunci di dalam laci dan kembali ke tombol menu saat ditutup.
+
+## Kepala halaman
+
+Tombol kembali (layar anak), h1, subjudul. Judul dan subjudul tiap halaman ada di spesifikasi layar masing-masing. Beranda dan Rekap memiliki tombol tanggal ("Senin, 7 Des 2026", ikon `calendar-blank`) dan tombol gelap "Unduh rekap" (laptop dan tablet saja).
+
+## Rute yang disarankan
+
+Saran, bukan bagian desain. Pemilik mendarat di Beranda, pekerja di Catat jual.
+
+| Layar | Rute | Peran |
+|---|---|---|
+| Beranda | `/beranda` | pemilik |
+| Catat jual | `/jual` | pemilik, pekerja |
+| Sisa stok | `/stok` | pemilik, pekerja |
+| Riwayat satu barang | `/stok/{barang}` | pemilik, pekerja |
+| Barang masuk | `/barang-masuk` | pemilik |
+| Pesan ke pemasok | `/pesan-pemasok` | pemilik |
+| Rekap harian | `/rekap` | pemilik |
+| Data barang | `/barang` | pemilik |
+| Tambah / ubah barang | `/barang/tambah`, `/barang/{id}/ubah` | pemilik |
+| Retur dan penyesuaian | `/penyesuaian` | pemilik |
+| Pemasok | `/pemasok` | pemilik |
+| Pengaturan | `/pengaturan` | pemilik |
+| Pesanan online | `/pesanan`, `/pesanan/{pesanan}` | pemilik, pekerja |
+| Catatan toko | `/catatan`, `/catatan/{id}` | pemilik, pekerja (baca) |
+| Tulis / ubah catatan | `/catatan/tulis`, `/catatan/{id}/ubah` | pemilik |
+| Halaman toko pelanggan | `/toko/{slug}`, `/toko/{slug}/pesan`, `/toko/{slug}/pesanan/{kode}` | tamu (pelanggan) |
+| Halaman depan | `/` | tamu |
+| Masuk, daftar | `/masuk`, `/daftar` | tamu |
+| Panduan awal | `/mulai` | pemilik baru |

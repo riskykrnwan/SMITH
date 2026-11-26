@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SMITH, aplikasi toko (responsif)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div onKeyDown="{{ onKey }}" style="width: 100%; height: 100vh; box-sizing: border-box; position: relative; overflow: hidden; display: flex; background: #FFFFFF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #18241C; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums">
+
+<sc-if value="{{ hasSide }}" hint-placeholder-val="{{ true }}">
+<aside id="menu-samping" aria-label="Menu" style="flex-shrink: 0; height: 100%; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; overflow: hidden; transition: width 220ms ease-in-out; width: {{ sideW }}; padding: 20px {{ sidePadX }} 16px">
+<div style="display: flex; align-items: center; gap: 10px; height: 44px; flex-shrink: 0; justify-content: {{ sideHeadJustify }}">
+<span style="display: block; width: 40px; height: 40px; flex-shrink: 0"><!--SVG:logo:sa--></span>
+<sc-if value="{{ sideWide }}" hint-placeholder-val="{{ true }}">
+<span style="flex: 1; font-size: 21px; font-weight: 800; letter-spacing: 0.06em; color: #23472F">SMITH</span>
+</sc-if>
+<sc-if value="{{ sideToggle }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ toggleNav }}" aria-expanded="{{ navOpenStr }}" aria-controls="menu-samping" aria-label="Ciutkan menu" title="Ciutkan menu" style="width: 34px; height: 34px; border: 1px solid #E6E9E4; border-radius: 10px; background: #FFFFFF; color: #5C6760; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 256 256" fill="currentColor" width="16" height="16" aria-hidden="true"><!--IC:caret-double-left:bold--></svg></button>
+</sc-if>
+</div>
+<sc-if value="{{ railToggle }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ toggleNav }}" aria-expanded="{{ navOpenStr }}" aria-controls="menu-samping" aria-label="Lebarkan menu" title="Lebarkan menu" style="margin: 12px auto 0; width: 34px; height: 34px; border: 1px solid #E6E9E4; border-radius: 10px; background: #FFFFFF; color: #5C6760; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 256 256" fill="currentColor" width="16" height="16" aria-hidden="true"><!--IC:caret-double-right:bold--></svg></button>
+</sc-if>
+<nav aria-label="Menu utama" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding-top: 16px">
+<sc-if value="{{ sideGroups }}" hint-placeholder-val="{{ true }}"><span style="padding: 0 12px 6px; font-size: 14px; font-weight: 600; color: #5C6760">Harian</span></sc-if>
+<sc-for list="{{ navMain }}" as="n" hint-placeholder-count="6">
+<button type="button" onClick="{{ n.go }}" aria-current="{{ n.current }}" aria-label="{{ n.aria }}" title="{{ n.full }}" style="{{ n.style }}">
+<sc-if value="{{ n.marker }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: -16px; top: 12px; bottom: 12px; width: 4px; border-radius: 0 4px 4px 0; background: #2F6B45"></span></sc-if>
+<svg viewBox="0 0 256 256" fill="currentColor" width="22" height="22" aria-hidden="true" style="flex-shrink: 0"><path d="{{ n.dt }}" opacity="0.2"></path><path d="{{ n.d }}"></path></svg>
+<sc-if value="{{ sideWide }}" hint-placeholder-val="{{ true }}"><span style="flex: 1">{{ n.full }}</span></sc-if>
+<sc-if value="{{ n.showBadge }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="{{ n.badgeStyle }}">{{ n.badge }}</span></sc-if>
+</button>
+</sc-for>
+<sc-if value="{{ sideGroups }}" hint-placeholder-val="{{ true }}">
+<span style="padding: 14px 12px 4px; font-size: 14px; font-weight: 600; color: #5C6760">Kelola toko</span>
+</sc-if>
+<sc-if value="{{ railKelola }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="height: 1px; background: #E6E9E4; margin: 10px 8px"></span></sc-if>
+<sc-for list="{{ navKelola }}" as="n" hint-placeholder-count="4">
+<button type="button" onClick="{{ n.go }}" aria-current="{{ n.current }}" aria-label="{{ n.aria }}" title="{{ n.full }}" style="{{ n.style }}">
+<sc-if value="{{ n.marker }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: -16px; top: 12px; bottom: 12px; width: 4px; border-radius: 0 4px 4px 0; background: #2F6B45"></span></sc-if>
+<svg viewBox="0 0 256 256" fill="currentColor" width="22" height="22" aria-hidden="true" style="flex-shrink: 0"><path d="{{ n.dt }}" opacity="0.2"></path><path d="{{ n.d }}"></path></svg>
+<sc-if value="{{ sideWide }}" hint-placeholder-val="{{ true }}"><span style="flex: 1">{{ n.full }}</span></sc-if>
+</button>
+</sc-for>
+</nav>
+<sc-if value="{{ showPromo }}" hint-placeholder-val="{{ true }}">
+<div style="flex-shrink: 0; margin-top: 12px; border-radius: 18px; background: #2F6B45; color: #FFFFFF; padding: 14px; display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden">
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="display: block; width: 34px; height: 34px; flex-shrink: 0; padding: 3px; box-sizing: border-box; border-radius: 10px; background: #FCF5E9"><!--SVG:logo:sp--></span><span style="font-size: 16px; font-weight: 700">Masa uji coba</span></span>
+<span style="font-size: 14px; color: #DCEADF; line-height: 1.45">Semua fitur terbuka sampai uji coba selesai.</span>
+<button type="button" onClick="{{ goAtur }}" style="height: 38px; border: 0; border-radius: 12px; background: #FFFFFF; color: #23472F; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Lihat paket</button>
+</div>
+</sc-if>
+
+</aside>
+</sc-if>
+
+<div style="flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column">
+<header style="height: {{ topH }}; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 {{ topPadR }} 0 {{ topPadL }}">
+<sc-if value="{{ topToggle }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ toggleNav }}" aria-expanded="{{ navOpenStr }}" aria-controls="laci-menu" aria-label="Buka menu" title="Buka menu" style="width: 42px; height: 42px; flex-shrink: 0; border: 1px solid #E6E9E4; border-radius: 12px; background: #FFFFFF; color: #18241C; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 256 256" fill="currentColor" width="20" height="20" aria-hidden="true"><!--IC:list:bold--></svg></button>
+</sc-if>
+<sc-if value="{{ isHp }}" hint-placeholder-val="{{ false }}">
+<span style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px"><span style="display: block; width: 32px; height: 32px; flex-shrink: 0"><!--SVG:logo:hp--></span><span style="font-size: 18px; font-weight: 800; letter-spacing: 0.06em; color: #23472F">SMITH</span></span>
+</sc-if>
+<sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+<label style="flex: 1 1 420px; min-width: 0; max-width: 420px; display: flex; align-items: center; gap: 10px; height: 46px; box-sizing: border-box; border-radius: 14px; padding: 0 8px 0 14px; background: #F3F5F1">
+<svg viewBox="0 0 256 256" fill="#5C6760" width="18" height="18" aria-hidden="true"><!--IC:magnifying-glass:bold--></svg>
+<input aria-label="Cari" type="search" placeholder="Cari barang, nota, atau pemasok" style="border: 0; flex: 1; min-width: 0; background: transparent; font-family: inherit; font-size: 15px; color: #18241C">
+<sc-if value="{{ isLaptop }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex-shrink: 0; padding: 2px 8px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E6E9E4; font-size: 14px; font-weight: 600; color: #5C6760">Ctrl K</span></sc-if>
+</label>
+<span style="flex: 1"></span>
+<button type="button" aria-label="Bantuan" title="Bantuan" style="width: 44px; height: 44px; flex-shrink: 0; border: 1px solid #E6E9E4; border-radius: 50%; background: #FFFFFF; color: #18241C; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 256 256" fill="currentColor" width="20" height="20" aria-hidden="true"><!--IC:question:regular--></svg></button>
+</sc-if>
+<button type="button" aria-label="Notifikasi, 3 barang perlu dipesan" title="Notifikasi" style="position: relative; width: 44px; height: 44px; flex-shrink: 0; border: 1px solid #E6E9E4; border-radius: 50%; background: #FFFFFF; color: #18241C; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 256 256" fill="currentColor" width="20" height="20" aria-hidden="true"><!--IC:bell:regular--></svg><span aria-hidden="true" style="position: absolute; top: 9px; right: 10px; width: 9px; height: 9px; border-radius: 50%; background: #F2B63F; border: 2px solid #FFFFFF"></span></button>
+<button type="button" aria-label="Akun: {{ userName }}, {{ roleText }}. Buka menu akun" style="display: flex; align-items: center; gap: 10px; flex-shrink: 0; padding: 0 0 0 4px; border: 0; background: transparent; font-family: inherit; color: #18241C; text-align: left; cursor: pointer">
+<span aria-hidden="true" style="width: 42px; height: 42px; border-radius: 50%; background: #FBE3A6; color: #23472F; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ initial }}</span>
+<sc-if value="{{ isLaptop }}" hint-placeholder-val="{{ true }}"><span style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-size: 15px; font-weight: 700">{{ userName }}</span><span style="font-size: 14px; color: #5C6760">{{ roleText }}</span></span><svg viewBox="0 0 256 256" fill="#5C6760" width="16" height="16" aria-hidden="true"><!--IC:caret-down:bold--></svg></sc-if>
+</button>
+</header>
+
+<main style="flex: 1; min-height: 0; overflow-y: auto; background: #F3F5F1; margin: {{ panelMargin }}; border-radius: {{ panelRadius }}">
+<div style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: {{ mainPad }}">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<sc-if value="{{ hasBack }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ goBack }}" style="align-self: flex-start; display: flex; align-items: center; gap: 4px; min-height: 36px; padding: 0; border: 0; background: transparent; color: #2F6B45; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer"><svg viewBox="0 0 256 256" fill="currentColor" width="18" height="18" aria-hidden="true"><!--IC:caret-left:bold--></svg>{{ backLabel }}</button>
+</sc-if>
+<h1 style="margin: 0; font-size: {{ h1Size }}; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em">{{ title }}</h1>
+<p style="margin: 0; font-size: 15px; color: #5C6760">{{ sub }}</p>
+</div>
+<sc-if value="{{ hasActions }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-if value="{{ showDate }}" hint-placeholder-val="{{ true }}">
+<span style="height: 46px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 14px; background: #FFFFFF; font-weight: 600; white-space: nowrap"><svg viewBox="0 0 256 256" fill="#5C6760" width="18" height="18" aria-hidden="true"><!--IC:calendar-blank:duotone--></svg>Senin, 7 Des 2026</span>
+</sc-if>
+<sc-if value="{{ hasAction }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ actionGo }}" style="{{ S.btnDark }}"><svg viewBox="0 0 256 256" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="{{ actionIconT }}" opacity="0.2"></path><path d="{{ actionIcon }}"></path></svg>{{ actionLabel }}</button>
+</sc-if>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ onBeranda }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<sc-if value="{{ isHp }}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border-radius: 20px; padding: 6px 16px">
+<sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+<div style="{{ s.rowStyle }}">
+<span style="width: 42px; height: 42px; flex-shrink: 0; box-sizing: border-box; border: 1px solid #E6E9E4; border-radius: 12px; color: #2F6B45; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 256 256" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="{{ s.iconT }}" opacity="0.2"></path><path d="{{ s.icon }}"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35"><span style="font-size: 14px; font-weight: 600; color: #5C6760">{{ s.label }}</span><span style="font-size: 20px; font-weight: 800; letter-spacing: -0.01em">{{ s.value }}</span></span>
+<span style="font-size: 14px; color: #5C6760; text-align: right; max-width: 40%">{{ s.noteShort }}</span>
+</div>
+</sc-for>
+</section>
+</sc-if>
+<sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: {{ gridGap }}">
+<sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+<section style="{{ S.card }} padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="{{ S.iconTile }}"><svg viewBox="0 0 256 256" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="{{ s.iconT }}" opacity="0.2"></path><path d="{{ s.icon }}"></path></svg></span><h2 style="margin: 0; font-size: 16px; font-weight: 600">{{ s.label }}</h2></div>
+<span style="font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">{{ s.value }}</span>
+<span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="{{ s.chipStyle }}">{{ s.chip }}</span><span style="font-size: 14px; color: #5C6760">{{ s.note }}</span></span>
+</section>
+</sc-for>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<section style="{{ S.card }} flex: 999 1 460px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="{{ S.iconTile }}"><svg viewBox="0 0 256 256" fill="currentColor" width="20" height="20" aria-hidden="true"><!--IC:chart-bar:duotone--></svg></span>
+<h2 style="margin: 0; flex: 1; font-size: 17px; font-weight: 700">Penjualan 7 hari terakhir</h2>
+<span style="height: 38px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 10px; background: #F3F5F1; font-size: 14px; font-weight: 600">7 hari<svg viewBox="0 0 256 256" fill="currentColor" width="14" height="14" aria-hidden="true"><!--IC:caret-down:bold--></svg></span>
+</div>
+<div style="display: flex; gap: 12px; height: 330px; margin-top: auto">
+<div aria-hidden="true" style="position: relative; width: 48px; flex-shrink: 0; font-size: 14px; color: #5C6760; text-align: right"><span style="position: absolute; right: 0; bottom: 297px">3 jt</span><span style="position: absolute; right: 0; bottom: 205px">2 jt</span><span style="position: absolute; right: 0; bottom: 113px">1 jt</span><span style="position: absolute; right: 0; bottom: 21px">0</span></div>
+<div style="flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 23px; bottom: 31px; display: flex; flex-direction: column; justify-content: space-between"><span style="border-top: 1px dashed #DDE2DC"></span><span style="border-top: 1px dashed #DDE2DC"></span><span style="border-top: 1px dashed #DDE2DC"></span><span style="border-top: 1px solid #C9D1CA"></span></div>
+<div role="list" aria-label="Penjualan per hari" style="position: relative; flex: 1; display: flex; align-items: stretch; gap: 8px">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="7">
+<div role="listitem" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center">
+<button type="button" onMouseEnter="{{ b.hover }}" onFocus="{{ b.hover }}" aria-label="{{ b.aria }}" style="flex: 1; width: 100%; position: relative; font-family: inherit; display: flex; align-items: flex-end; justify-content: center; padding: 10px 0 0; border: 0; background: transparent; cursor: default; margin-bottom: 9px">
+<sc-if value="{{ b.active }}" hint-placeholder-val="{{ false }}">
+<span style="{{ b.tipStyle }}"><span style="font-size: 14px; color: #5C6760">{{ b.full }}</span><span style="font-size: 16px; font-weight: 800; color: #18241C">{{ b.valueText }}</span></span>
+</sc-if>
+<span style="{{ b.style }}"></span>
+</button>
+<span style="height: 22px; font-size: 14px; color: {{ b.labelColor }}; font-weight: {{ b.labelWeight }}; white-space: nowrap">{{ b.label }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+<section style="{{ S.card }} flex: 1 1 340px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="{{ S.iconTile }}"><svg viewBox="0 0 256 256" fill="currentColor" width="20" height="20" aria-hidden="true"><!--IC:package:duotone--></svg></span>
+<h2 style="margin: 0; flex: 1; font-size: 17px; font-weight: 700; white-space: nowrap">Stok menipis</h2>
+<button type="button" onClick="{{ goStok }}" style="{{ S.btnT }}">Lihat semua</button>
+</div>
+<sc-for list="{{ menipis }}" as="m" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: #F7F8F5">
+<span style="{{ S.glyphTile }} width: 46px; height: 46px"><img src="{{ m.icon }}" alt="" width="30" height="30"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 700">{{ m.name }}</span><span style="font-size: 14px; font-weight: 700; color: {{ m.color }}">{{ m.sisa }}</span></span>
+<span role="img" aria-label="{{ m.aria }}" style="height: 8px; border-radius: 4px; background: #E4E8E2; overflow: hidden; display: block"><span style="display: block; height: 100%; border-radius: 4px; background: {{ m.bar }}; width: {{ m.pct }}"></span></span>
+<span style="font-size: 14px; color: #5C6760">Batas pesan {{ m.batas }}</span>
+</span>
+</div>
+</sc-for>
+<button type="button" onClick="{{ goPesan }}" style="{{ S.btnS }} width: 100%; margin-top: auto">Buat pesan ke pemasok</button>
+</section>
+</div>
+<section style="{{ S.card }} padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="{{ S.iconTile }}"><svg viewBox="0 0 256 256" fill="currentColor" width="20" height="20" aria-hidden="true"><!--IC:receipt:duotone--></svg></span>
+<h2 style="margin: 0; flex: 1; font-size: 17px; font-weight: 700">Penjualan terakhir</h2>
+<button type="button" onClick="{{ goRekap }}" style="{{ S.btnT }}">Lihat rekap</button>
+</div>
+<sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: separate; border-spacing: 0">
+<thead><tr><th scope="col" style="{{ S.th }} border-radius: 10px 0 0 10px">Waktu</th><th scope="col" style="{{ S.th }}">Barang</th><th scope="col" style="{{ S.th }}">Dicatat oleh</th><th scope="col" style="{{ S.thR }}">Total</th><th scope="col" style="{{ S.th }} border-radius: 0 10px 10px 0">Status</th></tr></thead>
+<tbody>
+<sc-for list="{{ recent }}" as="r" hint-placeholder-count="4">
+<tr><td style="{{ S.td }} color: #5C6760; white-space: nowrap">{{ r.time }}</td><td style="{{ S.td }} font-weight: 600">{{ r.items }}</td><td style="{{ S.td }}">{{ r.who }}</td><td style="{{ S.tdR }} font-weight: 700">{{ r.total }}</td><td style="{{ S.td }}"><span style="{{ r.badge }}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"></span>{{ r.status }}</span></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+<sc-if value="{{ isHp }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ recent }}" as="r" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; border-top: 1px solid #EEF0EC">
+<span style="font-weight: 600">{{ r.items }}</span><span style="font-weight: 700; text-align: right">{{ r.total }}</span>
+<span style="font-size: 14px; color: #5C6760">{{ r.time }}, {{ r.who }}</span><span style="{{ r.badgeEnd }}">{{ r.status }}</span>
+</div>
+</sc-for>
+</sc-if>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ onJual }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 20px; flex-direction: {{ jualDir }}; align-items: flex-start">
+<section style="{{ S.card }} flex: 1; min-width: 0; width: 100%; box-sizing: border-box; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<label style="display: flex; align-items: center; gap: 10px; height: 48px; box-sizing: border-box; border: 1px solid #8C968F; border-radius: 14px; padding: 0 12px 0 14px">
+<svg viewBox="0 0 256 256" fill="#5C6760" width="18" height="18" aria-hidden="true"><!--IC:magnifying-glass:bold--></svg>
+<input aria-label="Cari barang" type="search" placeholder="Cari barang atau scan barcode" style="border: 0; flex: 1; min-width: 0; font-family: inherit; font-size: 15px; color: #18241C; background: transparent">
+<svg viewBox="0 0 256 256" fill="#5C6760" width="22" height="22" aria-hidden="true"><!--IC:barcode:regular--></svg>
+</label>
+<div role="tablist" aria-label="Kategori" style="display: flex; gap: 8px; flex-wrap: {{ chipWrap }}; overflow-x: auto; padding-bottom: 2px">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="5"><button type="button" role="tab" aria-selected="{{ c.sel }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax({{ tileMin }}, 1fr)); gap: 12px">
+<sc-for list="{{ tiles }}" as="t" hint-placeholder-count="5">
+<button type="button" onClick="{{ t.add }}" aria-label="Tambah {{ t.name }}" style="{{ t.style }}">
+<span style="{{ S.glyphTile }} width: 52px; height: 52px"><img src="{{ t.icon }}" alt="" width="34" height="34"></span>
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 700; line-height: 1.35">{{ t.name }}</span>
+<span style="font-size: 15px"><b style="font-weight: 800">{{ t.priceText }}</b><span style="color: #5C6760"> / {{ t.unit }}</span></span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: {{ t.stockColor }}; font-weight: 600"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: currentColor"></span>{{ t.stockText }}</span>
+</span>
+<sc-if value="{{ t.selected }}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="position: absolute; top: 10px; right: 10px; min-width: 28px; height: 28px; padding: 0 8px; box-sizing: border-box; border-radius: 14px; background: #F2B63F; color: #18241C; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ t.q }}</span>
+</sc-if>
+</button>
+</sc-for>
+</div>
+</section>
+<aside style="{{ S.card }} flex-shrink: 0; box-sizing: border-box; width: {{ cartW }}; display: flex; flex-direction: column; padding: 20px; gap: 4px">
+<div style="display: flex; align-items: center; gap: 12px; padding-bottom: 8px">
+<span style="{{ S.iconTile }}"><svg viewBox="0 0 256 256" fill="currentColor" width="20" height="20" aria-hidden="true"><!--IC:shopping-bag:duotone--></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><h2 style="margin: 0; font-size: 17px; font-weight: 700">Pesanan</h2><span style="font-size: 14px; color: #5C6760">{{ countText }}</span></span>
+<sc-if value="{{ hasLines }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ clearCart }}" style="{{ S.btnT }} color: #5C6760">Kosongkan</button></sc-if>
+</div>
+<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 12px 8px 20px">
+<span aria-hidden="true" style="width: 170px; height: 132px; display: block"><!--SVG:tas--></span>
+<span style="font-size: 16px; font-weight: 700">Belum ada barang</span>
+<span style="color: #5C6760; max-width: 24em">{{ emptyHint }}</span>
+</div>
+</sc-if>
+<sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #EEF0EC">
+<span style="{{ S.glyphTile }} width: 44px; height: 44px"><img src="{{ l.icon }}" alt="" width="28" height="28"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700">{{ l.name }}</span><span style="font-size: 14px; color: #5C6760">{{ l.priceText }} / {{ l.unit }}</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
+<span style="font-weight: 800">{{ l.lineText }}</span>
+<span style="display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: #F3F5F1">
+<button type="button" onClick="{{ l.dec }}" aria-label="Kurangi {{ l.name }}" style="{{ S.step }}">−</button>
+<span style="min-width: 28px; text-align: center; font-weight: 800">{{ l.q }}</span>
+<button type="button" onClick="{{ l.inc }}" aria-label="Tambah {{ l.name }}" style="{{ S.step }}">+</button>
+</span>
+</span>
+</div>
+</sc-for>
+<sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 8px; padding-top: 16px; border-top: 1px dashed #C9D1CA; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 600; color: #5C6760">Total</span><span style="font-size: 26px; font-weight: 800; letter-spacing: -0.02em">{{ totalText }}</span></div>
+<button type="button" onClick="{{ save }}" style="{{ saveStyle }}">Simpan penjualan</button>
+</div>
+</sc-if>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{ onStok }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<section style="{{ S.card }} padding: 22px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #5C6760">Kondisi stok hari ini</h2>
+<span style="font-size: 30px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em">5 barang</span>
+</div>
+<button type="button" onClick="{{ fPesan }}" style="{{ pesanChipStyle }}">
+<span style="display: flex">
+<sc-for list="{{ pesanAvatars }}" as="a" hint-placeholder-count="3"><span style="{{ a.style }}"><img src="{{ a.icon }}" alt="" width="24" height="24"></span></sc-for>
+</span>
+<span style="display: flex; flex-direction: column; line-height: 1.3; text-align: left"><span style="font-weight: 700">3 perlu dipesan</span><span style="font-size: 14px; color: #5C6760; font-weight: 500">Air mineral, minyak goreng, beras</span></span>
+</button>
+</div>
+<div role="img" aria-label="Dari 5 barang: 2 aman, 2 menipis, 1 habis" style="display: flex; gap: 3px; height: 14px">
+<sc-for list="{{ stokSegs }}" as="g" hint-placeholder-count="3"><span style="{{ g.bar }}"></span></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 22px">
+<sc-for list="{{ stokSegs }}" as="g" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="{{ g.dot }}"></span><span style="font-weight: 700">{{ g.label }}</span><span style="color: #5C6760">{{ g.count }} barang</span></span></sc-for>
+</div>
+</section>
+<section style="{{ S.card }} padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<h2 style="margin: 0; flex: 1; font-size: 17px; font-weight: 700; white-space: nowrap">Semua barang</h2>
+<div role="group" aria-label="Saring" style="display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: #F3F5F1">
+<button type="button" onClick="{{ fAll }}" aria-pressed="{{ pAll }}" style="{{ segAll }}">Semua 5</button>
+<button type="button" onClick="{{ fPesan }}" aria-pressed="{{ pPesan }}" style="{{ segPesan }}">Perlu dipesan 3</button>
+</div>
+</div>
+<sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: separate; border-spacing: 0">
+<thead><tr><th scope="col" style="{{ S.th }} border-radius: 10px 0 0 10px">Barang</th><th scope="col" style="{{ S.thR }}">Sisa</th><th scope="col" style="{{ S.thR }}">Setara</th><th scope="col" style="{{ S.thR }}">Batas pesan</th><th scope="col" style="{{ S.th }}">Status</th><th scope="col" style="{{ S.th }} border-radius: 0 10px 10px 0"><span style="{{ S.sr }}">Aksi</span></th></tr></thead>
+<tbody>
+<sc-for list="{{ stokRows }}" as="r" hint-placeholder-count="5">
+<tr>
+<td style="{{ S.td }}"><span style="display: flex; align-items: center; gap: 12px"><span style="{{ S.glyphTile }} width: 42px; height: 42px"><img src="{{ r.icon }}" alt="" width="28" height="28"></span><span style="display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700">{{ r.name }}</span><span style="font-size: 14px; color: #5C6760">{{ r.cat }}</span></span></span></td>
+<td style="{{ S.tdR }} font-weight: 800">{{ r.sisa }}</td>
+<td style="{{ S.tdR }} color: #5C6760">{{ r.setara }}</td>
+<td style="{{ S.tdR }}">{{ r.batas }}</td>
+<td style="{{ S.td }}"><span style="{{ r.badge }}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"></span>{{ r.status }}</span></td>
+<td style="{{ S.td }} text-align: right"><button type="button" onClick="{{ openRiwayat }}" style="{{ S.btnT }}">Riwayat</button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+<sc-if value="{{ isHp }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ stokRows }}" as="r" hint-placeholder-count="5">
+<button type="button" onClick="{{ openRiwayat }}" style="width: 100%; display: flex; gap: 12px; align-items: center; text-align: left; padding: 12px 0; border: 0; border-top: 1px solid #EEF0EC; background: transparent; font-family: inherit; color: #18241C; cursor: pointer">
+<span style="{{ S.glyphTile }} width: 44px; height: 44px"><img src="{{ r.icon }}" alt="" width="28" height="28"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700">{{ r.name }}</span><span style="font-size: 14px; color: #5C6760">{{ r.setara }}, batas {{ r.batas }}</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><span style="font-weight: 800">{{ r.sisa }}</span><span style="{{ r.badge }}">{{ r.status }}</span></span>
+</button>
+</sc-for>
+</sc-if>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ onRiwayat }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<section style="{{ S.card }} padding: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+<span style="display: flex; align-items: center; gap: 14px; flex: 1 1 240px"><span style="{{ S.glyphTile }} width: 64px; height: 64px"><img src="{{ riwayatIcon }}" alt="" width="42" height="42"></span><span style="display: flex; flex-direction: column; line-height: 1.35"><span style="font-size: 19px; font-weight: 800">Minyak goreng</span><span style="color: #5C6760">Sembako, dari Agen Sembako Maju</span></span></span>
+<span style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-size: 14px; color: #5C6760; font-weight: 600">Sisa sekarang</span><span style="font-size: 24px; font-weight: 800">3 karton <span style="font-size: 15px; font-weight: 500; color: #5C6760">36 botol</span></span></span>
+<span style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-size: 14px; color: #5C6760; font-weight: 600">Batas pesan</span><span style="font-size: 24px; font-weight: 800">5 karton</span></span>
+<span style="{{ S.badgeWarn }}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"></span>Menipis</span>
+</section>
+<section style="{{ S.card }} padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Keluar dan masuk</h2>
+<sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: separate; border-spacing: 0; min-width: 540px">
+<thead><tr><th scope="col" style="{{ S.th }} border-radius: 10px 0 0 10px">Waktu</th><th scope="col" style="{{ S.th }}">Kejadian</th><th scope="col" style="{{ S.th }}">Oleh</th><th scope="col" style="{{ S.thR }}">Perubahan</th><th scope="col" style="{{ S.thR }} border-radius: 0 10px 10px 0">Sisa</th></tr></thead>
+<tbody>
+<sc-for list="{{ ledger }}" as="e" hint-placeholder-count="5">
+<tr><td style="{{ S.td }} white-space: nowrap; color: #5C6760">{{ e.when }}</td><td style="{{ S.td }} font-weight: 600">{{ e.kind }}</td><td style="{{ S.td }}">{{ e.who }}</td><td style="{{ S.tdR }}"><span style="{{ e.chip }}">{{ e.delta }}</span></td><td style="{{ S.tdR }} font-weight: 700">{{ e.after }}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+<sc-if value="{{ isHp }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ ledger }}" as="e" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #EEF0EC">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 600">{{ e.kind }}</span><span style="font-size: 14px; color: #5C6760">{{ e.when }}, {{ e.who }}</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><span style="{{ e.chip }}">{{ e.delta }}</span><span style="font-size: 14px; color: #5C6760">sisa {{ e.after }}</span></span>
+</div>
+</sc-for>
+</sc-if>
+
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ onMasuk }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section style="{{ S.card }} padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Nota pemasok</h2>
+<div style="display: grid; grid-template-columns: {{ notaCols }}; gap: 16px">
+<!--CB:cb.pemasokMasuk|cb-pemasok-nota-->
+<label style="{{ S.label }}">Nomor nota<input type="text" placeholder="Boleh dikosongkan" style="{{ S.input }}"></label>
+<label style="{{ S.label }}">Tanggal<input type="text" value="07/12/2026" style="{{ S.input }}"></label>
+</div>
+</section>
+<section style="{{ S.card }} padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><h2 style="margin: 0; font-size: 17px; font-weight: 700">Barang di nota</h2><button type="button" style="{{ S.btnS }}">Tambah baris</button></div>
+<sc-for list="{{ masukRows }}" as="m" hint-placeholder-count="2">
+<div style="padding: 16px; border-radius: 14px; background: #F7F8F5; display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: {{ rowCols }}; gap: 12px; align-items: start">
+<!--CB:m.cbBarang|cb-barang-{{ m.idx }}|grid-column: {{ barangSpan }};-->
+<label style="{{ S.label }}">Jumlah<input type="text" value="{{ m.qty }}" style="{{ S.input }} text-align: right"></label>
+<!--CB:m.cbSatuan|cb-satuan-{{ m.idx }}-->
+<label style="{{ S.label }}"><span>Harga per {{ m.unit }}</span><input type="text" value="{{ m.price }}" style="{{ S.input }} text-align: right"></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 14px"><span style="display: flex; align-items: center; gap: 6px; color: #23472F; font-weight: 600"><svg viewBox="0 0 256 256" fill="currentColor" width="16" height="16" aria-hidden="true"><!--IC:plus:bold--></svg><span>Stok bertambah {{ m.qty }} {{ m.unit }}, setara {{ m.conv }}</span></span><span style="font-weight: 700">Subtotal {{ m.sub }}</span></div>
+</div>
+</sc-for>
+</section>
+</div>
+<aside style="{{ S.card }} flex: 1 1 280px; min-width: 0; box-sizing: border-box; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Ringkasan</h2>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span>Minyak goreng, 5 karton</span><span style="font-weight: 600">Rp975.000</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span>Air mineral, 5 dus</span><span style="font-weight: 600">Rp175.000</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 14px; border-top: 1px dashed #C9D1CA"><span style="font-weight: 600; color: #5C6760">Total</span><span style="font-size: 24px; font-weight: 800">Rp1.150.000</span></div>
+<button type="button" style="{{ S.btnP }} height: 50px; width: 100%">Simpan barang masuk</button>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{ onPesan }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax({{ pesanMin }}, 1fr)); gap: 20px; align-items: start">
+<sc-for list="{{ pesanGroups }}" as="g" hint-placeholder-count="2">
+<section style="{{ S.card }} padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #E7F0E8; color: #23472F; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ g.initial }}</span>
+<span style="flex: 1; display: flex; flex-direction: column; line-height: 1.35"><h2 style="margin: 0; font-size: 17px; font-weight: 700">{{ g.name }}</h2><span style="font-size: 14px; color: #5C6760">{{ g.phone }}</span></span>
+<span style="{{ S.badgeNeutral }}">{{ g.countText }}</span>
+</div>
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #EEF0EC">
+<span style="{{ S.glyphTile }} width: 42px; height: 42px"><img src="{{ it.icon }}" alt="" width="28" height="28"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700">{{ it.name }}</span><span style="font-size: 14px; font-weight: 600; color: {{ it.noteColor }}">{{ it.note }}</span></span>
+<span style="display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: #F3F5F1">
+<button type="button" onClick="{{ it.dec }}" aria-label="Kurangi {{ it.name }}" style="{{ S.step }}">−</button>
+<span style="min-width: 70px; text-align: center; font-weight: 700">{{ it.q }} {{ it.unit }}</span>
+<button type="button" onClick="{{ it.inc }}" aria-label="Tambah {{ it.name }}" style="{{ S.step }}">+</button>
+</span>
+</div>
+</sc-for>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 4px">
+<span style="font-size: 14px; font-weight: 600; color: #5C6760">Isi pesan</span>
+<div style="align-self: flex-start; max-width: 92%; background: #E7F0E8; color: #18241C; border-radius: 16px 16px 16px 4px; padding: 12px 14px; white-space: pre-line">{{ g.message }}</div>
+<button type="button" style="{{ S.btnP }} margin-top: 6px; height: 48px"><svg viewBox="0 0 256 256" fill="currentColor" width="18" height="18" aria-hidden="true"><!--IC:paper-plane-tilt:duotone--></svg>Kirim lewat WhatsApp</button>
+</div>
+</section>
+</sc-for>
+</div>
+<p style="margin: 16px 0 0; font-size: 14px; color: #5C6760">Tombol membuka WhatsApp dengan pesan yang sudah terisi. Pesan baru terkirim setelah pemilik menekan kirim.</p>
+</sc-if>
+
+<sc-if value="{{ onRekap }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<sc-if value="{{ isHp }}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border-radius: 20px; padding: 6px 16px">
+<sc-for list="{{ rekapStats }}" as="s" hint-placeholder-count="3">
+<div style="{{ s.rowStyle }}">
+<span style="width: 42px; height: 42px; flex-shrink: 0; box-sizing: border-box; border: 1px solid #E6E9E4; border-radius: 12px; color: #2F6B45; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 256 256" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="{{ s.iconT }}" opacity="0.2"></path><path d="{{ s.icon }}"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35"><span style="font-size: 14px; font-weight: 600; color: #5C6760">{{ s.label }}</span><span style="font-size: 20px; font-weight: 800; letter-spacing: -0.01em">{{ s.value }}</span></span>
+<span style="font-size: 14px; color: #5C6760; text-align: right; max-width: 40%">{{ s.noteShort }}</span>
+</div>
+</sc-for>
+</section>
+</sc-if>
+<sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+<sc-for list="{{ rekapStats }}" as="s" hint-placeholder-count="3">
+<section style="{{ S.card }} padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="{{ S.iconTile }}"><svg viewBox="0 0 256 256" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="{{ s.iconT }}" opacity="0.2"></path><path d="{{ s.icon }}"></path></svg></span><h2 style="margin: 0; font-size: 16px; font-weight: 600">{{ s.label }}</h2></div>
+<span style="font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">{{ s.value }}</span>
+<span style="font-size: 14px; color: #5C6760">{{ s.note }}</span>
+</section>
+</sc-for>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section style="{{ S.card }} flex: 1 1 340px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Paling sering dibeli</h2>
+<sc-for list="{{ top }}" as="p" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="{{ S.glyphTile }} width: 42px; height: 42px"><img src="{{ p.icon }}" alt="" width="28" height="28"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 700">{{ p.name }}</span><span style="font-weight: 700">{{ p.count }} transaksi</span></span>
+<span aria-hidden="true" style="height: 8px; border-radius: 4px; background: #E4E8E2; display: block; overflow: hidden"><span style="display: block; height: 100%; border-radius: 4px; background: #2F6B45; width: {{ p.pct }}"></span></span>
+</span>
+</div>
+</sc-for>
+</section>
+<section style="{{ S.card }} flex: 1 1 340px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><h2 style="margin: 0; font-size: 17px; font-weight: 700">Perlu dipesan</h2><button type="button" onClick="{{ goPesan }}" style="{{ S.btnP }}">Buat pesan</button></div>
+<sc-for list="{{ menipis }}" as="m" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #EEF0EC"><span style="{{ S.glyphTile }} width: 42px; height: 42px"><img src="{{ m.icon }}" alt="" width="28" height="28"></span><span style="flex: 1; font-weight: 700">{{ m.name }}</span><span style="{{ m.badge }}">{{ m.sisaLong }}</span></div>
+</sc-for>
+</section>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ onBarang }}" hint-placeholder-val="{{ false }}">
+<section style="{{ S.card }} padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<label style="flex: 1 1 240px; display: flex; align-items: center; gap: 10px; height: 46px; box-sizing: border-box; border: 1px solid #8C968F; border-radius: 14px; padding: 0 14px">
+<svg viewBox="0 0 256 256" fill="#5C6760" width="18" height="18" aria-hidden="true"><!--IC:magnifying-glass:bold--></svg>
+<input aria-label="Cari barang" type="search" placeholder="Cari barang" style="border: 0; flex: 1; min-width: 0; font-family: inherit; font-size: 15px; background: transparent">
+</label>
+<button type="button" style="{{ S.btnS }} flex: {{ toolBtnFlex }};">{{ imporLabel }}</button>
+<button type="button" onClick="{{ goForm }}" style="{{ S.btnP }} flex: {{ toolBtnFlex }};"><svg viewBox="0 0 256 256" fill="currentColor" width="18" height="18" aria-hidden="true"><!--IC:plus:bold--></svg>Tambah barang</button>
+</div>
+<sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: separate; border-spacing: 0">
+<thead><tr><th scope="col" style="{{ S.th }} border-radius: 10px 0 0 10px">Barang</th><th scope="col" style="{{ S.th }}">Dibeli per</th><th scope="col" style="{{ S.thR }}">Harga jual</th><th scope="col" style="{{ S.thR }}">Batas pesan</th><th scope="col" style="{{ S.th }} border-radius: 0 10px 10px 0"><span style="{{ S.sr }}">Aksi</span></th></tr></thead>
+<tbody>
+<sc-for list="{{ barang }}" as="b" hint-placeholder-count="5">
+<tr><td style="{{ S.td }}"><span style="display: flex; align-items: center; gap: 12px"><span style="{{ S.glyphTile }} width: 42px; height: 42px"><img src="{{ b.icon }}" alt="" width="28" height="28"></span><span style="display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700">{{ b.name }}</span><span style="font-size: 14px; color: #5C6760">{{ b.cat }}</span></span></span></td><td style="{{ S.td }}">{{ b.beli }}</td><td style="{{ S.tdR }} font-weight: 700">{{ b.jual }}</td><td style="{{ S.tdR }}">{{ b.batas }}</td><td style="{{ S.td }} text-align: right"><button type="button" onClick="{{ goForm }}" aria-label="Ubah {{ b.name }}" style="{{ S.btnT }}">Ubah</button></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+<sc-if value="{{ isHp }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ barang }}" as="b" hint-placeholder-count="5">
+<button type="button" onClick="{{ goForm }}" style="width: 100%; display: flex; gap: 12px; align-items: center; text-align: left; padding: 12px 0; border: 0; border-top: 1px solid #EEF0EC; background: transparent; font-family: inherit; color: #18241C; cursor: pointer">
+<span style="{{ S.glyphTile }} width: 44px; height: 44px"><img src="{{ b.icon }}" alt="" width="28" height="28"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700">{{ b.name }}</span><span style="font-size: 14px; color: #5C6760">Dibeli per {{ b.beli }}</span></span>
+<span style="font-weight: 700; white-space: nowrap">{{ b.jual }}</span>
+</button>
+</sc-for>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ onForm }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<form style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section style="{{ S.card }} padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Informasi barang</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<label style="{{ S.label }}">Nama barang<input type="text" value="Air mineral 600 ml" style="{{ S.input }}"></label>
+<!--CB:cb.kategori|cb-kategori-->
+<!--CB:cb.pemasokBarang|cb-pemasok-barang-->
+<label style="{{ S.label }}"><span>Kode barcode <span style="font-weight: 500; color: #5C6760">(opsional)</span></span><input type="text" placeholder="Ketik atau scan" style="{{ S.input }}"></label>
+</div>
+</section>
+<section style="{{ S.card }} padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Satuan</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px">
+<!--CB:cb.beli|cb-dibeli-per-->
+<label style="{{ S.label }}"><span>Isi satu {{ beliUnit }}</span><input type="text" value="24" style="{{ S.input }} text-align: right"></label>
+<!--CB:cb.jual|cb-dijual-per-->
+</div>
+<div style="display: flex; gap: 10px; align-items: flex-start; background: #E7F0E8; border-radius: 14px; padding: 12px 14px; color: #23472F; font-weight: 500"><svg viewBox="0 0 256 256" fill="currentColor" width="18" height="18" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><!--IC:info:duotone--></svg><span>1 {{ beliUnit }} berisi 24 {{ jualUnit }}. Barang masuk dicatat per {{ beliUnit }}, penjualan per {{ jualUnit }}, dan stok tampil dalam keduanya.</span></div>
+</section>
+<section style="{{ S.card }} padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Harga dan stok</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<label style="{{ S.label }}"><span>Harga jual per {{ jualUnit }}</span><input type="text" value="Rp4.000" style="{{ S.input }} text-align: right"></label>
+<label style="{{ S.label }}">Pesan ulang kalau sisa<input type="text" value="3 {{ beliUnit }}" style="{{ S.input }}"></label>
+</div>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #2F6B45">Tampilkan di halaman Catat jual</label>
+</section>
+<div style="display: flex; justify-content: flex-end; gap: 12px">
+<button type="button" onClick="{{ goBarang }}" style="{{ S.btnS }}">Batal</button>
+<button type="button" onClick="{{ goBarang }}" style="{{ S.btnP }}">Simpan barang</button>
+</div>
+</form>
+<aside style="{{ S.card }} flex: 1 1 260px; min-width: 0; box-sizing: border-box; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Tampil di Catat jual</h2>
+<div style="position: relative; border: 2px solid #2F6B45; border-radius: 16px; background: #F6FAF6; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<span style="{{ S.glyphTile }} width: 52px; height: 52px"><img src="{{ formIcon }}" alt="" width="34" height="34"></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">Air mineral 600 ml</span><span><b style="font-weight: 800">Rp4.000</b><span style="color: #5C6760"> / {{ jualUnit }}</span></span><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #5C6760"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: currentColor"></span><span>Stok diisi saat barang masuk</span></span></span>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5C6760">Gambar barang dipilih otomatis dari kategori. Bisa diganti dengan foto barang.</p>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{ onAdj }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section style="{{ S.card }} flex: 999 1 440px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Catat penyesuaian</h2>
+<div role="group" aria-label="Jenis" style="display: flex; flex-direction: {{ segDir }}; gap: 4px; padding: 4px; border-radius: 12px; background: #F3F5F1; align-self: {{ segAlign }}">
+<button type="button" onClick="{{ setRetur }}" aria-pressed="{{ prRetur }}" style="{{ segRetur }}">Retur ke pemasok</button>
+<button type="button" onClick="{{ setRusak }}" aria-pressed="{{ prRusak }}" style="{{ segRusak }}">Rusak atau kedaluwarsa</button>
+<button type="button" onClick="{{ setHitung }}" aria-pressed="{{ prHitung }}" style="{{ segHitung }}">Hitung ulang</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<!--CB:cb.adjBarang|cb-barang-retur-->
+<label style="{{ S.label }}">{{ adjQtyLabel }}<input type="text" value="{{ adjQty }}" style="{{ S.input }} text-align: right"></label>
+</div>
+<label style="{{ S.label }}">Keterangan<textarea rows="3" placeholder="{{ adjHint }}" style="{{ S.input }} height: auto; padding: 10px 14px; resize: vertical"></textarea></label>
+<div style="display: flex; gap: 10px; align-items: flex-start; background: #E7F0E8; border-radius: 14px; padding: 12px 14px; color: #23472F; font-weight: 600"><svg viewBox="0 0 256 256" fill="currentColor" width="18" height="18" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><!--IC:info:duotone--></svg><span>{{ adjPreview }}</span></div>
+<button type="button" style="{{ S.btnP }} align-self: flex-start">Simpan penyesuaian</button>
+</section>
+<section style="{{ S.card }} flex: 1 1 300px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0 0 8px; font-size: 17px; font-weight: 700">Terakhir dicatat</h2>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #EEF0EC"><span style="display: flex; flex-direction: column; line-height: 1.4"><span style="font-weight: 700">Retur minyak goreng</span><span style="font-size: 14px; color: #5C6760">Kemarin, botol bocor</span></span><span style="{{ S.chipOut }}">−1 botol</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #EEF0EC"><span style="display: flex; flex-direction: column; line-height: 1.4"><span style="font-weight: 700">Hitung ulang mi instan</span><span style="font-size: 14px; color: #5C6760">Senin, hitung gudang mingguan</span></span><span style="{{ S.chipIn }}">+5 bungkus</span></div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ onPemasok }}" hint-placeholder-val="{{ false }}">
+<section style="{{ S.card }} padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><h2 style="margin: 0; font-size: 17px; font-weight: 700">2 pemasok</h2><button type="button" style="{{ S.btnP }}"><svg viewBox="0 0 256 256" fill="currentColor" width="18" height="18" aria-hidden="true"><!--IC:plus:bold--></svg>Tambah pemasok</button></div>
+<sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: separate; border-spacing: 0; min-width: 560px">
+<thead><tr><th scope="col" style="{{ S.th }} border-radius: 10px 0 0 10px">Nama</th><th scope="col" style="{{ S.th }}">WhatsApp</th><th scope="col" style="{{ S.th }}">Barang yang dipasok</th><th scope="col" style="{{ S.th }} border-radius: 0 10px 10px 0"><span style="{{ S.sr }}">Aksi</span></th></tr></thead>
+<tbody>
+<tr><td style="{{ S.td }}"><span style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: #E7F0E8; color: #23472F; font-weight: 800; display: flex; align-items: center; justify-content: center">A</span><span style="font-weight: 700">Agen Sembako Maju</span></span></td><td style="{{ S.td }}">08xx xxxx xxxx</td><td style="{{ S.td }}">Beras, minyak goreng, gula pasir, mi instan</td><td style="{{ S.td }} text-align: right"><button type="button" style="{{ S.btnT }}">Ubah</button></td></tr>
+<tr><td style="{{ S.td }}"><span style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: #FBE3A6; color: #23472F; font-weight: 800; display: flex; align-items: center; justify-content: center">D</span><span style="font-weight: 700">Distributor Minuman</span></span></td><td style="{{ S.td }}">08xx xxxx xxxx</td><td style="{{ S.td }}">Air mineral</td><td style="{{ S.td }} text-align: right"><button type="button" style="{{ S.btnT }}">Ubah</button></td></tr>
+</tbody>
+</table>
+</div>
+</sc-if>
+<sc-if value="{{ isHp }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #EEF0EC"><span aria-hidden="true" style="width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; background: #E7F0E8; color: #23472F; font-weight: 800; display: flex; align-items: center; justify-content: center">A</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700">Agen Sembako Maju</span><span style="font-size: 14px; color: #5C6760">08xx xxxx xxxx</span><span style="font-size: 14px; color: #5C6760">Beras, minyak goreng, gula pasir, mi instan</span></span><button type="button" style="{{ S.btnT }}">Ubah</button></div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #EEF0EC"><span aria-hidden="true" style="width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; background: #FBE3A6; color: #23472F; font-weight: 800; display: flex; align-items: center; justify-content: center">D</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700">Distributor Minuman</span><span style="font-size: 14px; color: #5C6760">08xx xxxx xxxx</span><span style="font-size: 14px; color: #5C6760">Air mineral</span></span><button type="button" style="{{ S.btnT }}">Ubah</button></div>
+</sc-if>
+
+</section>
+</sc-if>
+
+<sc-if value="{{ onAtur }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 999 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section style="{{ S.card }} padding: 20px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 6px"><h2 style="margin: 0; font-size: 17px; font-weight: 700">Profil toko</h2><button type="button" style="{{ S.btnS }}">Ubah</button></div>
+<dl style="margin: 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #EEF0EC"><dt style="color: #5C6760">Nama toko</dt><dd style="margin: 0; font-weight: 700">Toko Berkah Jaya</dd></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #EEF0EC"><dt style="color: #5C6760">Lokasi</dt><dd style="margin: 0; font-weight: 700">Pasar Sentral, Blok B no. 12</dd></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #EEF0EC"><dt style="color: #5C6760">Jam buka</dt><dd style="margin: 0; font-weight: 700">07.00 sampai 21.00</dd></div>
+</dl>
+</section>
+<section style="{{ S.card }} padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"><span style="display: flex; flex-direction: column; line-height: 1.4"><h2 style="margin: 0; font-size: 17px; font-weight: 700">Akun pekerja</h2><span style="font-size: 14px; color: #5C6760">Pekerja hanya bisa membuka Catat jual dan Sisa stok.</span></span><button type="button" style="{{ S.btnS }}">Tambah akun</button></div>
+<table style="width: 100%; border-collapse: separate; border-spacing: 0">
+<thead><tr><th scope="col" style="{{ S.th }} border-radius: 10px 0 0 10px">Nama pengguna</th><th scope="col" style="{{ S.th }}">Peran</th><th scope="col" style="{{ S.th }}">Status</th><th scope="col" style="{{ S.th }} border-radius: 0 10px 10px 0"><span style="{{ S.sr }}">Aksi</span></th></tr></thead>
+<tbody>
+<tr><td style="{{ S.td }} font-weight: 700">kasir1</td><td style="{{ S.td }}">Kasir</td><td style="{{ S.td }}"><span style="{{ S.badgeOk }}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"></span>Aktif</span></td><td style="{{ S.td }} text-align: right"><button type="button" style="{{ S.btnT }}">Ubah</button></td></tr>
+<tr><td style="{{ S.td }} font-weight: 700">pelayan1</td><td style="{{ S.td }}">Pelayan</td><td style="{{ S.td }}"><span style="{{ S.badgeOk }}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"></span>Aktif</span></td><td style="{{ S.td }} text-align: right"><button type="button" style="{{ S.btnT }}">Ubah</button></td></tr>
+</tbody>
+</table>
+</section>
+</div>
+<section style="{{ S.card }} flex: 1 1 300px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><h2 style="margin: 0; font-size: 17px; font-weight: 700">Paket</h2><span style="{{ S.badgeWarnSoft }}">Masa uji coba</span></div>
+<p style="margin: 0; color: #5C6760">Semua fitur terbuka selama uji coba. Setelah itu, toko memilih salah satu paket.</p>
+<div style="border-radius: 14px; background: #F7F8F5; padding: 12px 14px"><div style="font-weight: 700">Gratis</div><div style="font-size: 14px; color: #5C6760">Satu akun, jumlah barang dan rekap dibatasi</div></div>
+<div style="border-radius: 14px; background: #F7F8F5; padding: 12px 14px"><div style="font-weight: 700">Toko</div><div style="font-size: 14px; color: #5C6760">Semua fitur dan beberapa akun pekerja</div></div>
+<div style="border-radius: 14px; background: #F7F8F5; padding: 12px 14px"><div style="font-weight: 700">Pendampingan</div><div style="font-size: 14px; color: #5C6760">Kami isi data barang dan melatih pekerja</div></div>
+<p style="margin: 0; font-size: 14px; color: #5C6760">Harga diumumkan setelah masa uji coba.</p>
+<button type="button" style="{{ S.btnS }}">Tanya lewat WhatsApp</button>
+</section>
+</div>
+</sc-if>
+
+</div>
+</main>
+
+<sc-if value="{{ showHpFooter }}" hint-placeholder-val="{{ false }}">
+<div style="flex-shrink: 0; background: #FFFFFF; border-top: 1px solid #E6E9E4; padding: 10px 16px 14px; display: flex; align-items: center; gap: 14px">
+<span style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-size: 14px; color: #5C6760">{{ countText }}</span><span style="font-size: 21px; font-weight: 800">{{ totalText }}</span></span>
+<button type="button" onClick="{{ save }}" style="{{ saveStyleHp }}">Simpan penjualan</button>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ showDrawer }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ closeNav }}" aria-label="Tutup menu" tabindex="-1" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(24, 36, 28, 0.42); cursor: pointer; z-index: 20"></button>
+<aside id="laci-menu" role="dialog" aria-modal="true" aria-label="Menu" style="position: absolute; top: 0; bottom: 0; left: 0; width: 292px; max-width: 86%; background: #FFFFFF; display: flex; flex-direction: column; z-index: 21; box-shadow: 0 12px 32px rgba(24, 36, 28, 0.2); border-radius: 0 20px 20px 0; padding: 20px 16px 16px; box-sizing: border-box">
+<div style="height: 44px; display: flex; align-items: center; gap: 10px">
+<span style="display: block; width: 40px; height: 40px"><!--SVG:logo:dr--></span>
+<span style="flex: 1; font-size: 21px; font-weight: 800; letter-spacing: 0.06em; color: #23472F">SMITH</span>
+<button type="button" onClick="{{ closeNav }}" aria-label="Tutup menu" style="width: 40px; height: 40px; border: 1px solid #E6E9E4; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 256 256" fill="#18241C" width="18" height="18" aria-hidden="true"><!--IC:x:bold--></svg></button>
+</div>
+<nav aria-label="Menu utama" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-top: 20px">
+<sc-if value="{{ isOwner }}" hint-placeholder-val="{{ true }}"><span style="padding: 0 12px 6px; font-size: 14px; font-weight: 600; color: #5C6760">Harian</span></sc-if>
+<sc-for list="{{ drawerMain }}" as="n" hint-placeholder-count="6">
+<button type="button" onClick="{{ n.go }}" aria-current="{{ n.current }}" style="{{ n.style }}"><svg viewBox="0 0 256 256" fill="currentColor" width="22" height="22" aria-hidden="true" style="flex-shrink: 0"><path d="{{ n.dt }}" opacity="0.2"></path><path d="{{ n.d }}"></path></svg><span style="flex: 1">{{ n.full }}</span><sc-if value="{{ n.showBadge }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="{{ n.badgeStyle }}">{{ n.badge }}</span></sc-if></button>
+</sc-for>
+<sc-if value="{{ isOwner }}" hint-placeholder-val="{{ true }}">
+<span style="padding: 18px 12px 6px; font-size: 14px; font-weight: 600; color: #5C6760">Kelola toko</span>
+<sc-for list="{{ drawerKelola }}" as="n" hint-placeholder-count="4">
+<button type="button" onClick="{{ n.go }}" aria-current="{{ n.current }}" style="{{ n.style }}"><svg viewBox="0 0 256 256" fill="currentColor" width="22" height="22" aria-hidden="true" style="flex-shrink: 0"><path d="{{ n.dt }}" opacity="0.2"></path><path d="{{ n.d }}"></path></svg><span style="flex: 1">{{ n.full }}</span></button>
+</sc-for>
+</sc-if>
+</nav>
+<div style="flex-shrink: 0; padding-top: 14px; border-top: 1px solid #E6E9E4; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: #FBE3A6; color: #23472F; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ initial }}</span><span style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-weight: 700">{{ userName }}</span><span style="font-size: 14px; color: #5C6760">{{ roleText }}</span></span></span>
+<button type="button" style="{{ S.btnS }} height: 40px">Keluar</button>
+</div>
+</aside>
+</sc-if>
+
+<sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 30; background: rgba(24, 36, 28, 0.42); display: flex; align-items: center; justify-content: center; padding: 16px">
+<div role="dialog" aria-modal="true" aria-labelledby="judul-simpan" style="width: 100%; max-width: 380px; box-sizing: border-box; background: #FFFFFF; border-radius: 24px; padding: 28px 24px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; box-shadow: 0 20px 48px rgba(24, 36, 28, 0.25)">
+<!--SVG:centang-->
+<h2 id="judul-simpan" style="margin: 4px 0 0; font-size: 21px; font-weight: 800">Penjualan disimpan</h2>
+<p style="margin: 0; color: #5C6760">{{ lastText }}. Stok sudah dikurangi.</p>
+<button type="button" onClick="{{ newSale }}" style="{{ S.btnP }} width: 100%; height: 50px; margin-top: 16px">Catat penjualan baru</button>
+<button type="button" onClick="{{ undo }}" style="{{ S.btnT }} width: 100%; height: 44px; color: #5C6760">Batalkan penjualan ini</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"layout":{"editor":"enum","options":["auto","hp","tablet","laptop"],"default":"auto"},"role":{"editor":"enum","options":["pemilik","pekerja"],"default":"pemilik"},"screen":{"editor":"enum","options":["beranda","jual","stok","riwayat","masuk","pesan","rekap","barang","barangForm","penyesuaian","pemasok","pengaturan"],"default":"beranda"},"menu":{"editor":"enum","options":["bawaan","buka","tutup"],"default":"bawaan"},"saved":{"editor":"enum","options":["tidak","ya"],"default":"tidak"},"demo":{"editor":"enum","options":["tidak","satuanBaru","pemasokBaru"],"default":"tidak"},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { w: (typeof window !== 'undefined' ? window.innerWidth : 1280), screen: null, navOpen: null, cat: 'semua', qty: { beras: 2, minyak: 1 }, saved: null, last: null, filter: 'semua', pq: { beras: 3, minyak: 5, air: 5 }, adj: 'retur', hover: 6, cb: (props.demo === 'satuanBaru' ? { beli: { value: 'dus', query: 'sisir' } } : (props.demo === 'pemasokBaru' ? { pemasokMasuk: { value: 'Agen Sembako Maju', query: 'Toko Sinar' } } : {})), cbOpen: (props.demo === 'satuanBaru' ? 'beli' : (props.demo === 'pemasokBaru' ? 'pemasokMasuk' : null)), lists: {} };
+this.onResize = () => { this.setState({ w: window.innerWidth }); };
+}
+componentDidMount() { window.addEventListener('resize', this.onResize); }
+componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+renderVals() {
+const p = this.props;
+const w = this.state.w || 1280;
+const lay = (p.layout === 'hp' || p.layout === 'tablet' || p.layout === 'laptop') ? p.layout : (w < 700 ? 'hp' : (w < 1180 ? 'tablet' : 'laptop'));
+const hp = lay === 'hp', tablet = lay === 'tablet', laptop = lay === 'laptop', wide = !hp;
+const owner = p.role !== 'pekerja';
+const motion = !(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const ownerScreens = ['beranda', 'jual', 'stok', 'masuk', 'pesan', 'rekap', 'barang', 'penyesuaian', 'pemasok', 'pengaturan', 'riwayat', 'barangForm'];
+const allowed = owner ? ownerScreens : ['jual', 'stok', 'riwayat'];
+let screen = this.state.screen || p.screen || (owner ? 'beranda' : 'jual');
+if (allowed.indexOf(screen) < 0) { screen = 'jual'; }
+const menuProp = p.menu === 'buka' ? true : (p.menu === 'tutup' ? false : null);
+const open = this.state.navOpen !== null ? this.state.navOpen : (menuProp !== null ? menuProp : laptop);
+const setOpen = (v) => { this.setState({ navOpen: v }); };
+const go = (s) => () => { const next = { screen: s, saved: false }; if (!laptop) { next.navOpen = false; } this.setState(next); };
+
+const cbS = this.state.cb || {};
+const lists = this.state.lists || {};
+const cbOpenKey = this.state.cbOpen;
+const cbOptStyle = (sel) => 'display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 0 10px; border: 0; border-radius: 10px; font-family: inherit; font-size: 15px; text-align: left; cursor: pointer;' + (sel ? ' background: #E7F0E8; color: #23472F; font-weight: 700;' : ' background: transparent; color: #18241C; font-weight: 500;');
+const tidy = (v, lower) => { const t = String(v || '').trim().replace(/\s+/g, ' '); return lower ? t.toLowerCase() : t.charAt(0).toUpperCase() + t.slice(1); };
+const mkCb = (key, c) => {
+const st = cbS[key] || {};
+const value = st.value !== undefined ? st.value : c.value;
+const isOpen = cbOpenKey === key;
+const typing = isOpen && typeof st.query === 'string';
+const q = typing ? st.query.trim().toLowerCase() : '';
+const all = c.options.concat(lists[c.list] || []);
+const opts = q ? all.filter((o) => o.toLowerCase().indexOf(q) >= 0) : all;
+const exact = all.some((o) => o.toLowerCase() === q);
+const canAdd = !!c.add && q.length > 0 && !exact;
+const name = typing ? tidy(st.query, c.lower) : '';
+const setVal = (v, added) => { const next = Object.assign({}, this.state.cb || {}); next[key] = { value: v, query: null, added: !!added }; this.setState({ cb: next, cbOpen: null }); };
+const doAdd = () => { if (!name) { return; } const l = Object.assign({}, this.state.lists || {}); l[c.list] = (l[c.list] || []).concat([name]); const next = Object.assign({}, this.state.cb || {}); next[key] = { value: name, query: null, added: true }; this.setState({ lists: l, cb: next, cbOpen: null }); };
+const added = !!st.added && !isOpen;
+return {
+label: c.label, text: typing ? st.query : value, placeholder: c.placeholder || 'Pilih atau ketik',
+expanded: isOpen ? 'true' : 'false', isOpen: isOpen,
+box: 'display: flex; align-items: center; height: 46px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; border: ' + (isOpen ? '2px solid #2F6B45' : '1px solid #8C968F') + ';',
+caretStyle: isOpen ? 'transform: rotate(180deg);' : '',
+showGroup: !q && opts.length > 0, groupLabel: c.groupLabel || 'Pilihan',
+opts: opts.map((o) => ({ label: o, sel: o === value ? 'true' : 'false', isSel: o === value, pick: () => setVal(o), style: cbOptStyle(o === value) })),
+empty: opts.length === 0, emptyText: c.add ? 'Belum ada di daftar.' : 'Tidak ada yang cocok.',
+canAdd: canAdd, addText: (c.addLabel || 'Tambah') + ' "' + name + '"', add: doAdd,
+open: () => { if (this.state.cbOpen !== key) { this.setState({ cbOpen: key }); } },
+toggle: () => { const next = Object.assign({}, this.state.cb || {}); next[key] = { value: value, query: null }; this.setState({ cb: next, cbOpen: isOpen ? null : key }); },
+type: (e) => { const v = e && e.target ? e.target.value : ''; const next = Object.assign({}, this.state.cb || {}); next[key] = { value: value, query: v }; this.setState({ cb: next, cbOpen: key }); },
+key: (e) => { if (!e) { return; } if (e.key === 'Escape') { this.setState({ cbOpen: null }); } else if (e.key === 'Enter') { e.preventDefault && e.preventDefault(); const hit = all.filter((o) => o.toLowerCase() === q)[0] || (q ? opts[0] : null); if (hit) { setVal(hit); } else if (canAdd) { doAdd(); } } },
+hasHint: added ? !!c.addedHint : !!c.hint, hint: added ? c.addedHint : (c.hint || ''),
+hintStyle: 'font-size: 14px; font-weight: 500; color: ' + (added ? '#23472F' : '#5C6760') + ';',
+value: value
+};
+};
+const SATUAN_BELI = ['karton', 'dus', 'bal', 'karung', 'sak', 'papan', 'renteng', 'pak', 'lusin', 'kodi', 'slop', 'ikat'];
+const SATUAN_JUAL = ['botol', 'bungkus', 'sachet', 'butir', 'pcs', 'kg', 'gram', 'liter', 'papan', 'renteng', 'pak'];
+const PEMASOK = ['Agen Sembako Maju', 'Distributor Minuman'];
+const BARANG = ['Beras', 'Minyak goreng', 'Gula pasir', 'Mi instan', 'Air mineral'];
+const cb = {
+kategori: mkCb('kategori', { label: 'Kategori', value: 'Minuman', options: ['Sembako', 'Makanan', 'Minuman', 'Bumbu dan saus', 'Kemasan', 'Sabun dan kebersihan'], list: 'kategori', add: true, addLabel: 'Tambah kategori', addedHint: 'Kategori baru tersimpan dan bisa dipakai untuk barang lain.' }),
+pemasokBarang: mkCb('pemasokBarang', { label: 'Pemasok', value: 'Distributor Minuman', options: PEMASOK, list: 'pemasok', add: true, addLabel: 'Tambah pemasok', addedHint: 'Pemasok baru ditambahkan. Nomor WhatsApp-nya bisa dilengkapi di halaman Pemasok.' }),
+beli: mkCb('beli', { label: 'Dibeli per', value: 'dus', options: SATUAN_BELI, list: 'satuanBeli', add: true, lower: true, addLabel: 'Tambah satuan', groupLabel: 'Satuan yang sering dipakai', hint: 'Satuan saat barang datang dari pemasok.', addedHint: 'Satuan baru tersimpan di daftar toko Anda.' }),
+jual: mkCb('jual', { label: 'Dijual per', value: 'botol', options: SATUAN_JUAL, list: 'satuanJual', add: true, lower: true, addLabel: 'Tambah satuan', groupLabel: 'Satuan yang sering dipakai', hint: 'Satuan saat barang dijual ke pembeli.', addedHint: 'Satuan baru tersimpan di daftar toko Anda.' }),
+pemasokMasuk: mkCb('pemasokMasuk', { label: 'Pemasok', value: 'Agen Sembako Maju', options: PEMASOK, list: 'pemasok', add: true, addLabel: 'Tambah pemasok', addedHint: 'Pemasok baru ditambahkan. Nomor WhatsApp-nya bisa dilengkapi di halaman Pemasok.' }),
+adjBarang: mkCb('adjBarang', { label: 'Barang', value: 'Minyak goreng', options: BARANG, list: 'barang', add: false, placeholder: 'Cari barang' })
+};
+const G = { beras: '__G_beras__', minyak: '__G_minyak__', gula: '__G_gula__', mi: '__G_mi__', air: '__G_air__' };
+const S = {
+card: 'background: #FFFFFF; border-radius: 20px; box-sizing: border-box;',
+iconTile: 'width: 42px; height: 42px; flex-shrink: 0; box-sizing: border-box; border: 1px solid #E6E9E4; border-radius: 12px; color: #2F6B45; display: flex; align-items: center; justify-content: center;',
+glyphTile: 'flex-shrink: 0; box-sizing: border-box; border-radius: 12px; background: #FCF5E9; display: flex; align-items: center; justify-content: center;',
+input: 'height: 46px; box-sizing: border-box; width: 100%; min-width: 0; border: 1px solid #8C968F; border-radius: 12px; padding: 0 14px; font-family: inherit; font-size: 15px; font-weight: 500; color: #18241C; background: #FFFFFF;',
+label: 'display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600;',
+btnP: 'height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: #2F6B45; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;',
+btnDark: 'height: 46px; padding: 0 18px; border: 0; border-radius: 14px; background: #23472F; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;',
+btnS: 'height: 46px; padding: 0 18px; border: 1px solid #DDE2DC; border-radius: 12px; background: #FFFFFF; color: #18241C; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;',
+btnT: 'min-height: 38px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: #2F6B45; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap;',
+step: 'width: 34px; height: 34px; border: 0; border-radius: 50%; background: #FFFFFF; color: #18241C; font-family: inherit; font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 0 1px 2px rgba(24, 36, 28, 0.12);',
+th: 'text-align: left; padding: 11px 16px; font-size: 14px; font-weight: 600; color: #5C6760; background: #F3F5F1; white-space: nowrap; position: relative;',
+thR: 'text-align: right; padding: 11px 16px; font-size: 14px; font-weight: 600; color: #5C6760; background: #F3F5F1; white-space: nowrap;',
+td: 'padding: 14px 16px; border-bottom: 1px solid #EEF0EC; vertical-align: middle;',
+tdR: 'padding: 14px 16px; border-bottom: 1px solid #EEF0EC; vertical-align: middle; text-align: right; white-space: nowrap;',
+sr: 'position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;'
+};
+const badge = 'display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 20px; white-space: nowrap;';
+S.badgeOk = badge + ' background: #E7F0E8; color: #23472F;';
+S.badgeWarn = badge + ' background: #FDF1DC; color: #8A5300;';
+S.badgeBad = badge + ' background: #FBEAE8; color: #B3261E;';
+S.badgeNeutral = badge + ' background: #F3F5F1; color: #3E4A43;';
+S.badgeWarnSoft = badge + ' background: #FBE3A6; color: #23472F;';
+S.chipIn = badge + ' background: #E7F0E8; color: #23472F;';
+S.chipOut = badge + ' background: #F3F5F1; color: #3E4A43;';
+
+const NAV = {
+beranda: { l: 'Beranda', d: '__ICD_squares-four__', dt: '__ICT_squares-four__' },
+jual: { l: 'Catat jual', d: '__ICD_receipt__', dt: '__ICT_receipt__' },
+stok: { l: 'Sisa stok', d: '__ICD_package__', dt: '__ICT_package__', badge: owner ? '3' : '', badgeAria: '3 perlu dipesan' },
+masuk: { l: 'Barang masuk', d: '__ICD_tray-arrow-down__', dt: '__ICT_tray-arrow-down__' },
+pesan: { l: 'Pesan ke pemasok', d: '__ICD_chat-circle-text__', dt: '__ICT_chat-circle-text__' },
+rekap: { l: 'Rekap harian', d: '__ICD_chart-bar__', dt: '__ICT_chart-bar__' },
+barang: { l: 'Data barang', d: '__ICD_tag__', dt: '__ICT_tag__' },
+penyesuaian: { l: 'Retur dan penyesuaian', d: '__ICD_arrow-counter-clockwise__', dt: '__ICT_arrow-counter-clockwise__' },
+pemasok: { l: 'Pemasok', d: '__ICD_truck__', dt: '__ICT_truck__' },
+pengaturan: { l: 'Pengaturan', d: '__ICD_gear-six__', dt: '__ICT_gear-six__' }
+};
+let activeKey = screen;
+if (screen === 'riwayat') { activeKey = 'stok'; }
+if (screen === 'barangForm') { activeKey = 'barang'; }
+const sideWide = laptop && open;
+const rowStyle = (a) => 'position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 42px; padding: 0 12px; border: 0; border-radius: 12px; font-family: inherit; font-size: 15px; text-align: left; white-space: nowrap; cursor: pointer;' + (a ? ' background: #E7F0E8; color: #23472F; font-weight: 700;' : ' background: transparent; color: #3E4A43; font-weight: 500;');
+const iconStyle = (a) => 'position: relative; display: flex; align-items: center; justify-content: center; width: 48px; height: 46px; margin: 0 auto; border: 0; border-radius: 12px; cursor: pointer;' + (a ? ' background: #E7F0E8; color: #23472F;' : ' background: transparent; color: #3E4A43;');
+const badgeWide = 'min-width: 24px; height: 24px; padding: 0 7px; box-sizing: border-box; border-radius: 12px; background: #FDF1DC; color: #8A5300; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center;';
+const badgeRail = 'position: absolute; top: 4px; right: 4px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #F2B63F; color: #18241C; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center;';
+const mainKeys = owner ? ['beranda', 'jual', 'stok', 'masuk', 'pesan', 'rekap'] : ['jual', 'stok'];
+const kelolaKeys = owner ? ['barang', 'penyesuaian', 'pemasok', 'pengaturan'] : [];
+const mk = (k, wideItem) => {
+const a = k === activeKey, b = NAV[k].badge || '';
+return { dt: NAV[k].dt, full: NAV[k].l, aria: b ? NAV[k].l + ', ' + NAV[k].badgeAria : NAV[k].l, d: NAV[k].d, go: go(k), current: a ? 'page' : 'false', style: wideItem ? rowStyle(a) : iconStyle(a), marker: wideItem && a && laptop, showBadge: !!b, badge: b, badgeStyle: wideItem ? badgeWide : badgeRail };
+};
+
+let parent = null;
+if (screen === 'riwayat') { parent = 'stok'; }
+if (screen === 'barangForm') { parent = 'barang'; }
+const backNames = { stok: 'Sisa stok', barang: 'Data barang' };
+const titles = { beranda: 'Selamat pagi', jual: 'Catat penjualan', stok: 'Sisa stok', masuk: 'Barang masuk', pesan: 'Pesan ke pemasok', rekap: 'Rekap harian', barang: 'Data barang', penyesuaian: 'Retur dan penyesuaian', pemasok: 'Pemasok', pengaturan: 'Pengaturan', riwayat: 'Riwayat minyak goreng', barangForm: 'Tambah barang' };
+const subs = { beranda: 'Ringkasan Toko Berkah Jaya hari ini.', jual: 'Pilih barang yang dibeli, atur jumlahnya, lalu simpan.', stok: 'Dihitung otomatis dari penjualan, barang masuk, dan penyesuaian.', masuk: 'Salin isi nota pemasok. Satuan beli diubah ke satuan jual otomatis.', pesan: 'Barang di bawah batas, dikelompokkan per pemasok.', rekap: 'Ringkasan uang dan barang dalam satu hari.', barang: 'Satuan, harga jual, dan batas pesan ulang setiap barang.', penyesuaian: 'Untuk barang rusak, kedaluwarsa, dikembalikan, atau hasil hitung ulang.', pemasok: 'Dipakai saat mencatat barang masuk dan mengirim pesan.', pengaturan: 'Profil toko, akun pekerja, dan paket langganan.', riwayat: 'Semua kejadian yang mengubah stok barang ini.', barangForm: 'Diisi sekali, dipakai di semua pencatatan.' };
+const ACT = {
+beranda: { l: 'Unduh rekap', i: '__ICD_download-simple__', it: '__ICT_download-simple__', g: () => {} },
+stok: { l: 'Buat pesan ke pemasok', i: '__ICD_chat-circle-text__', it: '__ICT_chat-circle-text__', g: go('pesan') },
+rekap: { l: 'Unduh rekap', i: '__ICD_download-simple__', it: '__ICT_download-simple__', g: () => {} }
+};
+const act = (owner && wide) ? ACT[screen] : null;
+const showDate = wide && (screen === 'beranda' || screen === 'rekap');
+
+const items = [
+{ id: 'beras', name: 'Beras', unit: 'kg', price: 14000, cat: 'sembako', stock: 'Sisa 25 kg', low: true },
+{ id: 'minyak', name: 'Minyak goreng', unit: 'botol', price: 18000, cat: 'sembako', stock: 'Sisa 36 botol', low: true },
+{ id: 'gula', name: 'Gula pasir', unit: 'bungkus', price: 17000, cat: 'sembako', stock: 'Sisa 80 bungkus', low: false },
+{ id: 'mi', name: 'Mi instan', unit: 'bungkus', price: 3500, cat: 'makanan', stock: 'Sisa 240 bungkus', low: false },
+{ id: 'air', name: 'Air mineral', unit: 'botol', price: 4000, cat: 'minuman', stock: 'Habis', low: true, out: true }
+];
+const CATS = [['semua', 'Semua'], ['sembako', 'Sembako'], ['makanan', 'Makanan'], ['minuman', 'Minuman']];
+const cat = this.state.cat;
+const cats = CATS.map((c) => ({ label: c[1], sel: c[0] === cat ? 'true' : 'false', pick: () => { this.setState({ cat: c[0] }); }, style: 'height: 40px; padding: 0 16px; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer;' + (c[0] === cat ? ' border: 1px solid #2F6B45; background: #2F6B45; color: #FFFFFF;' : ' border: 1px solid #DDE2DC; background: #FFFFFF; color: #3E4A43;') }));
+const rp = (n) => 'Rp' + n.toLocaleString('id-ID');
+const qty = this.state.qty;
+const setQ = (id, v) => { const next = Object.assign({}, this.state.qty); if (v <= 0) { delete next[id]; } else { next[id] = v; } this.setState({ qty: next }); };
+const tileBase = 'position: relative; text-align: left; box-sizing: border-box; border-radius: 16px; padding: 14px; font-family: inherit; color: #18241C; display: flex; flex-direction: column; gap: 12px; cursor: pointer;';
+const tiles = items.filter((it) => cat === 'semua' || it.cat === cat).map((it) => { const q = qty[it.id] || 0; return { name: it.name, unit: it.unit, icon: G[it.id], q: q, selected: q > 0, priceText: rp(it.price), stockText: it.stock, stockColor: it.out ? '#B3261E' : (it.low ? '#8A5300' : '#5C6760'), style: tileBase + (q > 0 ? ' background: #F6FAF6; border: 2px solid #2F6B45; padding: 13px;' : ' background: #FFFFFF; border: 1px solid #E6E9E4;'), add: () => setQ(it.id, q + 1) }; });
+const lines = items.filter((it) => (qty[it.id] || 0) > 0).map((it) => { const q = qty[it.id]; return { name: it.name, unit: it.unit, icon: G[it.id], q: q, priceText: rp(it.price), lineText: rp(q * it.price), dec: () => setQ(it.id, q - 1), inc: () => setQ(it.id, q + 1) }; });
+const total = items.reduce((s, it) => s + (qty[it.id] || 0) * it.price, 0);
+const count = lines.reduce((s, l) => s + l.q, 0);
+const btnBase = 'border: 0; border-radius: 14px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer;';
+const on = ' background: #2F6B45; color: #FFFFFF;', off = ' background: #E6E9E4; color: #5C6760;';
+const savedProp = p.saved === 'ya';
+const saved = this.state.saved !== null ? this.state.saved : savedProp;
+const last = this.state.last || { total: 46000, count: 3 };
+
+const stats = [
+{ noteShort: '+6% dari kemarin', label: 'Penjualan hari ini', value: 'Rp2.350.000', chip: '+6%', note: 'dari kemarin', chipStyle: S.chipIn, icon: '__ICD_money__', iconT: '__ICT_money__' },
+{ noteShort: '2 nota', label: 'Barang masuk', value: 'Rp1.150.000', chip: '2 nota', note: 'dari 2 pemasok', chipStyle: S.badgeNeutral, icon: '__ICD_tray-arrow-down__', iconT: '__ICT_tray-arrow-down__' },
+{ noteShort: '1 habis', label: 'Perlu dipesan', value: '3 barang', chip: '1 habis', note: 'air mineral', chipStyle: S.badgeBad, icon: '__ICD_package__', iconT: '__ICT_package__' }
+];
+const DAYS = [['Sel', 'Selasa, 1 Des', 1900000], ['Rab', 'Rabu, 2 Des', 2100000], ['Kam', 'Kamis, 3 Des', 2000000], ['Jum', 'Jumat, 4 Des', 1750000], ['Sab', 'Sabtu, 5 Des', 2450000], ['Min', 'Minggu, 6 Des', 2200000], ['Sen', 'Senin, 7 Des', 2350000]];
+const maxV = 3000000, plotH = 276;
+const hov = this.state.hover;
+const bars = DAYS.map((d, i) => {
+const h = Math.round(d[2] / maxV * plotH);
+const a = i === hov, today = i === 6;
+const tipPos = i >= 5 ? 'right: 0;' : (i <= 1 ? 'left: 0;' : 'left: 50%; transform: translateX(-50%);');
+const tipStyle = 'position: absolute; ' + tipPos + ' bottom: ' + (h + 10) + 'px; background: #FFFFFF; border-radius: 12px; box-shadow: 0 6px 20px rgba(24, 36, 28, 0.14); padding: 8px 12px; white-space: nowrap; text-align: left; z-index: 2; display: flex; flex-direction: column; line-height: 1.35;';
+return { tipStyle: tipStyle, tipPos: tipPos, label: today ? 'Hari ini' : d[0], full: d[1], valueText: rp(d[2]), aria: d[1] + ', ' + rp(d[2]), active: a, tipBottom: (h + 10) + 'px', labelColor: a ? '#18241C' : '#5C6760', labelWeight: a ? '700' : '500', hover: () => { this.setState({ hover: i }); }, style: 'display: block; width: 100%; max-width: 46px; height: ' + h + 'px; border-radius: 8px 8px 4px 4px; background: ' + (a ? '#2F6B45' : '#CFE0D0') + ';' };
+});
+const MEN = [
+{ id: 'air', name: 'Air mineral', sisa: 0, batas: 3, unit: 'dus' },
+{ id: 'minyak', name: 'Minyak goreng', sisa: 3, batas: 5, unit: 'karton' },
+{ id: 'beras', name: 'Beras', sisa: 1, batas: 2, unit: 'karung' }
+];
+const menipis = MEN.map((m) => ({ name: m.name, icon: G[m.id], sisa: m.sisa === 0 ? 'Habis' : m.sisa + ' ' + m.unit, sisaLong: m.sisa === 0 ? 'Habis' : 'Sisa ' + m.sisa + ' ' + m.unit, badge: m.sisa === 0 ? S.badgeBad : S.badgeWarn, color: m.sisa === 0 ? '#B3261E' : '#8A5300', bar: m.sisa === 0 ? '#B3261E' : '#F2B63F', pct: Math.max(4, Math.round(m.sisa / m.batas * 100)) + '%', batas: m.batas + ' ' + m.unit, aria: 'Sisa ' + m.sisa + ' dari batas ' + m.batas + ' ' + m.unit }));
+const recentRaw = [
+{ time: '10.42', items: 'Beras 2 kg, minyak goreng 1 botol', who: 'kasir1', total: 'Rp46.000', status: 'Tersimpan', badge: S.badgeOk },
+{ time: '10.31', items: 'Mi instan 5 bungkus', who: 'pelayan1', total: 'Rp17.500', status: 'Tersimpan', badge: S.badgeOk },
+{ time: '10.18', items: 'Air mineral 2 botol', who: 'kasir1', total: 'Rp8.000', status: 'Dibatalkan', badge: S.badgeNeutral },
+{ time: '10.05', items: 'Gula pasir 1 bungkus', who: 'pelayan1', total: 'Rp17.000', status: 'Tersimpan', badge: S.badgeOk }
+];
+const recent = recentRaw.map((r) => Object.assign({ badgeEnd: r.badge + ' justify-self: end;' }, r));
+
+const stokData = [
+{ id: 'air', name: 'Air mineral', cat: 'Minuman', qty: 0, unit: 'dus', batas: 3, setara: '0 botol' },
+{ id: 'minyak', name: 'Minyak goreng', cat: 'Sembako', qty: 3, unit: 'karton', batas: 5, setara: '36 botol' },
+{ id: 'beras', name: 'Beras', cat: 'Sembako', qty: 1, unit: 'karung', batas: 2, setara: '25 kg' },
+{ id: 'gula', name: 'Gula pasir', cat: 'Sembako', qty: 4, unit: 'bal', batas: 2, setara: '80 bungkus' },
+{ id: 'mi', name: 'Mi instan', cat: 'Makanan', qty: 6, unit: 'dus', batas: 3, setara: '240 bungkus' }
+];
+const stokRows = stokData.filter((r) => this.state.filter === 'semua' || r.qty < r.batas).map((r) => {
+const habis = r.qty === 0, warn = r.qty > 0 && r.qty < r.batas;
+return { name: r.name, cat: r.cat, icon: G[r.id], sisa: r.qty + ' ' + r.unit, setara: r.setara, batas: r.batas + ' ' + r.unit, status: habis ? 'Habis' : (warn ? 'Menipis' : 'Aman'), badge: habis ? S.badgeBad : (warn ? S.badgeWarn : S.badgeOk) };
+});
+const tile = (bg, fg) => 'width: 46px; height: 46px; flex-shrink: 0; border-radius: 14px; background: ' + bg + '; color: ' + fg + '; display: flex; align-items: center; justify-content: center;';
+const stokSegs = [['Aman', 2, '#2F6B45'], ['Menipis', 2, '#F2B63F'], ['Habis', 1, '#B3261E']].map((g) => ({ label: g[0], count: g[1], bar: 'display: block; flex: ' + g[1] + ' 1 0; border-radius: 7px; background: ' + g[2] + ';', dot: 'display: block; width: 10px; height: 10px; border-radius: 3px; background: ' + g[2] + ';' }));
+const pesanAvatars = ['air', 'minyak', 'beras'].map((id, i) => ({ icon: G[id], style: 'width: 42px; height: 42px; box-sizing: border-box; border-radius: 50%; background: #FCF5E9; border: 3px solid #FFFFFF; display: flex; align-items: center; justify-content: center;' + (i ? ' margin-left: -12px;' : '') }));
+const seg = (a) => 'height: 38px; padding: 0 14px; border: 0; border-radius: 9px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap;' + (a ? ' background: #FFFFFF; color: #18241C; box-shadow: 0 1px 2px rgba(24, 36, 28, 0.12);' : ' background: transparent; color: #5C6760;');
+
+const ledger = [
+{ when: 'Hari ini 10.42', kind: 'Terjual', who: 'kasir1', delta: '−1 botol', after: '36', chip: S.chipOut },
+{ when: 'Hari ini 08.15', kind: 'Terjual', who: 'pelayan1', delta: '−2 botol', after: '37', chip: S.chipOut },
+{ when: 'Kemarin 19.30', kind: 'Retur, botol bocor', who: 'pemilik', delta: '−1 botol', after: '39', chip: S.chipOut },
+{ when: 'Kemarin', kind: 'Terjual, 14 transaksi', who: 'kasir1', delta: '−20 botol', after: '40', chip: S.chipOut },
+{ when: 'Kemarin 08.10', kind: 'Masuk dari Agen Sembako Maju', who: 'pemilik', delta: '+5 karton', after: '60', chip: S.chipIn }
+];
+const masukRows = [
+{ name: 'Minyak goreng', qty: '5', unit: 'karton', price: 'Rp195.000', conv: '60 botol', sub: 'Rp975.000' },
+{ name: 'Air mineral', qty: '5', unit: 'dus', price: 'Rp35.000', conv: '120 botol', sub: 'Rp175.000' }
+].map((m, i) => {
+const cbBarang = mkCb('mb' + i, { label: 'Barang', value: m.name, options: BARANG, list: 'barang', add: true, addLabel: 'Barang baru', placeholder: 'Cari atau ketik barang', addedHint: 'Barang baru dibuat. Lengkapi harga jualnya nanti di Data barang.' });
+const cbSatuan = mkCb('ms' + i, { label: 'Satuan', value: m.unit, options: SATUAN_BELI, list: 'satuanBeli', add: true, lower: true, addLabel: 'Tambah satuan', groupLabel: 'Satuan yang sering dipakai' });
+return Object.assign({}, m, { idx: String(i + 1), cbBarang: cbBarang, cbSatuan: cbSatuan, unit: cbSatuan.value });
+});
+const PI = {
+beras: { name: 'Beras', unit: 'karung', sisa: 1, batas: 2, sup: 'agen' },
+minyak: { name: 'Minyak goreng', unit: 'karton', sisa: 3, batas: 5, sup: 'agen' },
+air: { name: 'Air mineral', unit: 'dus', sisa: 0, batas: 3, sup: 'dist' }
+};
+const sups = [{ id: 'agen', name: 'Agen Sembako Maju' }, { id: 'dist', name: 'Distributor Minuman' }];
+const setPQ = (id, v) => { const next = Object.assign({}, this.state.pq); next[id] = Math.max(0, v); this.setState({ pq: next }); };
+const pesanGroups = sups.map((s) => {
+const keys = Object.keys(PI).filter((k) => PI[k].sup === s.id);
+const its = keys.map((k) => { const it = PI[k]; const q = this.state.pq[k] || 0; return { name: it.name, unit: it.unit, icon: G[k], q: q, note: it.sisa === 0 ? 'Habis, batas ' + it.batas + ' ' + it.unit : 'Sisa ' + it.sisa + ', batas ' + it.batas + ' ' + it.unit, noteColor: it.sisa === 0 ? '#B3261E' : '#8A5300', dec: () => setPQ(k, q - 1), inc: () => setPQ(k, q + 1) }; });
+const listed = its.filter((x) => x.q > 0).map((x) => '- ' + x.name + ' ' + x.q + ' ' + x.unit);
+return { name: s.name, initial: s.name.charAt(0), phone: 'WhatsApp 08xx xxxx xxxx', countText: its.length + ' barang', items: its, message: 'Halo ' + s.name + ', pesanan Toko Berkah Jaya:\n' + (listed.length ? listed.join('\n') : '(belum ada barang)') + '\nTerima kasih.' };
+});
+const rekapStats = [
+{ label: 'Penjualan', value: 'Rp2.350.000', note: '62 transaksi', icon: '__ICD_money__', iconT: '__ICT_money__' },
+{ label: 'Barang masuk', value: 'Rp1.150.000', note: '2 nota pemasok', icon: '__ICD_tray-arrow-down__', iconT: '__ICT_tray-arrow-down__' },
+{ noteShort: 'sebelum biaya', label: 'Selisih uang', value: 'Rp1.200.000', note: 'Belum dikurangi sewa, listrik, gaji', icon: '__ICD_scales__', iconT: '__ICT_scales__' }
+];
+const top = [
+{ name: 'Mi instan', icon: G.mi, count: 24, pct: '100%' },
+{ name: 'Air mineral', icon: G.air, count: 18, pct: '75%' },
+{ name: 'Beras', icon: G.beras, count: 15, pct: '63%' }
+];
+const adj = this.state.adj;
+const ADJ = {
+retur: { label: 'Jumlah dikembalikan (botol)', qty: '1', hint: 'Contoh: botol bocor', preview: 'Stok minyak goreng berubah dari 36 botol menjadi 35 botol.' },
+rusak: { label: 'Jumlah dibuang (botol)', qty: '1', hint: 'Contoh: sudah lewat tanggal', preview: 'Stok minyak goreng berubah dari 36 botol menjadi 35 botol.' },
+hitung: { label: 'Jumlah di gudang sekarang (botol)', qty: '38', hint: 'Contoh: hitung gudang mingguan', preview: 'Stok minyak goreng berubah dari 36 botol menjadi 38 botol (selisih +2).' }
+};
+const barang = [
+{ id: 'beras', name: 'Beras', cat: 'Sembako', beli: 'karung, isi 25 kg', jual: 'Rp14.000 / kg', batas: '2 karung' },
+{ id: 'minyak', name: 'Minyak goreng', cat: 'Sembako', beli: 'karton, isi 12 botol', jual: 'Rp18.000 / botol', batas: '5 karton' },
+{ id: 'gula', name: 'Gula pasir', cat: 'Sembako', beli: 'bal, isi 20 bungkus', jual: 'Rp17.000 / bungkus', batas: '2 bal' },
+{ id: 'mi', name: 'Mi instan', cat: 'Makanan', beli: 'dus, isi 40 bungkus', jual: 'Rp3.500 / bungkus', batas: '3 dus' },
+{ id: 'air', name: 'Air mineral', cat: 'Minuman', beli: 'dus, isi 24 botol', jual: 'Rp4.000 / botol', batas: '3 dus' }
+].map((b) => Object.assign({ icon: G[b.id] }, b));
+
+return {
+motion: motion,
+S: S,
+isHp: hp, isTablet: tablet, isLaptop: laptop, isWide: wide, isOwner: owner,
+hasSide: wide, sideWide: sideWide, sideGroups: sideWide && owner, railKelola: wide && !sideWide && owner,
+sideToggle: laptop && sideWide, railToggle: laptop && !sideWide, topToggle: !laptop,
+sideHeadJustify: sideWide ? 'flex-start' : 'center',
+sideW: sideWide ? '264px' : '88px', sidePadX: sideWide ? '16px' : '12px',
+navMain: mainKeys.map((k) => mk(k, sideWide)), navKelola: kelolaKeys.map((k) => mk(k, sideWide)),
+drawerMain: mainKeys.map((k) => mk(k, true)), drawerKelola: kelolaKeys.map((k) => mk(k, true)),
+showPromo: sideWide && owner, goAtur: go('pengaturan'),
+keluarStyle: sideWide ? 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; margin-top: 8px; padding: 0 12px; border: 0; border-radius: 12px; background: transparent; color: #3E4A43; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer;' : 'display: flex; align-items: center; justify-content: center; width: 48px; height: 46px; margin: 8px auto 0; border: 0; border-radius: 12px; background: transparent; color: #3E4A43; cursor: pointer;',
+toggleNav: () => setOpen(!open), closeNav: () => setOpen(false),
+onKey: (e) => { if (e && e.key === 'Escape') { if (this.state.cbOpen) { this.setState({ cbOpen: null }); } else if (this.state.saved) { this.setState({ saved: false }); } else if (open && !laptop) { setOpen(false); } } },
+navOpenStr: open ? 'true' : 'false',
+showDrawer: open && !laptop,
+topH: hp ? '64px' : '76px', topPadL: hp ? '12px' : (laptop ? '8px' : '8px'), topPadR: hp ? '12px' : '24px',
+panelMargin: hp ? '0' : '0 16px 16px 0', panelRadius: hp ? '0' : '24px',
+initial: owner ? 'P' : 'K', userName: owner ? 'Pemilik toko' : 'kasir1', roleText: owner ? 'Pemilik' : 'Pekerja',
+hasBack: parent !== null, backLabel: parent ? backNames[parent] : '', goBack: parent ? go(parent) : () => {},
+title: titles[screen], sub: subs[screen], h1Size: hp ? '24px' : '28px',
+hasActions: !!act || showDate, hasAction: !!act, showDate: showDate,
+actionLabel: act ? act.l : '', actionIcon: act ? act.i : '', actionIconT: act ? act.it : '', actionGo: act ? act.g : () => {},
+mainPad: hp ? '20px 16px 28px' : (tablet ? '24px 24px 36px' : '28px 32px 40px'),
+onBeranda: screen === 'beranda', onJual: screen === 'jual', onStok: screen === 'stok', onMasuk: screen === 'masuk', onRekap: screen === 'rekap', onBarang: screen === 'barang', onPesan: screen === 'pesan', onRiwayat: screen === 'riwayat', onForm: screen === 'barangForm', onAdj: screen === 'penyesuaian', onPemasok: screen === 'pemasok', onAtur: screen === 'pengaturan',
+stats: stats.map((x, k) => Object.assign({ rowStyle: 'display: flex; align-items: center; gap: 12px; padding: 12px 0;' + (k ? ' border-top: 1px solid #EEF0EC;' : ''), noteShort: x.chip + ' ' + x.note }, x)), bars: bars, gridGap: hp ? '12px' : '20px',
+chipWrap: hp ? 'nowrap' : 'wrap', notaCols: hp ? '1fr' : 'repeat(3, minmax(0, 1fr))', rowCols: laptop ? 'minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.3fr)' : 'repeat(2, minmax(0, 1fr))', barangSpan: laptop ? 'auto' : 'span 2', imporLabel: hp ? 'Impor' : 'Impor dari Excel', toolBtnFlex: hp ? '1 1 0' : '0 0 auto', segDir: hp ? 'column' : 'row', segAlign: hp ? 'stretch' : 'flex-start', menipis: menipis, recent: recent, goStok: go('stok'), goRekap: go('rekap'),
+jualDir: hp ? 'column' : 'row', cartW: hp ? '100%' : (tablet ? '320px' : '344px'), tileMin: hp ? '140px' : '150px',
+cats: cats, tiles: tiles, lines: lines, isEmpty: lines.length === 0, hasLines: lines.length > 0,
+emptyHint: hp ? 'Ketuk barang di atas untuk menambah.' : 'Ketuk barang di sebelah kiri untuk menambah.',
+countText: count === 0 ? 'Belum ada barang' : count + ' barang', totalText: rp(total),
+clearCart: () => { this.setState({ qty: {} }); },
+saved: saved && screen === 'jual',
+lastText: rp(last.total) + ', ' + last.count + ' barang',
+saveStyle: btnBase + ' height: 54px; width: 100%;' + (lines.length ? on : off),
+saveStyleHp: btnBase + ' height: 52px; flex: 1;' + (lines.length ? on : off),
+save: () => { if (lines.length) { this.setState({ last: { total: total, count: count, qty: this.state.qty }, qty: {}, saved: true }); } },
+newSale: () => { this.setState({ saved: false }); },
+undo: () => { const l = this.state.last; this.setState({ qty: (l && l.qty) ? l.qty : { beras: 2, minyak: 1 }, saved: false, last: null }); },
+showHpFooter: hp && screen === 'jual',
+stokRows: stokRows, stokSegs: stokSegs, pesanAvatars: pesanAvatars, pesanChipStyle: 'display: flex; align-items: center; gap: 12px; padding: 6px 16px 6px 6px; border: 0; border-radius: 999px; background: #FDF1DC; color: #18241C; font-family: inherit; font-size: 15px; cursor: pointer; max-width: 100%;', openRiwayat: go('riwayat'),
+segAll: seg(this.state.filter === 'semua'), segPesan: seg(this.state.filter === 'pesan'),
+pAll: this.state.filter === 'semua' ? 'true' : 'false', pPesan: this.state.filter === 'pesan' ? 'true' : 'false',
+fAll: () => { this.setState({ filter: 'semua' }); }, fPesan: () => { this.setState({ filter: 'pesan' }); },
+goPesan: go('pesan'), goForm: go('barangForm'), goBarang: go('barang'),
+riwayatIcon: G.minyak, formIcon: G.air,
+ledger: ledger, masukRows: masukRows, pesanGroups: pesanGroups, pesanMin: hp ? '260px' : '360px',
+rekapStats: rekapStats.map((x, k) => Object.assign({ rowStyle: 'display: flex; align-items: center; gap: 12px; padding: 12px 0;' + (k ? ' border-top: 1px solid #EEF0EC;' : ''), noteShort: x.note }, x)), top: top,
+segRetur: seg(adj === 'retur'), segRusak: seg(adj === 'rusak'), segHitung: seg(adj === 'hitung'),
+prRetur: adj === 'retur' ? 'true' : 'false', prRusak: adj === 'rusak' ? 'true' : 'false', prHitung: adj === 'hitung' ? 'true' : 'false',
+setRetur: () => { this.setState({ adj: 'retur' }); }, setRusak: () => { this.setState({ adj: 'rusak' }); }, setHitung: () => { this.setState({ adj: 'hitung' }); },
+adjQtyLabel: ADJ[adj].label, adjQty: ADJ[adj].qty, adjHint: ADJ[adj].hint, adjPreview: ADJ[adj].preview,
+barang: barang,
+cb: cb, beliUnit: cb.beli.value, jualUnit: cb.jual.value
+};
+}
+}
+</script>
+</body>
+</html>

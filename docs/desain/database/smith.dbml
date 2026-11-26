@@ -1,0 +1,245 @@
+Table toko {
+  id bigint [pk]
+  nama varchar(120) [note: 'Nama toko, mis. Toko Berkah Jaya']
+  jenis varchar(60) [note: 'Kebutuhan harian, Kelontong, Sembako, Grosir kecil, Minimarket, atau teks bebas ("Jenis lain")']
+  lokasi varchar(255) [null]
+  jam_buka time [note: 'Bawaan 07:00']
+  jam_tutup time [note: 'Bawaan 21:00. Dipakai menutup rekap harian']
+  paket varchar(20) [note: 'uji_coba (bawaan), gratis, toko, pendampingan']
+  uji_coba_sampai date [null]
+  slug varchar(60) [note: 'Alamat halaman toko publik, mis. berkah-jaya (Tugas 10). Huruf kecil dan tanda hubung']
+  terima_pesanan_online boolean [note: 'Bawaan false. Bila true, halaman toko publik menerima pesanan']
+  created_at timestamp
+  updated_at timestamp
+  indexes {
+    slug [unique]
+  }
+}
+
+Table pengguna {
+  id bigint [pk]
+  toko_id bigint
+  nama varchar(120) [note: 'Nama tampil, mis. Pemilik toko']
+  nama_pengguna varchar(50) [note: 'Untuk masuk, mis. kasir1. Unik global; pekerja disimpan sebagai nama.kode-toko (lihat Keputusan 1)']
+  no_hp varchar(20) [null, note: 'Untuk masuk dan pemulihan akun (pemilik)']
+  kata_sandi varchar(255) [note: 'Hash, minimal 8 karakter saat dibuat']
+  peran varchar(20) [note: 'pemilik atau pekerja. Menentukan akses']
+  jabatan varchar(40) [null, note: 'Kasir, Pelayan, atau teks bebas. Tidak mengubah hak akses']
+  status varchar(20) [note: 'aktif (bawaan) atau nonaktif']
+  remember_token varchar(100) [null]
+  created_at timestamp
+  updated_at timestamp
+  indexes {
+    nama_pengguna [unique]
+    no_hp [unique]
+  }
+}
+
+Table kategori {
+  id bigint [pk]
+  toko_id bigint
+  nama varchar(60) [note: 'Sembako, Makanan, Minuman, ...']
+  created_at timestamp
+  updated_at timestamp
+  indexes {
+    (toko_id, nama) [unique]
+  }
+}
+
+Table satuan {
+  id bigint [pk]
+  toko_id bigint
+  nama varchar(30) [note: 'Huruf kecil: karton, dus, botol, kg, ...']
+  jenis varchar(20) [note: 'beli, jual, atau keduanya. Menentukan daftar "sering dipakai"']
+  created_at timestamp
+  updated_at timestamp
+  indexes {
+    (toko_id, nama) [unique]
+  }
+}
+
+Table pemasok {
+  id bigint [pk]
+  toko_id bigint
+  nama varchar(120)
+  no_whatsapp varchar(20) [null, note: 'Kosong bila pemasok ditambah lewat combobox']
+  deleted_at timestamp [null, note: 'Soft delete: riwayat nota tetap utuh']
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table barang {
+  id bigint [pk]
+  toko_id bigint
+  kategori_id bigint
+  pemasok_id bigint [null]
+  satuan_beli_id bigint
+  satuan_jual_id bigint
+  nama varchar(120)
+  kode_barcode varchar(50) [null, note: 'Opsional']
+  isi_per_satuan_beli decimal(12,3) [note: 'Mis. 12 botol per karton, 25 kg per karung']
+  harga_jual bigint [note: 'unsigned']
+  batas_pesan decimal(12,3) [note: 'Dalam satuan beli ("Pesan ulang kalau sisa")']
+  stok_jual decimal(12,3) [note: 'CACHE sisa stok dalam satuan jual. Boleh negatif (lihat Keputusan 3). Hanya diubah oleh layanan stok']
+  tampil_di_kasir boolean [note: 'Bawaan true']
+  tampil_online boolean [note: 'Bawaan false. Bila true dan stok ada, barang tampil di halaman toko publik (Tugas 10)']
+  foto_path varchar(255) [null, note: 'Kosong = ikon otomatis dari kategori']
+  deleted_at timestamp [null, note: 'Soft delete']
+  created_at timestamp
+  updated_at timestamp
+  indexes {
+    (toko_id, kode_barcode) [unique]
+  }
+}
+
+Table nota_masuk {
+  id bigint [pk]
+  toko_id bigint
+  pemasok_id bigint
+  dicatat_oleh bigint
+  nomor_nota varchar(60) [null, note: 'Boleh dikosongkan']
+  tanggal date
+  total bigint [note: 'unsigned']
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table item_nota_masuk {
+  id bigint [pk]
+  nota_masuk_id bigint
+  barang_id bigint
+  satuan_id bigint
+  jumlah decimal(12,3) [note: 'Dalam satuan_id (mis. 5 karton)']
+  harga_satuan bigint [note: 'unsigned']
+  jumlah_jual decimal(12,3) [note: 'Hasil konversi ke satuan jual (5 karton x 12 = 60 botol)']
+  subtotal bigint [note: 'unsigned']
+}
+
+Table penjualan {
+  id bigint [pk]
+  toko_id bigint
+  dicatat_oleh bigint
+  waktu datetime
+  total bigint [note: 'unsigned']
+  status varchar(20) [note: 'tersimpan (bawaan) atau dibatalkan']
+  dibatalkan_pada datetime [null]
+  dibatalkan_oleh bigint [null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table item_penjualan {
+  id bigint [pk]
+  penjualan_id bigint
+  barang_id bigint
+  jumlah decimal(12,3) [note: 'Dalam satuan jual']
+  harga_satuan bigint [note: 'unsigned']
+  subtotal bigint [note: 'unsigned']
+}
+
+Table penyesuaian {
+  id bigint [pk]
+  toko_id bigint
+  barang_id bigint
+  dicatat_oleh bigint
+  jenis varchar(20) [note: 'retur, rusak, hitung_ulang']
+  jumlah decimal(12,3) [note: 'Angka yang diketik (satuan jual). Untuk hitung_ulang = jumlah hasil hitung']
+  perubahan decimal(12,3) [note: 'Selisih bertanda terhadap stok (mis. -1, +5)']
+  keterangan varchar(255) [null, note: 'Mis. botol bocor']
+  waktu datetime
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table riwayat_stok {
+  id bigint [pk]
+  toko_id bigint
+  barang_id bigint
+  pengguna_id bigint
+  waktu datetime
+  jenis varchar(20) [note: 'masuk, terjual, batal_jual, retur, rusak, hitung_ulang']
+  perubahan decimal(12,3) [note: 'Bertanda, dalam satuan jual']
+  sisa_setelah decimal(12,3) [note: 'Stok setelah kejadian ini']
+  sumber_tipe varchar(40) [null, note: 'Polimorfik: item_penjualan, item_nota_masuk, penyesuaian']
+  sumber_id bigint [null, note: 'Id baris sumber']
+  keterangan varchar(255) [null]
+  created_at timestamp
+}
+
+Table pesanan {
+  id bigint [pk]
+  toko_id bigint
+  kode varchar(20) [note: 'Kode acak sulit ditebak, mis. PSN-7F3K. Dipakai pelanggan bersama no_hp untuk melihat status']
+  nama_pelanggan varchar(120)
+  no_hp varchar(20) [note: 'Data pribadi pelanggan. Hanya terlihat oleh pengguna toko ini']
+  cara_terima varchar(20) [note: 'ambil atau antar']
+  alamat_antar varchar(255) [null, note: 'Wajib bila cara_terima = antar']
+  catatan varchar(255) [null, note: 'Dari pelanggan']
+  status varchar(20) [note: 'baru (bawaan), diproses, siap, selesai, dibatalkan']
+  total bigint [note: 'unsigned']
+  penjualan_id bigint [null]
+  ditangani_oleh bigint [null]
+  created_at timestamp
+  updated_at timestamp
+  indexes {
+    (toko_id, kode) [unique]
+  }
+}
+
+Table item_pesanan {
+  id bigint [pk]
+  pesanan_id bigint
+  barang_id bigint
+  jumlah decimal(12,3) [note: 'Dalam satuan jual']
+  harga_satuan bigint [note: 'unsigned']
+  subtotal bigint [note: 'unsigned']
+}
+
+Table pengetahuan {
+  id bigint [pk]
+  toko_id bigint
+  jenis varchar(20) [note: 'sop atau faq']
+  kategori varchar(40) [note: 'Pengelompokan bebas, mis. Stok, Pemasok, Kasir, Pelanggan']
+  judul varchar(160)
+  isi text [note: 'Isi panduan. Pencarian memakai judul dan isi (indeks fulltext)']
+  terkait_layar varchar(40) [null, note: 'Kunci layar, mis. barang-masuk. Layar itu menampilkan tautan Lihat panduan']
+  dibuat_oleh bigint
+  diubah_oleh bigint [null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Ref: pengguna.toko_id > toko.id
+Ref: kategori.toko_id > toko.id
+Ref: satuan.toko_id > toko.id
+Ref: pemasok.toko_id > toko.id
+Ref: barang.toko_id > toko.id
+Ref: barang.kategori_id > kategori.id
+Ref: barang.pemasok_id > pemasok.id
+Ref: barang.satuan_beli_id > satuan.id
+Ref: barang.satuan_jual_id > satuan.id
+Ref: nota_masuk.toko_id > toko.id
+Ref: nota_masuk.pemasok_id > pemasok.id
+Ref: nota_masuk.dicatat_oleh > pengguna.id
+Ref: item_nota_masuk.nota_masuk_id > nota_masuk.id
+Ref: item_nota_masuk.barang_id > barang.id
+Ref: item_nota_masuk.satuan_id > satuan.id
+Ref: penjualan.toko_id > toko.id
+Ref: penjualan.dicatat_oleh > pengguna.id
+Ref: penjualan.dibatalkan_oleh > pengguna.id
+Ref: item_penjualan.penjualan_id > penjualan.id
+Ref: item_penjualan.barang_id > barang.id
+Ref: penyesuaian.toko_id > toko.id
+Ref: penyesuaian.barang_id > barang.id
+Ref: penyesuaian.dicatat_oleh > pengguna.id
+Ref: riwayat_stok.toko_id > toko.id
+Ref: riwayat_stok.barang_id > barang.id
+Ref: riwayat_stok.pengguna_id > pengguna.id
+Ref: pesanan.toko_id > toko.id
+Ref: pesanan.penjualan_id > penjualan.id
+Ref: pesanan.ditangani_oleh > pengguna.id
+Ref: item_pesanan.pesanan_id > pesanan.id
+Ref: item_pesanan.barang_id > barang.id
+Ref: pengetahuan.toko_id > toko.id
+Ref: pengetahuan.dibuat_oleh > pengguna.id
+Ref: pengetahuan.diubah_oleh > pengguna.id
