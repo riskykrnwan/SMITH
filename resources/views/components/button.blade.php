@@ -1,5 +1,5 @@
 {{--
-    Tombol SMITH. Varian: primary, dark, secondary, text, icon.
+    Tombol SMITH. Varian: primary, dark, secondary, text, icon, bahaya (putih bertepi, teks merah: Hapus barang).
     Contoh:
         <x-button ikon="download-simple" varian="dark">Unduh rekap</x-button>
         <x-button varian="icon" ikon="bell" gaya-ikon="regular" aria-label="Notifikasi" />
@@ -17,7 +17,7 @@
 ])
 
 @php
-    $varian = in_array($varian, ['primary', 'dark', 'secondary', 'text', 'icon'], true) ? $varian : 'primary';
+    $varian = in_array($varian, ['primary', 'dark', 'secondary', 'text', 'icon', 'bahaya'], true) ? $varian : 'primary';
     $kelasIkon = match ($gayaIkon) {
         'regular' => 'ph',
         'bold' => 'ph-bold',

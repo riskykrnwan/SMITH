@@ -1,0 +1,246 @@
+// Data barang dan Tambah/Ubah barang (layar/data-barang.md).
+// Nilai dari sumber-canvas/App.src.html (onBarang, onForm).
+
+// ---------------------------------------------------------------- Daftar
+.s-barang-data {
+  &__kabar {
+    margin-bottom: 20px;
+  }
+
+  &__kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  // Baris alat: kolom cari mengisi sisa lebar, tombol Tambah barang di kanan. HP: tombol di baris sendiri.
+  &__alat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__cari {
+    display: flex;
+    flex: 1 1 240px;
+    align-items: center;
+    gap: 10px;
+    height: $tinggi-kontrol;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid $tepi-input;
+    border-radius: $radius-tombol-besar;
+    background: $kartu;
+    color: $teks-sekunder;
+
+    i {
+      font-size: 18px;
+    }
+
+    &:focus-within {
+      border-color: $hijau;
+      box-shadow: inset 0 0 0 1px $hijau;
+    }
+  }
+
+  &__cari-isian {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: $teks;
+    font-family: inherit;
+    font-size: 15px;
+
+    &::placeholder {
+      color: $teks-sekunder;
+      opacity: 1;
+    }
+
+    &:focus {
+      outline: 0;
+    }
+  }
+
+  &__tambah {
+    @include media-breakpoint-down(md) {
+      flex: 1 1 100%;
+    }
+  }
+
+  &__harga {
+    font-weight: 700;
+  }
+
+  &__kosong {
+    margin: 0;
+    padding: 8px 0;
+    color: $teks-sekunder;
+
+    p {
+      margin: 0;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__kosong-judul {
+    margin-bottom: 4px !important;
+    color: $teks;
+    font-weight: 700;
+  }
+
+  // Daftar HP: di canvas tiap baris adalah anak kartu ber-gap 16px, jadi ada jarak 16px di bawah tiap baris.
+  // Harga 700 seperti canvas.
+  .s-baris-hp {
+    --s-baris-jarak: 16px;
+  }
+
+  .s-baris-hp__nilai {
+    font-weight: 700;
+  }
+
+  // Baris tabel yang disaring di peramban.
+  tr[hidden],
+  li[hidden] {
+    display: none;
+  }
+}
+
+// ---------------------------------------------------------------- Form
+.s-barang-form {
+  &__galat {
+    margin-bottom: 20px;
+  }
+
+  &__isi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 20px;
+
+    @include media-breakpoint-down(md) {
+      gap: 12px;
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex: 999 1 480px;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+
+    @include media-breakpoint-down(md) {
+      gap: 12px;
+    }
+  }
+
+  &__kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 16px;
+
+    &--info { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    &--satuan { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    &--harga { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  }
+
+  // Batal dan Simpan rata kanan; Hapus barang (mode ubah) di kiri.
+  &__aksi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  &__hapus {
+    margin-right: auto;
+  }
+
+  // HP: tombol bertumpuk selebar penuh, Simpan barang paling atas, Hapus barang paling bawah.
+  @include media-breakpoint-down(md) {
+    &__aksi {
+      flex-direction: column;
+      gap: 10px;
+
+      > .s-btn {
+        order: 2;
+        width: 100%;
+      }
+
+      > [type='submit'] {
+        order: 1;
+      }
+    }
+
+    &__hapus {
+      order: 3 !important;
+      margin-right: 0;
+    }
+  }
+
+  &__hapus-form {
+    width: 100%;
+    margin: 0;
+  }
+
+  &__pratinjau {
+    display: flex;
+    flex: 1 1 260px;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  &__bantu {
+    margin: 0;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+}
+
+// Pratinjau kartu Catat jual: tampil terpilih, tidak bisa diklik.
+.s-produk--pratinjau {
+  cursor: default;
+
+  &.is-terpilih:hover {
+    border-color: $hijau;
+    background: $hijau-pucat;
+  }
+}
+
+// Kotak centang 20px beraksen hijau, target sentuh 44px (sumber-canvas: "Tampilkan di halaman Catat jual").
+.s-centang {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: $target-sentuh;
+  margin: 0;
+  font-size: 15px;
+  cursor: pointer;
+
+  input[type='checkbox'] {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: $hijau;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid $hijau;
+      outline-offset: 2px;
+    }
+  }
+}

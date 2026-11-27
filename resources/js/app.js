@@ -28,6 +28,9 @@ import './jual';
 // Layar Sisa stok.
 import './stok';
 
+// Layar Data barang, Tambah barang, Ubah barang.
+import './barang';
+
 // Layar Barang masuk.
 import './masuk';
 

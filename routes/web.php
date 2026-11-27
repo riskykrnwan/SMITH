@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\MasukController;
+use App\Http\Controllers\BarangController;
 use App\Http\Controllers\BarangMasukController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\HalamanSementaraController as Sementara;
@@ -51,9 +52,12 @@ Route::middleware(['auth', 'aktif'])->group(function () {
         Route::post('/barang-masuk', [BarangMasukController::class, 'simpan'])->name('barang-masuk.simpan');
         Route::get('/pesan-pemasok', Sementara::class)->name('pesan-pemasok');
         Route::get('/rekap', Sementara::class)->name('rekap');
-        Route::get('/barang', Sementara::class)->name('barang.index');
-        Route::get('/barang/tambah', Sementara::class)->name('barang.create');
-        Route::get('/barang/{barang}/ubah', Sementara::class)->name('barang.edit');
+        Route::get('/barang', [BarangController::class, 'index'])->name('barang.index');
+        Route::get('/barang/tambah', [BarangController::class, 'create'])->name('barang.create');
+        Route::post('/barang', [BarangController::class, 'store'])->name('barang.store');
+        Route::get('/barang/{barang}/ubah', [BarangController::class, 'edit'])->whereNumber('barang')->name('barang.edit');
+        Route::put('/barang/{barang}', [BarangController::class, 'update'])->whereNumber('barang')->name('barang.update');
+        Route::delete('/barang/{barang}', [BarangController::class, 'destroy'])->whereNumber('barang')->name('barang.destroy');
         Route::get('/penyesuaian', Sementara::class)->name('penyesuaian');
         Route::get('/pemasok', Sementara::class)->name('pemasok');
         Route::get('/pengaturan', Sementara::class)->name('pengaturan');

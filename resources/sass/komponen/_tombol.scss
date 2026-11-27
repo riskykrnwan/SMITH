@@ -72,6 +72,15 @@
     &:hover { background: $latar-halaman; color: $teks; }
   }
 
+  // Bahaya: putih bertepi, teks merah (sumber-canvas/baru/base.py .bdanger). Hapus barang.
+  &--bahaya {
+    border-color: $tepi-netral;
+    background: $kartu;
+    color: $bad-teks;
+
+    &:hover { background: $bad-latar; color: $bad-teks; }
+  }
+
   // Teks hijau: Riwayat, Ubah di tabel, Lihat semua.
   // Desain memakai tinggi 38px; dinaikkan ke 44px untuk target sentuh minimal.
   &--text {

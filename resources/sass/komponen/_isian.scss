@@ -22,6 +22,17 @@
     position: relative;
   }
 
+  // Satuan di kanan kolom (x-field akhiran), mis. "dus" di "Pesan ulang kalau sisa".
+  &__akhiran {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    color: $teks-sekunder;
+    font-size: 15px;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
   &__ket,
   &__galat {
     margin: 0;
@@ -113,6 +124,10 @@
     padding-right: 42px;
     cursor: pointer;
   }
+
+  &--berakhiran {
+    padding-right: 96px;
+  }
 }
 
 // Panah di kanan select dan combobox.
@@ -152,6 +167,12 @@
 
   &--tebal {
     font-weight: 600;
+  }
+
+  // Galat (sumber-canvas/baru/base.py .note.r): latar merah muda, teks dan ikon merah.
+  &--bahaya {
+    background: $bad-latar;
+    color: $bad-teks;
   }
 
   // Kotak rumus abu (sumber-canvas/baru/base.py .note): 14px, teks abu tua, ikon hijau 20px.

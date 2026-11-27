@@ -32,6 +32,19 @@ final class GambarBarang
         'minuman' => 'barang-air.svg',
     ];
 
+    /**
+     * Aturan yang sama untuk pratinjau di peramban (form Tambah barang): kata nama => URL, kategori => URL.
+     *
+     * @return array{nama: array<string, string>, kategori: array<string, string>}
+     */
+    public static function peta(): array
+    {
+        return [
+            'nama' => array_map(fn ($f) => asset('aset/'.$f), self::NAMA),
+            'kategori' => array_map(fn ($f) => asset('aset/'.$f), self::KATEGORI),
+        ];
+    }
+
     public static function url(Barang $barang): ?string
     {
         if ($barang->foto_path) {

@@ -18,9 +18,6 @@ class HalamanSementaraController extends Controller
         'pesanan.index' => ['Pesanan online', 'Pesanan pelanggan dari halaman toko. Stok berkurang saat pesanan selesai.'],
         'pesan-pemasok' => ['Pesan ke pemasok', 'Barang di bawah batas, dikelompokkan per pemasok.'],
         'rekap' => ['Rekap harian', 'Ringkasan uang dan barang dalam satu hari.'],
-        'barang.index' => ['Data barang', 'Satuan, harga jual, dan batas pesan ulang setiap barang.'],
-        'barang.create' => ['Tambah barang', 'Diisi sekali, dipakai di semua pencatatan.'],
-        'barang.edit' => ['Ubah barang', 'Diisi sekali, dipakai di semua pencatatan.'],
         'penyesuaian' => ['Retur dan penyesuaian', 'Untuk barang rusak, kedaluwarsa, dikembalikan, atau hasil hitung ulang.'],
         'pemasok' => ['Pemasok', 'Dipakai saat mencatat barang masuk dan mengirim pesan.'],
         'pengaturan' => ['Pengaturan', 'Profil toko, akun pekerja, dan paket langganan.'],
@@ -31,8 +28,6 @@ class HalamanSementaraController extends Controller
     /** Layar anak: tombol kembali ke layar induk. */
     private const INDUK = [
         'pesanan.show' => ['pesanan.index', 'Pesanan online'],
-        'barang.create' => ['barang.index', 'Data barang'],
-        'barang.edit' => ['barang.index', 'Data barang'],
         'catatan.show' => ['catatan.index', 'Catatan toko'],
         'catatan.create' => ['catatan.index', 'Catatan toko'],
         'catatan.edit' => ['catatan.index', 'Catatan toko'],

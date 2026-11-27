@@ -41,3 +41,19 @@ Kartu **Tampil di Catat jual** (pratinjau langsung): kartu barang bergaya Catat 
 ## Validasi
 
 Saran, tidak digambar di desain: nama, kategori, satuan beli, isi per satuan, satuan jual, dan harga jual wajib. Isi per satuan harus bilangan bulat positif. Pesan galat muncul di bawah kolom yang salah (merah `#B3261E`), menyebut apa yang kurang ("Isi nama barang.").
+
+## Sisa pekerjaan
+
+- **Impor dari Excel belum dibangun.** Tombol "Impor dari Excel" (HP: "Impor") belum ditampilkan di Data barang. Tanpa tombol itu, "Tambah barang" mengisi sisa baris alat di laptop dan tablet, dan selebar penuh di HP. Yang perlu diputuskan sebelum membangunnya: kolom berkas contoh, perlakuan baris yang namanya atau barcodenya sudah ada, dan apakah impor boleh membuat kategori, pemasok, dan satuan baru. Dialog unggahnya juga belum digambar di desain.
+
+## Catatan penerapan (tahap 5, perlu dikonfirmasi pengguna)
+
+Pilihan berikut tidak ada di desain dan belum diputuskan pengguna:
+
+1. **Tanpa isian stok awal.** Desain tidak punya isian stok; pratinjau menulis "Stok diisi saat barang masuk". Barang baru mulai dengan stok 0 tanpa baris `riwayat_stok`. Stok diisi lewat Barang masuk atau Retur dan penyesuaian (hitung ulang), keduanya lewat `StokService`.
+2. **Satuan jual terkunci setelah ada riwayat stok.** Di form Ubah, "Dijual per" tidak bisa diganti bila barang sudah punya baris `riwayat_stok`, karena `stok_jual` dan riwayat tersimpan dalam satuan jual. Keterangan: "Tidak bisa diganti karena barang ini sudah punya riwayat stok." Server juga mengabaikan satuan jual yang dikirim. Satuan beli, isi, harga, dan batas pesan tetap bisa diubah dan tidak menyentuh stok.
+3. **Hapus barang** ada di form Ubah (tombol "Hapus barang" di kiri baris tombol, HP paling bawah) dengan dialog konfirmasi. Penghapusan memakai soft delete; riwayat stok, penjualan, dan nota tetap utuh. Hapus ditolak bila barang masih ada di pesanan online Baru, Diproses, atau Siap, karena pesanan itu tidak bisa ditandai selesai tanpa barangnya.
+4. **Kode barcode unik per toko termasuk barang yang sudah dihapus**, mengikuti indeks unik `(toko_id, kode_barcode)` di database.
+5. **Isi per satuan beli** boleh pecahan sampai 3 desimal (mis. 1,5), bukan hanya bilangan bulat seperti saran di bagian Validasi, mengikuti kolom `decimal(12,3)`. Satuan beli dan satuan jual boleh sama hanya bila isinya 1.
+6. **Satuan yang sudah ada dipakai di peran lain** (mis. "kg" yang tadinya satuan jual dipakai sebagai satuan beli) menjadi berjenis `keduanya`, supaya muncul di daftar "Satuan yang sering dipakai" kedua kolom.
+7. Kolom "Pesan ulang kalau sisa" diberi keterangan "Barang tampil menipis bila sisanya kurang dari angka ini." dan satuan beli tampil di sisi kanan kolom.

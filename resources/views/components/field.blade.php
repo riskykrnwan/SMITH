@@ -7,6 +7,8 @@
         <x-field label="Isi satu dus" name="isi" angka inputmode="numeric" value="24" />
         <x-field label="Keterangan" name="keterangan" tipe="textarea" placeholder="Contoh: botol bocor" />
         <x-field label="Rentang" name="rentang" tipe="select" :pilihan="['7' => '7 hari', '30' => '30 hari']" value="7" />
+        <x-field label="Pesan ulang kalau sisa" name="batas_pesan" value="3" akhiran="dus" />
+    akhiran: satuan di sisi kanan kolom (teks biasa, ikut dibaca lewat aria-describedby).
     Atribut lain (required, autocomplete, inputmode, maxlength, disabled) diteruskan ke kolom.
     Atribut class diteruskan ke pembungkus.
 --}}
@@ -21,6 +23,7 @@
     'opsional' => false,
     'angka' => false,
     'pilihan' => [],
+    'akhiran' => null,
 ])
 
 @php
@@ -30,7 +33,8 @@
     $galat ??= isset($errors) ? ($errors->first($kunci) ?: null) : null;
     $idKet = $keterangan ? $id.'-ket' : null;
     $idGalat = $galat ? $id.'-galat' : null;
-    $terangkan = trim($idKet.' '.$idGalat) ?: null;
+    $idAkhiran = $akhiran !== null ? $id.'-akhiran' : null;
+    $terangkan = trim($idAkhiran.' '.$idKet.' '.$idGalat) ?: null;
 
     $kolom = $attributes->except('class')->merge([
         'id' => $id,
@@ -38,7 +42,7 @@
         'aria-describedby' => $terangkan,
         'aria-invalid' => $galat ? 'true' : null,
     ]);
-    $kelas = ['s-isian', 's-isian--angka' => $angka];
+    $kelas = ['s-isian', 's-isian--angka' => $angka, 's-isian--berakhiran' => $akhiran !== null];
 @endphp
 
 <div {{ $attributes->only('class')->class('s-field') }}>
@@ -59,6 +63,9 @@
             <i class="ph-bold ph-caret-down s-isian-panah" aria-hidden="true"></i>
         @else
             <input {{ $kolom->merge(['type' => $tipe, 'value' => $nilai])->class($kelas) }}>
+            @if ($akhiran !== null)
+                <span id="{{ $idAkhiran }}" class="s-field__akhiran" data-s-field-akhiran>{{ $akhiran }}</span>
+            @endif
         @endif
     </div>
 
