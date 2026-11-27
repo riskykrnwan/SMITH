@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Pengetahuan;
 use App\Models\Pesanan;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 /**
@@ -45,7 +44,6 @@ class HalamanSementaraController extends Controller
         $pengguna = $request->user();
 
         [$judul, $subjudul] = match ($rute) {
-            'beranda' => [$this->sapaan(), "Ringkasan {$pengguna->toko->nama} hari ini."],
             'catatan.index' => ['Catatan toko', $pengguna->adalahPemilik()
                 ? 'SOP dan tanya jawab toko. Pemilik menulis, pekerja bisa membaca dan mencari.'
                 : 'SOP dan tanya jawab dari pemilik toko.'],
@@ -59,19 +57,6 @@ class HalamanSementaraController extends Controller
             : null;
 
         return view('sementara', compact('judul', 'subjudul', 'kembali'));
-    }
-
-    /** Beranda: sapaan mengikuti jam WIB (desain memakai "Selamat pagi" tetap; README mencatatnya sebagai cacat). */
-    private function sapaan(): string
-    {
-        $jam = Carbon::now()->hour;
-
-        return match (true) {
-            $jam < 11 => 'Selamat pagi',
-            $jam < 15 => 'Selamat siang',
-            $jam < 18 => 'Selamat sore',
-            default => 'Selamat malam',
-        };
     }
 
     /**

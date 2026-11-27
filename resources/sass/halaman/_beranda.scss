@@ -1,0 +1,369 @@
+// Beranda dasbor (layar/beranda.md). Nilai dari sumber-canvas/baru/s_beranda.py dan base.py.
+// Laptop dan tablet: baris dua kolom yang membungkus (flex 999 dan flex 1 seperti canvas). HP: satu kolom, jarak 12px.
+
+.s-beranda {
+  &__isi {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    @include media-breakpoint-down(md) {
+      gap: 12px;
+    }
+  }
+
+  &__baris {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 20px;
+
+    @include media-breakpoint-down(md) {
+      gap: 12px;
+    }
+  }
+
+  &__lebar,
+  &__sempit {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__grafik { flex: 999 1 460px; gap: 16px; }
+  &__menipis { flex: 1 1 340px; gap: 14px; }
+  &__laku { flex: 999 1 420px; gap: 18px; }
+  &__online { flex: 1 1 300px; gap: 14px; }
+
+  &__analisis,
+  &__terakhir {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  // Tanggal di kepala halaman: kotak putih seperti tombol (tidak bisa diklik; rekap per tanggal ada di Rekap harian).
+  &__tanggal {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: $tinggi-kontrol;
+    margin: 0;
+    padding: 0 18px;
+    border-radius: $radius-tombol;
+    background: $kartu;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    i {
+      font-size: 20px;
+    }
+  }
+
+  // Label rentang di kepala kartu ("7 hari", "Transaksi").
+  &__pil {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: $radius-tombol-ikon-kecil;
+    background: $latar-halaman;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  &__menipis-aksi {
+    margin-top: auto;
+  }
+
+  &__catatan {
+    margin: 0;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
+  &__kosong {
+    padding: 4px 0;
+
+    p {
+      margin: 0;
+      color: $teks-sekunder;
+    }
+  }
+
+  &__kosong-judul {
+    margin-bottom: 4px !important;
+    color: $teks !important;
+    font-weight: 700;
+  }
+
+  &__cukup,
+  &__total {
+    font-weight: 700;
+  }
+
+  // Rumus di bawah tabel analisis: kalimat lengkap di laptop dan tablet, pendek di HP (desain HP).
+  &__rumus-pendek {
+    display: none;
+  }
+
+  @include media-breakpoint-down(md) {
+    &__rumus-lengkap { display: none; }
+    &__rumus-pendek { display: inline; }
+
+    &__analisis {
+      gap: 6px;
+    }
+
+    &__terakhir {
+      gap: 8px;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Paling sering dibeli
+.s-laku {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__baris {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__ubin.s-ubin-barang {
+    width: 36px;
+    height: 36px;
+
+    img {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  &__teks {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  &__atas {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  &__nama {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+  }
+
+  &__nilai {
+    color: $teks-sekunder;
+    font-size: 14px;
+    white-space: nowrap;
+
+    strong {
+      margin-right: 4px;
+      color: $teks;
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__bilah {
+    display: block;
+    height: 12px;
+    border-radius: 4px;
+    background: $latar-halaman;
+
+    span {
+      display: block;
+      height: 100%;
+      border-radius: 4px;
+      background: $daun;
+    }
+  }
+
+  &__baris--utama &__bilah span {
+    background: $hijau;
+  }
+}
+
+// ---------------------------------------------------------------- Pesanan online
+.s-online {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+
+  &__kotak {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border-radius: $radius-tombol-besar;
+    background: $latar-halaman;
+
+    dt {
+      color: $teks-sekunder;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &--baru {
+      background: $warn-latar;
+
+      dt {
+        color: $warn-teks;
+        font-weight: 700;
+      }
+    }
+  }
+
+  &__ringkas {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid $garis-sangat-halus;
+
+    > div {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    dt {
+      flex: 1;
+      color: $teks-sekunder;
+      font-weight: 400;
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Daftar HP: analisis dan penjualan terakhir
+.s-analisis-hp,
+.s-terakhir-hp {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+
+  & + & {
+    border-top: 1px solid $garis-sangat-halus;
+  }
+}
+
+.s-analisis-hp {
+  .s-ubin-barang img {
+    width: 24px;
+    height: 24px;
+  }
+
+  &__teks {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__atas {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__nama {
+    flex: 1;
+    min-width: 0;
+    font-weight: 700;
+  }
+
+  &__detail {
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
+  &__sisa {
+    font-size: 14px;
+
+    strong {
+      font-weight: 700;
+    }
+  }
+}
+
+.s-terakhir-hp {
+  gap: 10px;
+  padding: 12px 0;
+
+  &__waktu {
+    flex-shrink: 0;
+    width: 40px;
+    padding-top: 2px;
+    color: $teks-sekunder;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__teks {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__barang {
+    font-weight: 600;
+  }
+
+  &__oleh {
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
+  &__kanan {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+
+    strong {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+// Badge kecil di daftar HP (font 13px, padding 1px 8px).
+.s-badge--kecil {
+  padding: 1px 8px;
+  font-size: 13px;
+}

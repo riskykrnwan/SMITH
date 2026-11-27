@@ -153,6 +153,20 @@
   &--tebal {
     font-weight: 600;
   }
+
+  // Kotak rumus abu (sumber-canvas/baru/base.py .note): 14px, teks abu tua, ikon hijau 20px.
+  &--netral {
+    background: $netral-latar;
+    color: $netral-teks;
+    font-size: 14px;
+    font-weight: 400;
+
+    > i {
+      margin-top: 0;
+      color: $hijau;
+      font-size: 20px;
+    }
+  }
 }
 
 // ---------------------------------------------------------------- Combobox (x-combobox)

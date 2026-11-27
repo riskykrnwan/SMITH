@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\MasukController;
 use App\Http\Controllers\BarangMasukController;
+use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\HalamanSementaraController as Sementara;
 use App\Http\Controllers\JualController;
 use App\Http\Controllers\StokController;
@@ -44,7 +45,8 @@ Route::middleware(['auth', 'aktif'])->group(function () {
 
     // Khusus pemilik. Ditolak 403 di server untuk pekerja.
     Route::middleware('peran:pemilik')->group(function () {
-        Route::get('/beranda', Sementara::class)->name('beranda');
+        Route::get('/beranda', [BerandaController::class, 'index'])->name('beranda');
+        Route::get('/beranda/analisis.csv', [BerandaController::class, 'unduhAnalisis'])->name('beranda.analisis');
         Route::get('/barang-masuk', [BarangMasukController::class, 'index'])->name('barang-masuk');
         Route::post('/barang-masuk', [BarangMasukController::class, 'simpan'])->name('barang-masuk.simpan');
         Route::get('/pesan-pemasok', Sementara::class)->name('pesan-pemasok');

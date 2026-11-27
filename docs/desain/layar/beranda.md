@@ -40,10 +40,19 @@ Screenshot (`screenshot/baru/`): `BerandaDasborLaptop.png`, `BerandaDasborTablet
 
 Rumus (semua dari database, bukan angka tetap):
 - Terjual 7 hari = jumlah `item_penjualan.jumlah` dari penjualan `tersimpan` 7 hari terakhir (termasuk hari ini), satuan jual.
-- Rata-rata per hari = terjual ÷ 7, dibulatkan ke bawah untuk tampilan.
-- Cukup untuk = `stok_jual` ÷ rata-rata per hari, dibulatkan ke bawah, dalam hari. Rata-rata 0 → "Tidak laku 7 hari" (badge netral).
-- Saran (aturan saran, ambang bisa diubah nanti): stok ≤ 0 atau cukup < 3 hari → "Pesan sekarang" (bahaya); < 7 hari → "Pesan minggu ini" (peringatan); selebihnya "Aman".
+- Rata-rata per hari = terjual ÷ 7, dibulatkan ke bawah untuk tampilan: bilangan bulat bila 1 atau lebih, satu desimal bila di bawah 1 (mis. "0,4 botol"; keputusan 2).
+- Cukup untuk = `stok_jual` ÷ rata-rata per hari (nilai yang tidak dibulatkan), dibulatkan ke bawah, dalam hari. Rata-rata 0 → "Tidak laku 7 hari" (badge netral).
+- Saran (ambang tetap, database.md Keputusan 14): stok ≤ 0 (juga bila tidak terjual 7 hari, keputusan 1) atau cukup < 3 hari → "Pesan sekarang" (bahaya); < 7 hari → "Pesan minggu ini" (peringatan); selebihnya "Aman".
 - Paling sering dibeli = jumlah penjualan `tersimpan` berbeda yang memuat barang itu, 7 hari.
 - Penjualan online = jumlah `penjualan.total` yang punya `pesanan.penjualan_id`, 7 hari; bagian = itu ÷ total penjualan 7 hari.
 
-"Unduh" pada tabel analisis mengunduh CSV dengan kolom yang sama. Keputusan manajerial yang didukung tiap indikator ada di `../tugas-mis.md`.
+"Unduh" pada tabel analisis mengunduh CSV dengan kolom yang sama (kategori sebagai kolom tersendiri), pemisah titik koma dan BOM UTF-8 (keputusan 4). Keputusan manajerial yang didukung tiap indikator ada di `../tugas-mis.md`.
+
+## Keputusan
+
+Diputuskan pemilik proyek, 28 November 2026. Ambang saran 3 dan 7 hari ada di `database.md` Keputusan 14.
+
+1. **Stok 0 atau kurang dan tidak terjual 7 hari: "Pesan sekarang"**, bukan "Tidak laku 7 hari". Penjualan 0 bisa terjadi justru karena barangnya habis. "Cukup untuk" tampil 0 hari. "Tidak laku 7 hari" (badge netral, tanpa angka "cukup untuk") hanya untuk barang yang stoknya masih ada.
+2. **Rata-rata per hari di bawah 1 tampil dengan satu desimal**, dibulatkan ke bawah (3 terjual dalam 7 hari = 0,428 tampil "0,4 botol"). Rata-rata 1 atau lebih tetap dibulatkan ke bawah ke bilangan bulat. "Cukup untuk" dihitung dari rata-rata yang tidak dibulatkan dan hasilnya tetap dibulatkan ke bawah ke hari utuh. CSV memakai tampilan yang sama.
+3. **Barang yang sudah dihapus tidak ditampilkan** di "Paling sering dibeli" dan di tabel analisis (termasuk CSV), walau pernah terjual dalam 7 hari terakhir. Penjualannya tetap dihitung di kartu penjualan, grafik, dan bagian penjualan online.
+4. **CSV memakai pemisah titik koma (`;`)** supaya langsung terbaca per kolom di Excel berbahasa Indonesia. BOM UTF-8 tetap di awal berkas. Teks dari pengguna yang diawali `=`, `+`, `-`, atau `@` diberi awalan `'` supaya tidak terbaca sebagai rumus.

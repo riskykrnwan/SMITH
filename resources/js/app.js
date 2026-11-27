@@ -19,6 +19,9 @@ import './kerangka';
 // Perilaku komponen Blade (combobox, penghitung jumlah, chip, dialog).
 import './komponen';
 
+// Grafik batang (x-bar-chart): tooltip batang yang disorot, diketuk, atau difokus.
+import './grafik';
+
 // Layar Catat jual.
 import './jual';
 
