@@ -76,3 +76,64 @@
     padding: 24px;
   }
 }
+
+// Ubin ikon 42px di kepala kartu dan kartu statistik: tepi halus, ikon duotone hijau.
+.s-ubin {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid $garis-halus;
+  border-radius: $radius-ubin;
+  color: $hijau;
+  font-size: 22px;
+}
+
+// Ubin barang: latar krem, gambar barang 28px di tengah. 44px di daftar HP dan panel pesanan, 42px di tabel.
+.s-ubin-barang {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-ubin;
+  background: $krem;
+
+  &--kecil {
+    width: 42px;
+    height: 42px;
+  }
+
+  img {
+    display: block;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+// Ringkasan barang: ubin + nama tebal + detail kecil abu. Dipakai di sel tabel dan daftar baris HP.
+.s-barang {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+
+  &__teks {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.35;
+  }
+
+  &__nama {
+    font-weight: 700;
+  }
+
+  &__detail {
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+}

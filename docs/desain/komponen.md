@@ -53,7 +53,7 @@ Ikon duotone atau bold 18px di depan label bila ada. Keadaan hover, fokus, dan n
 
 ## Input, select, textarea (`x-field`)
 
-Label 15px/600 di atas. Kolom: tinggi 46px, radius 12px, tepi 1px `#8C968F`, latar putih, teks 15px. Fokus: tepi 2px `#2F6B45`. Angka rata kanan. Keterangan di bawah kolom 14px abu. Kotak informasi (`x-note`): latar `#E7F0E8`, radius 12px, ikon `info`, teks 15px/500, dipakai untuk "1 dus berisi 24 botol..." dan "Stok minyak goreng berubah dari 36 botol menjadi 35 botol."
+Label 15px/600 di atas. Kolom: tinggi 46px, radius 12px, tepi 1px `#8C968F`, latar putih, teks 15px. Fokus: tepi 2px `#2F6B45`. Angka rata kanan. Keterangan di bawah kolom 14px abu. Kotak informasi (`x-note`): latar `#E7F0E8`, radius 14px, ikon `info`, teks 15px/500, dipakai untuk "1 dus berisi 24 botol..." dan "Stok minyak goreng berubah dari 36 botol menjadi 35 botol."
 
 ## Combobox yang bisa tumbuh (`x-combobox`)
 
@@ -109,7 +109,7 @@ Tujuh batang radius atas 8px, warna daun `#CFE0D0`, hari ini hijau `#2F6B45`. Su
 
 ## Dialog (`x-modal`)
 
-Lebar maks 380px, radius 24px, padding 28px 24px 24px, di atas lapisan `rgba(24,36,28,.45)`. Isi pusat: animasi centang (`aset/animasi-centang-simpan.svg`), judul 20px/700 "Penjualan disimpan", keterangan "Rp46.000, 3 barang. Stok sudah dikurangi.", tombol hijau penuh "Catat penjualan baru", tombol teks "Batalkan penjualan ini". Esc menutup. Fokus terkunci di dalam dialog.
+Lebar maks 380px, radius 24px, padding 28px 24px 24px, di atas lapisan `rgba(24,36,28,.45)`. Isi pusat: animasi centang (`aset/animasi-centang-simpan.svg`), judul 21px/800 "Penjualan disimpan", keterangan "Rp46.000, 3 barang. Stok sudah dikurangi.", tombol hijau penuh "Catat penjualan baru", tombol teks "Batalkan penjualan ini". Esc menutup. Fokus terkunci di dalam dialog.
 
 ## Stepper panduan awal (`x-stepper-steps`)
 

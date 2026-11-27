@@ -1,0 +1,330 @@
+// Isian (x-field), kotak informasi (x-note), dan combobox yang bisa tumbuh (x-combobox).
+// Nilai dari komponen.md dan sumber-canvas/App.src.html (S.input, S.label, mkCb, kotak info).
+
+.s-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+
+  &__label {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  &__opsional {
+    color: $teks-sekunder;
+    font-weight: 500;
+  }
+
+  &__kolom {
+    position: relative;
+  }
+
+  &__ket,
+  &__galat {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  &__ket {
+    color: $teks-sekunder;
+
+    // Setelah combobox menambah nilai baru.
+    &--sukses {
+      color: $ok-teks;
+    }
+  }
+
+  &__galat {
+    display: flex;
+    gap: 6px;
+    color: $bad-teks;
+
+    i {
+      margin-top: 2px;
+      font-size: 16px;
+    }
+  }
+}
+
+// Kolom isian: tinggi 46px, tepi 1px, fokus tepi 2px hijau (1px tepi + 1px bayangan dalam, tanpa geser).
+.s-isian {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: $tinggi-kontrol;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid $tepi-input;
+  border-radius: $radius-tombol;
+  background: $kartu;
+  color: $teks;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  appearance: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+
+  &::placeholder {
+    color: $teks-sekunder;
+    opacity: 1;
+  }
+
+  &:focus,
+  &:focus-visible {
+    border-color: $hijau;
+    outline: 0;
+    box-shadow: inset 0 0 0 1px $hijau;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: $bad-teks;
+
+    &:focus {
+      box-shadow: inset 0 0 0 1px $bad-teks;
+    }
+  }
+
+  &:disabled {
+    border-color: $tepi-netral;
+    background: $latar-halaman;
+    color: $teks-sekunder;
+    cursor: not-allowed;
+  }
+
+  &--angka {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &--teks-panjang {
+    height: auto;
+    min-height: 92px;
+    padding: 10px 14px;
+    resize: vertical;
+  }
+
+  &--pilih {
+    padding-right: 42px;
+    cursor: pointer;
+  }
+}
+
+// Panah di kanan select dan combobox.
+.s-isian-panah {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  color: $teks-tengah;
+  font-size: 16px;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+// ---------------------------------------------------------------- Kotak informasi (x-note)
+// Canvas: padding 12px 14px, radius 14px, ikon info 18px, teks hijau tua 500 (600 untuk pratinjau perubahan stok).
+.s-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: $radius-tombol-besar;
+  background: $ok-latar;
+  color: $ok-teks;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  > i {
+    margin-top: 2px;
+    font-size: 18px;
+  }
+
+  &__isi {
+    min-width: 0;
+  }
+
+  &--tebal {
+    font-weight: 600;
+  }
+}
+
+// ---------------------------------------------------------------- Combobox (x-combobox)
+.s-combo {
+  &__kolom {
+    position: relative;
+  }
+
+  &__isian {
+    padding-right: 46px;
+
+    // Daftar terbuka: tepi 2px hijau (TambahSatuanLaptop.png).
+    &[aria-expanded='true'] {
+      border-color: $hijau;
+      box-shadow: inset 0 0 0 1px $hijau;
+    }
+  }
+
+  // Tombol panah: 44px supaya mudah diketuk, di luar urutan Tab (input sudah bisa dibuka dengan panah bawah).
+  &__panah {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 0 11px 11px 0;
+    background: transparent;
+    color: $teks-tengah;
+    font-size: 16px;
+    cursor: pointer;
+
+    i {
+      transition: transform .15s ease;
+    }
+
+    &[aria-expanded='true'] i {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__daftar {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 1050;
+    width: max-content;
+    min-width: max(100%, 260px);
+    max-width: min(360px, calc(100vw - 32px));
+    padding: 6px;
+    border: 1px solid $garis-halus;
+    border-radius: $radius-tombol-besar;
+    background: $kartu;
+    box-shadow: $bayangan-dropdown;
+
+    &[hidden] {
+      display: none;
+    }
+
+    // Diatur skrip bila daftar akan keluar dari tepi kanan layar.
+    &--kanan {
+      right: 0;
+      left: auto;
+    }
+  }
+
+  &__grup,
+  &__kosong {
+    margin: 0;
+    padding: 8px 10px 6px;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
+  &__grup {
+    font-weight: 600;
+  }
+
+  &__kosong {
+    font-weight: 500;
+  }
+
+  &__opsi-daftar {
+    max-height: 264px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    overscroll-behavior: contain;
+  }
+
+  &__opsi {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: $target-sentuh;
+    padding: 0 10px;
+    border-radius: $radius-tombol-ikon-kecil;
+    color: $teks;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+
+    &[hidden] {
+      display: none;
+    }
+
+    &:hover,
+    &.is-aktif {
+      background: $latar-halaman;
+    }
+
+    // Sorotan dari tombol panah (aria-activedescendant) diberi garis supaya tetap terlihat di atas latar terpilih.
+    [data-navigasi='keyboard'] &.is-aktif {
+      outline: 2px solid $hijau;
+      outline-offset: -2px;
+    }
+
+    &[data-terpilih] {
+      background: $ok-latar;
+      color: $ok-teks;
+      font-weight: 700;
+    }
+  }
+
+  &__opsi-teks {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__centang {
+    display: none;
+    color: $hijau;
+    font-size: 16px;
+
+    [data-terpilih] > & {
+      display: block;
+    }
+  }
+
+  // Baris "Tambah satuan "sisir"": latar hijau pucat, ubin plus hijau, teks hijau tua tebal.
+  &__opsi--tambah {
+    background: $hijau-pucat;
+    color: $ok-teks;
+    font-weight: 700;
+
+    &.is-aktif {
+      background: $hijau-pucat;
+    }
+
+    &:hover {
+      background: $ok-latar;
+    }
+  }
+
+  &__plus {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: $hijau;
+    color: $kartu;
+    font-size: 14px;
+  }
+}

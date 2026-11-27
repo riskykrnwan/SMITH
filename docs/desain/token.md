@@ -12,6 +12,7 @@ Sumber: logo kelompok (hijau, kuning, krem) dan desain di `screenshot/`. Semua n
 | Kuning muda (avatar) | `#FBE3A6` | Lingkaran avatar berinisial di top bar dan laci (teks hijau tua) |
 | Krem | `#FCF5E9` | Latar gambar barang, latar panel kiri halaman masuk |
 | Daun | `#CFE0D0` | Batang grafik hari lain |
+| Hijau pucat | `#F6FAF6` | Latar kartu barang terpilih dan baris Tambah di combobox |
 | Latar halaman | `#F3F5F1` | Panel isi, latar input pencarian, header tabel |
 | Kartu | `#FFFFFF` | Kartu, sidebar, top bar |
 | Teks | `#18241C` | Judul dan teks utama |

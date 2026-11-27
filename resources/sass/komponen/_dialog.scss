@@ -1,0 +1,66 @@
+// Dialog (x-modal) di atas modal Bootstrap. Bootstrap memberi perilaku (Esc, kunci fokus, lapisan gelap),
+// tampilan dari komponen.md dan sumber-canvas/App.src.html (dialog "Penjualan disimpan").
+
+.s-dialog {
+  --bs-modal-width: 380px;
+  --bs-modal-margin: 16px;
+  --bs-modal-padding: 0;
+
+  &__isi {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 28px 24px 24px;
+    border-radius: $radius-dialog;
+    text-align: center;
+  }
+
+  &__centang {
+    display: block;
+    width: 112px;
+    height: 112px;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__judul {
+    margin: 4px 0 0;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  &__teks {
+    margin: 0;
+    color: $teks-sekunder;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__aksi {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    margin-top: 16px;
+
+    .s-btn--primary {
+      height: 50px;
+    }
+
+    .s-btn--text {
+      width: 100%;
+      color: $teks-sekunder;
+
+      &:hover {
+        color: $teks;
+      }
+    }
+  }
+}

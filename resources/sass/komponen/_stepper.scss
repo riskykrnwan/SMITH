@@ -1,0 +1,67 @@
+// Penghitung jumlah (x-stepper). Nilai dari komponen.md dan sumber-canvas/App.src.html (S.step).
+
+.s-stepper {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: $radius-pil;
+  background: $latar-halaman;
+
+  &__tombol {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: $kartu;
+    color: $teks;
+    font-size: 14px;
+    box-shadow: $bayangan-stepper;
+    cursor: pointer;
+
+    // Target sentuh 44px tanpa mengubah ukuran yang terlihat.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+    }
+
+    &:hover {
+      background: $garis-sangat-halus;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $hijau;
+      outline-offset: 2px;
+    }
+
+    &[aria-disabled='true'] {
+      color: $teks-sekunder;
+      box-shadow: none;
+      opacity: .5;
+      cursor: default;
+    }
+  }
+
+  &__angka {
+    min-width: 28px;
+    padding: 0 6px;
+    font-weight: 800;
+    text-align: center;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Dengan satuan ("3 karung") di kartu Pesan ke pemasok: bobot 700, lebar minimum 70px.
+  &--satuan &__angka {
+    min-width: 70px;
+    font-weight: 700;
+  }
+}

@@ -58,13 +58,36 @@
     $ikonLain = ['download-simple', 'paper-plane-tilt', 'info', 'shopping-bag', 'money', 'scales', 'calendar-blank', 'storefront', 'warning'];
     $ikonBold = ['caret-down', 'caret-left', 'caret-double-left', 'caret-double-right', 'list', 'plus', 'x', 'check'];
     $ikonRegular = ['bell', 'question', 'magnifying-glass', 'barcode'];
+
+    // Data contoh dari docs/desain/data-contoh.md. Bukan data lapangan.
+    $satuanBeli = ['karton', 'dus', 'bal', 'karung', 'sak', 'papan', 'renteng', 'pak', 'lusin', 'kodi', 'slop', 'ikat'];
+    $satuanJual = ['botol', 'bungkus', 'sachet', 'butir', 'pcs', 'kg', 'gram', 'liter', 'papan', 'renteng', 'pak'];
+    $kategori = ['Sembako', 'Makanan', 'Minuman', 'Bumbu dan saus', 'Kemasan', 'Sabun dan kebersihan'];
+    $pemasok = ['Agen Sembako Maju', 'Distributor Minuman'];
+    $barangPilih = [1 => 'Beras', 2 => 'Minyak goreng', 3 => 'Gula pasir', 4 => 'Mi instan', 5 => 'Air mineral'];
+
+    $stok = [
+        ['air', 'Air mineral', 'Minuman', '0 dus', '0 botol', '3 dus', 'bad', 'Habis'],
+        ['minyak', 'Minyak goreng', 'Sembako', '3 karton', '36 botol', '5 karton', 'warn', 'Menipis'],
+        ['beras', 'Beras', 'Sembako', '1 karung', '25 kg', '2 karung', 'warn', 'Menipis'],
+        ['gula', 'Gula pasir', 'Sembako', '4 bal', '80 bungkus', '2 bal', 'ok', 'Aman'],
+        ['mi', 'Mi instan', 'Makanan', '6 dus', '240 bungkus', '3 dus', 'ok', 'Aman'],
+    ];
+    $kolomStok = [
+        'Barang',
+        ['label' => 'Sisa', 'kanan' => true],
+        ['label' => 'Setara', 'kanan' => true],
+        ['label' => 'Batas pesan', 'kanan' => true],
+        'Status',
+        ['label' => 'Aksi', 'tersembunyi' => true],
+    ];
 @endphp
 
 <x-layouts.dasar judul="Halaman uji tampilan">
     <main class="ui-uji">
         <header class="ui-uji__kepala">
             <h1>Halaman uji tampilan</h1>
-            <p class="teks-sekunder mt-1 mb-0">Token dan komponen dasar SMITH. Halaman ini hanya ada di lingkungan lokal.</p>
+            <p class="teks-sekunder mt-1 mb-0">Token dan komponen dasar SMITH. Halaman ini hanya ada di lingkungan lokal. Nama barang, angka, dan pemasok di sini adalah data contoh.</p>
         </header>
 
         <section class="ui-uji__kartu" aria-labelledby="judul-palet">
@@ -156,6 +179,140 @@
             </div>
         </section>
 
+        <section class="ui-uji__kartu" aria-labelledby="judul-stat">
+            <h2 id="judul-stat">Kartu statistik</h2>
+            <p class="teks-sekunder teks-kecil mt-1 mb-0">Laptop dan tablet: tiga kartu. HP: satu kartu, baris dipisah garis. Angka contoh.</p>
+            <div class="ui-uji__latar">
+                <div class="s-stat-grup">
+                    <x-stat ikon="money" label="Penjualan hari ini" nilai="Rp2.350.000" badge="+6%" varian-badge="ok" catatan="dari kemarin" />
+                    <x-stat ikon="tray-arrow-down" label="Barang masuk" nilai="Rp1.150.000" badge="2 nota" catatan="dari 2 pemasok" :catatan-di-hp="false" />
+                    <x-stat ikon="package" label="Perlu dipesan" nilai="3 barang" badge="1 habis" varian-badge="bad" catatan="air mineral" :catatan-di-hp="false" />
+                </div>
+            </div>
+        </section>
+
+        <section class="ui-uji__kartu" aria-labelledby="judul-isian">
+            <h2 id="judul-isian">Isian dan kotak informasi</h2>
+            <h3 class="ui-uji__subjudul">Kolom teks, angka, pilih, dan teks panjang</h3>
+            <div class="ui-uji__kisi">
+                <x-field label="Nama barang" name="uji_nama" value="Air mineral 600 ml" />
+                <x-field label="Kode barcode" name="uji_barcode" opsional placeholder="Ketik atau scan" />
+                <x-field label="Isi satu dus" name="uji_isi" angka inputmode="numeric" value="24" />
+                <x-field label="Harga jual per botol" name="uji_harga" angka inputmode="numeric" value="Rp4.000" keterangan="Harga untuk pembeli." />
+                <x-field label="Rentang grafik" name="uji_rentang" tipe="select" :pilihan="['7' => '7 hari', '30' => '30 hari']" value="7" />
+                <x-field label="Nama pengguna" name="uji_pengguna" value="kasir1" disabled keterangan="Nama pengguna tidak bisa diubah." />
+            </div>
+            <div class="ui-uji__kisi mt-3">
+                <x-field label="Keterangan" name="uji_keterangan" tipe="textarea" placeholder="Contoh: botol bocor" />
+                <x-field label="Nomor WhatsApp" name="uji_wa" value="0812" inputmode="tel"
+                    galat="Nomor WhatsApp terlalu pendek. Tulis 10 sampai 13 angka, diawali 08." />
+            </div>
+            <h3 class="ui-uji__subjudul">Kotak informasi</h3>
+            <div class="d-flex flex-column gap-3">
+                <x-note>1 dus berisi 24 botol. Barang masuk dicatat per dus, penjualan per botol, dan stok tampil dalam keduanya.</x-note>
+                <x-note tebal>Stok minyak goreng berubah dari 36 botol menjadi 35 botol.</x-note>
+            </div>
+        </section>
+
+        <section class="ui-uji__kartu" aria-labelledby="judul-combobox">
+            <h2 id="judul-combobox">Combobox yang bisa tumbuh</h2>
+            <p class="teks-sekunder teks-kecil mt-1 mb-0">Ketik untuk menyaring. Bila belum ada, pilih baris "Tambah". Panah atas dan bawah memindah sorotan, Enter memilih, Esc menutup.</p>
+            <form id="form-uji-combobox" onsubmit="return false">
+                <h3 class="ui-uji__subjudul">Satuan</h3>
+                <div class="ui-uji__kisi ui-uji__kisi--satuan">
+                    <x-combobox id="cb-dibeli-per" label="Dibeli per" name="satuan_beli" :opsi="$satuanBeli" value="dus" tambah="satuan"
+                        judul-grup="Satuan yang sering dipakai" keterangan="Satuan saat barang datang dari pemasok." />
+                    <x-field label="Isi satu dus" name="isi_per_satuan_beli" angka inputmode="numeric" value="24" />
+                    <x-combobox id="cb-dijual-per" label="Dijual per" name="satuan_jual" :opsi="$satuanJual" value="botol" tambah="satuan"
+                        judul-grup="Satuan yang sering dipakai" keterangan="Satuan saat barang dijual ke pembeli." />
+                </div>
+                <h3 class="ui-uji__subjudul">Kategori, pemasok, dan barang</h3>
+                <div class="ui-uji__kisi">
+                    <x-combobox id="cb-kategori" label="Kategori" name="kategori" :opsi="$kategori" value="Minuman" tambah="kategori" judul-grup="Kategori" />
+                    <x-combobox id="cb-pemasok" label="Pemasok" name="pemasok" :opsi="$pemasok" value="Distributor Minuman" tambah="pemasok" judul-grup="Pemasok" />
+                    <x-combobox id="cb-barang" label="Barang" name="barang_id" :opsi="$barangPilih" value="2" placeholder="Cari barang"
+                        keterangan="Versi tanpa tambah, untuk Retur dan penyesuaian." />
+                </div>
+            </form>
+        </section>
+
+        <section class="ui-uji__kartu" aria-labelledby="judul-segmen">
+            <h2 id="judul-segmen">Tab segmen dan chip</h2>
+            <h3 class="ui-uji__subjudul">Saring di Sisa stok</h3>
+            <x-segmented label="Saring barang" name="uji_saring" :pilihan="['semua' => 'Semua 5', 'pesan' => 'Perlu dipesan 3']" nilai="semua" />
+            <h3 class="ui-uji__subjudul">Jenis penyesuaian (di HP tersusun vertikal)</h3>
+            <x-segmented label="Jenis penyesuaian" name="uji_jenis" tumpuk-hp
+                :pilihan="['retur' => 'Retur ke pemasok', 'rusak' => 'Rusak atau kedaluwarsa', 'hitung' => 'Hitung ulang']" nilai="retur" />
+            <h3 class="ui-uji__subjudul">Sebagai tautan (halaman masuk)</h3>
+            <x-segmented label="Masuk atau daftar" :pilihan="['masuk' => 'Masuk', 'daftar' => 'Daftar toko baru']"
+                :tautan="['masuk' => '#judul-segmen', 'daftar' => '#judul-segmen']" nilai="masuk" />
+            <h3 class="ui-uji__subjudul">Chip kategori (di HP digulir mendatar)</h3>
+            <div class="s-chip-baris" role="group" aria-label="Kategori barang" data-s-chip-tunggal>
+                <x-chip value="semua" aktif>Semua</x-chip>
+                @foreach (['Sembako', 'Makanan', 'Minuman', 'Bumbu dan saus', 'Kemasan'] as $k)
+                    <x-chip :value="Str::slug($k)">{{ $k }}</x-chip>
+                @endforeach
+            </div>
+        </section>
+
+        <section class="ui-uji__kartu" aria-labelledby="judul-tabel">
+            <h2 id="judul-tabel">Tabel</h2>
+            <p class="teks-sekunder teks-kecil mt-1 mb-0">Laptop dan tablet: tabel. HP: daftar baris. Data contoh.</p>
+            <x-tabel class="mt-3" judul="Sisa stok semua barang" :kolom="$kolomStok">
+                @foreach ($stok as [$gambar, $nama, $kat, $sisa, $setara, $batas, $varian, $status])
+                    <tr>
+                        <td>
+                            <span class="s-barang">
+                                <span class="s-ubin-barang s-ubin-barang--kecil"><img src="{{ asset('aset/barang-'.$gambar.'.svg') }}" alt="" width="28" height="28"></span>
+                                <span class="s-barang__teks"><span class="s-barang__nama">{{ $nama }}</span><span class="s-barang__detail">{{ $kat }}</span></span>
+                            </span>
+                        </td>
+                        <td class="s-tabel__angka s-tabel__tebal">{{ $sisa }}</td>
+                        <td class="s-tabel__angka s-tabel__redup">{{ $setara }}</td>
+                        <td class="s-tabel__angka">{{ $batas }}</td>
+                        <td><x-badge :varian="$varian">{{ $status }}</x-badge></td>
+                        <td class="s-tabel__aksi"><x-button varian="text" href="#judul-tabel" aria-label="Riwayat {{ Str::lower($nama) }}">Riwayat</x-button></td>
+                    </tr>
+                @endforeach
+                <x-slot:hp>
+                    @foreach ($stok as [$gambar, $nama, $kat, $sisa, $setara, $batas, $varian, $status])
+                        <x-tabel.baris-hp :gambar="asset('aset/barang-'.$gambar.'.svg')" :nama="$nama" :detail="$setara.', batas '.$batas"
+                            :nilai="$sisa" href="#judul-tabel">
+                            <x-badge :varian="$varian">{{ $status }}</x-badge>
+                        </x-tabel.baris-hp>
+                    @endforeach
+                </x-slot:hp>
+            </x-tabel>
+        </section>
+
+        <section class="ui-uji__kartu" aria-labelledby="judul-stepper">
+            <h2 id="judul-stepper">Penghitung jumlah</h2>
+            <h3 class="ui-uji__subjudul">Panel pesanan</h3>
+            <div class="ui-uji__baris">
+                <x-stepper nama="beras" :nilai="2" name="uji_jumlah_beras" />
+                <x-stepper nama="minyak goreng" :nilai="1" />
+                <x-stepper nama="air mineral" :nilai="0" />
+            </div>
+            <h3 class="ui-uji__subjudul">Pesan ke pemasok, dengan satuan</h3>
+            <div class="ui-uji__baris">
+                <x-stepper nama="beras" :nilai="3" satuan="karung" :min="1" />
+                <x-stepper nama="minyak goreng" :nilai="5" satuan="karton" :min="1" :max="10" />
+            </div>
+        </section>
+
+        <section class="ui-uji__kartu" aria-labelledby="judul-dialog">
+            <h2 id="judul-dialog">Dialog</h2>
+            <p class="teks-sekunder teks-kecil mt-1 mb-3">Esc menutup. Fokus terkunci di dalam dialog dan kembali ke tombol pembuka setelah ditutup.</p>
+            <x-button varian="secondary" data-bs-toggle="modal" data-bs-target="#dialog-uji">Buka dialog penjualan disimpan</x-button>
+            <x-modal id="dialog-uji" judul="Penjualan disimpan" centang>
+                Rp46.000, 3 barang. Stok sudah dikurangi.
+                <x-slot:aksi>
+                    <x-button varian="primary" penuh data-bs-dismiss="modal">Catat penjualan baru</x-button>
+                    <x-button varian="text" data-bs-dismiss="modal">Batalkan penjualan ini</x-button>
+                </x-slot:aksi>
+            </x-modal>
+        </section>
+
         <section class="ui-uji__kartu" aria-labelledby="judul-ikon">
             <h2 id="judul-ikon">Ikon</h2>
             <h3 class="ui-uji__subjudul">Menu, duotone 24px</h3>
@@ -167,7 +324,7 @@
             <h3 class="ui-uji__subjudul">Ubin ikon di kepala kartu, duotone hijau</h3>
             <div class="ui-uji__baris">
                 @foreach ($ikonLain as $ikon)
-                    <span class="ui-uji__ubin" title="{{ $ikon }}"><i class="ph-duotone ph-{{ $ikon }}" aria-hidden="true"></i><span class="visually-hidden">{{ $ikon }}</span></span>
+                    <span class="s-ubin" title="{{ $ikon }}"><i class="ph-duotone ph-{{ $ikon }}" aria-hidden="true"></i><span class="visually-hidden">{{ $ikon }}</span></span>
                 @endforeach
             </div>
             <h3 class="ui-uji__subjudul">Bold 20px: panah, plus, silang, menu</h3>

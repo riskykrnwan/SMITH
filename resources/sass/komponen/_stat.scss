@@ -1,0 +1,115 @@
+// Kartu statistik (x-stat). Nilai dari komponen.md dan sumber-canvas/App.src.html (stats Beranda).
+// Laptop dan tablet: tiap statistik satu kartu. HP: semua statistik di dalam .s-stat-grup digabung
+// menjadi satu kartu, baris dipisah garis, label di atas angka, catatan di kanan.
+
+.s-stat-grup {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 20px;
+
+  @include media-breakpoint-down(md) {
+    display: block;
+    padding: 6px 16px;
+    border-radius: $radius-kartu;
+    background: $kartu;
+  }
+}
+
+.s-stat {
+  display: grid;
+  grid-template-areas:
+    'ubin label'
+    'nilai nilai'
+    'catatan catatan';
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 12px;
+  margin: 0;
+  padding: 20px;
+  border-radius: $radius-kartu;
+  background: $kartu;
+
+  &__ubin {
+    grid-area: ubin;
+  }
+
+  &__label {
+    grid-area: label;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  &__nilai {
+    grid-area: nilai;
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__catatan {
+    grid-area: catatan;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+}
+
+@include media-breakpoint-down(md) {
+  .s-stat-grup .s-stat {
+    grid-template-areas:
+      'ubin label catatan'
+      'ubin nilai catatan';
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0 12px;
+    padding: 12px 0;
+    border-radius: 0;
+    background: transparent;
+
+    & + .s-stat {
+      border-top: 1px solid $garis-sangat-halus;
+    }
+
+    .s-stat__label {
+      align-self: end;
+      color: $teks-sekunder;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .s-stat__nilai {
+      align-self: start;
+      font-size: 20px;
+      line-height: 1.35;
+      letter-spacing: -.01em;
+    }
+
+    // Catatan HP berupa teks biasa: "+6% dari kemarin". Badge kehilangan latar.
+    .s-stat__catatan {
+      display: block;
+      max-width: 40vw;
+      text-align: right;
+    }
+
+    .s-stat__badge {
+      display: inline;
+      padding: 0;
+      background: none;
+      color: inherit;
+      font-weight: 400;
+    }
+
+    // Catatan panjang yang di desain HP dipendekkan ("2 nota", bukan "2 nota dari 2 pemasok").
+    .s-stat__teks--lebar {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,126 @@
+// Tabel (x-tabel) dan daftar baris HP (x-tabel.baris-hp).
+// Nilai dari komponen.md dan sumber-canvas/App.src.html (S.th, S.thR, S.td, S.tdR, daftar stok HP).
+
+.s-tabel {
+  min-width: 0;
+
+  &__gulir {
+    overflow-x: auto;
+  }
+
+  // Bila ada daftar HP, tabel disembunyikan di HP dan daftar ditampilkan.
+  &--punya-hp &__gulir {
+    @include media-breakpoint-down(md) {
+      display: none;
+    }
+  }
+
+  &__tabel {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+
+    th {
+      padding: 11px 16px;
+      background: $latar-halaman;
+      color: $teks-sekunder;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      white-space: nowrap;
+
+      &:first-child { border-radius: 10px 0 0 10px; }
+      &:last-child { border-radius: 0 10px 10px 0; }
+      &:only-child { border-radius: 10px; }
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid $garis-sangat-halus;
+      vertical-align: middle;
+    }
+  }
+
+  // Angka rata kanan dan tidak terpotong.
+  &__angka {
+    text-align: right !important;
+    white-space: nowrap;
+  }
+
+  &__tebal {
+    font-weight: 800;
+  }
+
+  &__redup {
+    color: $teks-sekunder;
+  }
+
+  // Kolom aksi: tombol teks hijau rata kanan. Tombol dirapatkan supaya tinggi baris tetap.
+  &__aksi {
+    width: 1%;
+    text-align: right;
+    white-space: nowrap;
+
+    .s-btn--text {
+      margin: -8px -10px;
+    }
+  }
+
+  // ---------------------------------------------------------------- Daftar baris HP
+  &__hp {
+    display: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include media-breakpoint-down(md) {
+      display: block;
+    }
+  }
+}
+
+.s-baris-hp {
+  border-top: 1px solid $garis-sangat-halus;
+
+  &__isi {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: $target-sentuh;
+    padding: 12px 0;
+    color: $teks;
+    text-decoration: none;
+
+    &:hover {
+      color: $teks;
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      border-radius: $radius-tombol;
+      outline-offset: 0;
+    }
+  }
+
+  .s-barang {
+    flex: 1;
+  }
+
+  &__kanan {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    text-align: right;
+  }
+
+  &__nilai {
+    font-weight: 800;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+}

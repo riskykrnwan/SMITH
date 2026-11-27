@@ -1,0 +1,175 @@
+// Tab segmen (x-segmented) dan chip kategori (x-chip).
+// Nilai dari komponen.md dan sumber-canvas/App.src.html (seg, cats).
+
+// ---------------------------------------------------------------- Tab segmen
+.s-segmen {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px;
+  overflow-x: auto;
+  border: 0;
+  border-radius: $radius-tombol;
+  background: $latar-halaman;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    margin: 0;
+    text-decoration: none;
+    cursor: pointer;
+
+    // Target sentuh 44px tanpa mengubah tinggi yang terlihat (38px + padding wadah).
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -4px -2px;
+    }
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  &__input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__teks {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 9px;
+    color: $teks-sekunder;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    transition: background-color .15s ease, color .15s ease;
+
+    .s-segmen__item:hover & {
+      color: $teks;
+    }
+  }
+
+  // Aktif: putih, teks gelap, bayangan kecil. Berlaku untuk radio dan tautan.
+  &__input:checked + &__teks,
+  &__item[aria-current='page'] &__teks {
+    background: $kartu;
+    color: $teks;
+    box-shadow: $bayangan-stepper;
+  }
+
+  &__input:focus-visible + &__teks,
+  a.s-segmen__item:focus-visible &__teks {
+    outline: 2px solid $hijau;
+    outline-offset: 2px;
+  }
+
+  a.s-segmen__item:focus-visible {
+    outline: 0;
+  }
+
+  // HP: tiga tab panjang tersusun vertikal dan selebar kolom (ReturHP.png).
+  &--tumpuk {
+    @include media-breakpoint-down(md) {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      overflow: visible;
+
+      .s-segmen__item::after {
+        inset: -2px 0;
+      }
+
+      .s-segmen__teks {
+        height: 42px;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Chip kategori
+.s-chip-baris {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  // HP: satu baris yang digulir mendatar. Padding memberi ruang untuk cincin fokus.
+  @include media-breakpoint-down(md) {
+    flex-wrap: nowrap;
+    margin: -4px;
+    padding: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+.s-chip {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid $tepi-netral;
+  border-radius: $radius-tombol;
+  background: $kartu;
+  color: $teks-tengah;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+
+  // Target sentuh 44px.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -2px -1px;
+  }
+
+  &:hover {
+    background: $latar-halaman;
+    color: $teks;
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $hijau;
+    outline-offset: 2px;
+  }
+
+  &[aria-pressed='true'],
+  &[aria-current='page'] {
+    border-color: $hijau;
+    background: $hijau;
+    color: $kartu;
+
+    &:hover {
+      border-color: $hijau-tua;
+      background: $hijau-tua;
+      color: $kartu;
+    }
+  }
+}

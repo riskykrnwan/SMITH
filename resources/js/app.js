@@ -16,4 +16,7 @@ import * as bootstrap from 'bootstrap';
 // Kerangka aplikasi (sidebar, laci, Ctrl K). Memakai window.bootstrap hanya di dalam event.
 import './kerangka';
 
+// Perilaku komponen Blade (combobox, penghitung jumlah, chip, dialog).
+import './komponen';
+
 window.bootstrap = bootstrap;
