@@ -22,4 +22,7 @@ import './komponen';
 // Layar Catat jual.
 import './jual';
 
+// Layar Sisa stok.
+import './stok';
+
 window.bootstrap = bootstrap;

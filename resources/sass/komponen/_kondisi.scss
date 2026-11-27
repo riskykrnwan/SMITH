@@ -1,0 +1,169 @@
+// Kondisi stok (x-stock-condition). Nilai dari komponen.md dan sumber-canvas/App.src.html (Sisa stok: kartu
+// kondisi, pesanChipStyle, pesanAvatars, stokSegs).
+
+.s-kondisi.s-kartu {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 24px;
+
+  @include media-breakpoint-down(md) {
+    padding: 20px 24px;
+  }
+}
+
+.s-kondisi {
+  &__atas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__jumlah {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__judul {
+    margin: 0;
+    color: $teks-sekunder;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  &__angka {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Kapsul krem-kuning: tiga ikon bertumpuk + "3 perlu dipesan" dan nama-nama barang. Menyaring daftar.
+  &__kapsul {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    min-height: $target-sentuh;
+    padding: 6px 16px 6px 6px;
+    border-radius: $radius-pil;
+    background: $warn-latar;
+    color: $teks;
+    font-size: 15px;
+    text-decoration: none;
+
+    &:hover {
+      color: $teks;
+      text-decoration: none;
+      background: $kuning-muda;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $hijau;
+      outline-offset: 2px;
+    }
+
+    // HP: pindah ke bawah angka, selebar kartu.
+    @include media-breakpoint-down(md) {
+      width: 100%;
+    }
+  }
+
+  &__ikon {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  &__bulat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 3px solid $kartu;
+    border-radius: 50%;
+    background: $krem;
+    color: $hijau;
+    font-size: 22px;
+
+    & + & {
+      margin-left: -12px;
+    }
+
+    img {
+      display: block;
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  &__kapsul-teks {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+    text-align: left;
+
+    strong {
+      font-weight: 700;
+    }
+
+    span {
+      color: $teks-sekunder;
+      font-size: 14px;
+      font-weight: 500;
+    }
+  }
+
+  // Bilah tiga segmen: lebar sebanding jumlah barang per status (flex diisi dari jumlah).
+  &__bilah {
+    display: flex;
+    gap: 3px;
+    height: 14px;
+  }
+
+  &__segmen {
+    display: block;
+    border-radius: 7px;
+
+    &--aman { background: $stok-aman; }
+    &--menipis { background: $stok-menipis; }
+    &--habis { background: $stok-habis; }
+  }
+
+  &__legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    strong {
+      font-weight: 700;
+    }
+
+    span:last-child {
+      color: $teks-sekunder;
+    }
+  }
+
+  &__kotak {
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+}

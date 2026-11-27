@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\MasukController;
 use App\Http\Controllers\HalamanSementaraController as Sementara;
 use App\Http\Controllers\JualController;
+use App\Http\Controllers\StokController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -36,7 +37,7 @@ Route::middleware(['auth', 'aktif'])->group(function () {
         ->whereNumber('penjualan')->name('penjualan.batal');
     Route::get('/pesanan', Sementara::class)->name('pesanan.index');
     Route::get('/pesanan/{pesanan}', Sementara::class)->name('pesanan.show');
-    Route::get('/stok', Sementara::class)->name('stok.index');
+    Route::get('/stok', [StokController::class, 'index'])->name('stok.index');
     Route::get('/stok/{barang}', Sementara::class)->name('stok.riwayat');
     Route::get('/catatan', Sementara::class)->name('catatan.index');
 
