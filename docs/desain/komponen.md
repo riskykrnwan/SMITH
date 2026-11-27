@@ -57,7 +57,7 @@ Label 15px/600 di atas. Kolom: tinggi 46px, radius 12px, tepi 1px `#8C968F`, lat
 
 ## Combobox yang bisa tumbuh (`x-combobox`)
 
-Dipakai di semua kolom pilih yang isinya bisa bertambah: **Dibeli per**, **Dijual per** (satuan), **Kategori**, **Pemasok** (di Tambah barang dan Barang masuk). Kolom Barang di Retur dan penyesuaian memakai versi tanpa tambah ("Cari barang").
+Dipakai di semua kolom pilih yang isinya bisa bertambah: **Dibeli per**, **Dijual per** (satuan), **Kategori**, **Pemasok** (di Tambah barang dan Barang masuk). Kolom Barang di Retur dan penyesuaian dan Barang masuk memakai versi tanpa tambah ("Cari barang"). Kolom Satuan di Barang masuk juga tanpa tambah: pilihannya hanya satuan beli dan jual barang di baris itu (layar/barang-masuk.md keputusan 1).
 
 Perilaku:
 1. Kolom adalah input teks `role="combobox"` dengan tombol panah di kanan. Fokus atau klik membuka daftar.

@@ -17,7 +17,6 @@ class HalamanSementaraController extends Controller
 {
     private const LAYAR = [
         'pesanan.index' => ['Pesanan online', 'Pesanan pelanggan dari halaman toko. Stok berkurang saat pesanan selesai.'],
-        'barang-masuk' => ['Barang masuk', 'Salin isi nota pemasok. Satuan beli diubah ke satuan jual otomatis.'],
         'pesan-pemasok' => ['Pesan ke pemasok', 'Barang di bawah batas, dikelompokkan per pemasok.'],
         'rekap' => ['Rekap harian', 'Ringkasan uang dan barang dalam satu hari.'],
         'barang.index' => ['Data barang', 'Satuan, harga jual, dan batas pesan ulang setiap barang.'],

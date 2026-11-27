@@ -1,0 +1,261 @@
+// Layar Barang masuk (docs/desain/layar/barang-masuk.md, sumber-canvas/App.src.html bagian onMasuk).
+// Laptop dan tablet: dua kolom (nota + barang di kiri, Ringkasan 280px di kanan). HP: satu kolom.
+
+.s-masuk {
+  &__kabar {
+    margin-bottom: 20px;
+  }
+
+  &__tautan {
+    margin-left: 4px;
+    color: $hijau-tua;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+
+    &:hover { color: $hijau; }
+  }
+
+  &__isi {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+
+    @include media-breakpoint-down(md) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  &__utama {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  &__judul {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  // Kartu Nota pemasok: Pemasok, Nomor nota, Tanggal sejajar tiga kolom (HP bertumpuk).
+  &__nota.s-kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__nota-kolom {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+
+    @include media-breakpoint-down(md) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  // Kartu Barang di nota.
+  &__daftar.s-kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__kepala {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__baris-daftar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__kosong {
+    margin: 0;
+    padding: 16px;
+    border-radius: $radius-kartu-barang;
+    background: $latar-halaman;
+  }
+
+  // Satu baris barang: kotak abu radius 16px.
+  &__baris {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-radius: $radius-kartu-barang;
+    background: $latar-halaman;
+  }
+
+  // Laptop: Barang 2fr, Jumlah 1fr, Satuan 1,1fr, Harga 1,3fr.
+  // Tablet dan HP: Barang selebar penuh, lalu Jumlah + Satuan, lalu Harga (setengah lebar).
+  &__kolom {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.3fr);
+    align-items: start;
+    gap: 12px;
+
+    @include media-breakpoint-down(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      .s-masuk__barang {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  // Dasar baris: "+ Stok bertambah ..." hijau di kiri, "Subtotal" tebal dan tombol hapus di kanan.
+  &__kaki {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    font-size: 14px;
+  }
+
+  &__tambah {
+    display: flex;
+    flex: 1 1 220px;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 0;
+    color: $hijau-tua;
+    font-weight: 600;
+    line-height: 1.45;
+
+    i {
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 16px;
+    }
+
+    &--galat {
+      color: $bad-teks;
+    }
+  }
+
+  &__subtotal {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0 0 0 auto;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  // Tombol hapus: 32px terlihat, target sentuh 44px lewat ::before, tanpa menambah tinggi baris.
+  &__hapus {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: -6px -6px -6px 0;
+    padding: 0;
+    border: 0;
+    border-radius: $radius-tombol-ikon-kecil;
+    background: transparent;
+    color: $teks-sekunder;
+    font-size: 20px;
+    cursor: pointer;
+
+    &::before {
+      position: absolute;
+      inset: -6px;
+      content: '';
+    }
+
+    &:hover {
+      background: $kartu;
+      color: $bad-teks;
+    }
+  }
+
+  // Ringkasan: daftar baris, garis putus, Total, tombol Simpan. Total 24px/800 mengikuti screenshot dan
+  // sumber-canvas (barang-masuk.md keputusan 2; panel Catat jual memang 26px).
+  &__ringkas.s-kartu {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: 12px;
+    width: 280px;
+
+    @include media-breakpoint-up(md) {
+      position: sticky;
+      top: 16px;
+    }
+
+    @include media-breakpoint-down(md) {
+      width: 100%;
+    }
+  }
+
+  &__ringkas-daftar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    strong {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+  }
+
+  &__ringkas-kosong {
+    margin: 0;
+  }
+
+  &__total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px dashed $tepi-netral;
+
+    span {
+      color: $teks-sekunder;
+      font-weight: 600;
+    }
+
+    strong {
+      font-size: 24px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+  }
+
+  &__simpan.s-btn {
+    height: 50px;
+  }
+}

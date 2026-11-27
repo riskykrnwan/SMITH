@@ -110,11 +110,14 @@ class StokService
      * Simpan barang masuk (nota pemasok). Jumlah dalam satuan beli dikali isi per satuan beli;
      * dalam satuan jual dipakai apa adanya; satuan lain ditolak.
      *
+     * $pemasok berupa id pemasok toko ini, atau nama pemasok baru dari combobox. Nama baru dibuat
+     * di toko ini dalam transaksi yang sama (nama yang sudah ada, beda huruf besar-kecil saja, dipakai ulang).
+     *
      * @param  array<int, array{barang_id:int, satuan_id:int, jumlah:string|int|float, harga_satuan:int}>  $baris
      */
     public function simpanBarangMasuk(
         Pengguna $oleh,
-        int $pemasokId,
+        int|string $pemasok,
         Carbon|string $tanggal,
         ?string $nomorNota,
         array $baris,
@@ -127,10 +130,10 @@ class StokService
             $this->pastikanJumlahSah($b['jumlah']);
         }
 
-        return DB::transaction(function () use ($oleh, $pemasokId, $tanggal, $nomorNota, $baris) {
-            $pemasok = Pemasok::withoutGlobalScope(TokoScope::class)
-                ->where('toko_id', $oleh->toko_id)
-                ->find($pemasokId);
+        return DB::transaction(function () use ($oleh, $pemasok, $tanggal, $nomorNota, $baris) {
+            $pemasok = is_int($pemasok)
+                ? Pemasok::withoutGlobalScope(TokoScope::class)->where('toko_id', $oleh->toko_id)->find($pemasok)
+                : $this->pemasokBaru($oleh, $pemasok);
 
             if (! $pemasok) {
                 throw new AturanStokException('Pemasok tidak ditemukan di toko ini.');
@@ -330,6 +333,23 @@ class StokService
         $penjualan->forceFill(['total' => $total])->save();
 
         return $penjualan;
+    }
+
+    /** Pemasok dari combobox "Tambah pemasok": dipakai ulang bila namanya sudah ada di toko ini. */
+    private function pemasokBaru(Pengguna $oleh, string $nama): Pemasok
+    {
+        $nama = trim(preg_replace('/\s+/u', ' ', $nama));
+        if ($nama === '' || mb_strlen($nama) > 120) {
+            throw new AturanStokException('Nama pemasok harus diisi, paling banyak 120 huruf.');
+        }
+
+        $ada = Pemasok::withoutGlobalScope(TokoScope::class)
+            ->where('toko_id', $oleh->toko_id)
+            ->whereRaw('LOWER(nama) = ?', [mb_strtolower($nama)])
+            ->orderBy('id')
+            ->first();
+
+        return $ada ?? Pemasok::create(['toko_id' => $oleh->toko_id, 'nama' => $nama]);
     }
 
     /**

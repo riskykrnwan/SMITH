@@ -530,7 +530,7 @@ Semua alur berjalan dalam satu `DB::transaction`. Baris `barang` dikunci (`lockF
 | Catat jual | `barang`, `kategori` | `penjualan`, `item_penjualan`, `riwayat_stok`, `barang.stok_jual` |
 | Sisa stok | `barang`, `kategori`, `satuan` | |
 | Riwayat | `riwayat_stok`, `barang`, `pengguna` | |
-| Barang masuk | `pemasok`, `barang`, `satuan` | `pemasok` dan `satuan` (lewat combobox), `nota_masuk`, `item_nota_masuk`, `riwayat_stok`, `barang.stok_jual` |
+| Barang masuk | `pemasok`, `barang`, `satuan` | `pemasok` (lewat combobox; satuan hanya dipilih dari satuan beli dan jual barang, lihat layar/barang-masuk.md keputusan 1), `nota_masuk`, `item_nota_masuk`, `riwayat_stok`, `barang.stok_jual` |
 | Pesan ke pemasok | `barang`, `pemasok` | |
 | Rekap harian | `penjualan`, `item_penjualan`, `nota_masuk`, `barang` | |
 | Data barang, Tambah barang | `barang`, `kategori`, `satuan`, `pemasok` | `barang`, `kategori`, `satuan`, `pemasok` |

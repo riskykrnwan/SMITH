@@ -25,4 +25,7 @@ import './jual';
 // Layar Sisa stok.
 import './stok';
 
+// Layar Barang masuk.
+import './masuk';
+
 window.bootstrap = bootstrap;

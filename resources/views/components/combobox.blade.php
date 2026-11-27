@@ -12,7 +12,9 @@
     sebagai teksnya (sudah dirapikan), jadi server mencocokkan atau membuat baris berdasarkan nama per toko.
     tambah: satuan, kategori, pemasok (atau jenis lain). Kosong = tidak bisa menambah.
     format: kecil (bawaan satuan) atau judul (huruf kapital di awal kata, bawaan kategori dan pemasok).
+    kosong-tanpa-opsi: teks di daftar saat belum ada pilihan sama sekali (mis. "Pilih barang dulu.").
     Saat nilai baru ditambahkan, elemen memancarkan event "s-combobox:tambah" dengan detail { nama, jenis }.
+    Daftar bisa diganti skrip lain lewat event "s-combobox:opsi" (lihat resources/js/komponen.js).
 --}}
 @props([
     'label',
@@ -26,6 +28,7 @@
     'keteranganTambah' => null,
     'format' => null,
     'placeholder' => 'Pilih atau ketik',
+    'kosongTanpaOpsi' => null,
     'galat' => null,
 ])
 
@@ -68,7 +71,8 @@
         data-label-tambah="Tambah {{ $tambah }}"
         data-ket-tambah="{{ $keteranganTambah }}"
     @endif
-    data-ket-awal="{{ $keterangan }}">
+    data-ket-awal="{{ $keterangan }}"
+    @if ($kosongTanpaOpsi) data-kosong-tanpa-opsi="{{ $kosongTanpaOpsi }}" @endif>
     <label id="{{ $id }}-label" for="{{ $id }}" class="s-field__label">{{ $label }}</label>
 
     <div class="s-combo__kolom">

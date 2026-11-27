@@ -22,7 +22,17 @@ function rapikan(teks, format) {
 
 const kecil = (t) => String(t || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('id');
 
-function pasangCombobox(el) {
+// Dipasang sekali per elemen. Baris yang ditambah belakangan (mis. "Tambah baris" di Barang masuk)
+// memanggil fungsi ini sendiri. Skrip lain bisa:
+// - mengatur nilai lewat event "s-combobox:atur" dengan detail { nilai }; nilai yang tidak ada di daftar diabaikan;
+// - mengganti daftar pilihan lewat event "s-combobox:opsi" dengan detail { opsi: [{ nilai, teks }] };
+//   pilihan terpilih yang tidak ada di daftar baru dikosongkan.
+export function pasangCombobox(el) {
+    if (el.dataset.sComboboxSiap) {
+        return;
+    }
+    el.dataset.sComboboxSiap = '1';
+
     const isian = el.querySelector('[data-s-combobox-isian]');
     const panah = el.querySelector('[data-s-combobox-panah]');
     const nilaiEl = el.querySelector('[data-s-combobox-nilai]');
@@ -44,6 +54,7 @@ function pasangCombobox(el) {
     let aktif = null;
     let teksTerpilih = isian.value;
     let waktuStatus = null;
+    const teksKosong = kosong.textContent;
 
     const opsiBiasa = () => [...daftar.querySelectorAll('[role="option"]:not([data-s-combobox-tambah])')];
     const opsiTerlihat = () => [...daftar.querySelectorAll('[role="option"]:not([hidden])')];
@@ -96,6 +107,7 @@ function pasangCombobox(el) {
             tambahLi.hidden = !tampilTambah;
             tambahTeks.textContent = `${labelTambah} "${rapikan(isian.value, format)}"`;
         }
+        kosong.textContent = opsiBiasa().length === 0 && el.dataset.kosongTanpaOpsi ? el.dataset.kosongTanpaOpsi : teksKosong;
         kosong.hidden = cocok > 0;
         if (grup) {
             grup.hidden = Boolean(q) || cocok === 0;
@@ -178,6 +190,24 @@ function pasangCombobox(el) {
         }
     }
 
+    function buatOpsi(nilai, teksOpsiBaru) {
+        nomorOpsiBaru += 1;
+        const li = document.createElement('li');
+        li.id = `${isian.id}-baru-${nomorOpsiBaru}`;
+        li.className = 's-combo__opsi';
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', 'false');
+        li.dataset.nilai = String(nilai);
+        const teks = document.createElement('span');
+        teks.className = 's-combo__opsi-teks';
+        teks.textContent = teksOpsiBaru;
+        const centang = document.createElement('i');
+        centang.className = 'ph-bold ph-check s-combo__centang';
+        centang.setAttribute('aria-hidden', 'true');
+        li.append(teks, centang);
+        return li;
+    }
+
     function tambah() {
         const nama = rapikan(isian.value, format);
         if (!nama) {
@@ -190,20 +220,7 @@ function pasangCombobox(el) {
             return;
         }
 
-        nomorOpsiBaru += 1;
-        const li = document.createElement('li');
-        li.id = `${isian.id}-baru-${nomorOpsiBaru}`;
-        li.className = 's-combo__opsi';
-        li.setAttribute('role', 'option');
-        li.setAttribute('aria-selected', 'false');
-        li.dataset.nilai = nama;
-        const teks = document.createElement('span');
-        teks.className = 's-combo__opsi-teks';
-        teks.textContent = nama;
-        const centang = document.createElement('i');
-        centang.className = 'ph-bold ph-check s-combo__centang';
-        centang.setAttribute('aria-hidden', 'true');
-        li.append(teks, centang);
+        const li = buatOpsi(nama, nama);
         daftar.insertBefore(li, tambahLi);
 
         pilih(li, { sesudahTambah: true });
@@ -315,6 +332,40 @@ function pasangCombobox(el) {
             }
         }
         tutup();
+    });
+
+    el.addEventListener('s-combobox:atur', (event) => {
+        const nilai = String(event.detail?.nilai ?? '');
+        const li = opsiBiasa().find((o) => o.dataset.nilai === nilai);
+        if (li) {
+            pilih(li);
+        }
+    });
+
+    el.addEventListener('s-combobox:opsi', (event) => {
+        const baru = Array.isArray(event.detail?.opsi) ? event.detail.opsi : [];
+        tutup();
+        opsiBiasa().forEach((li) => li.remove());
+        let masih = null;
+        baru.forEach(({ nilai, teks }) => {
+            const li = buatOpsi(nilai, teks);
+            if (li.dataset.nilai === nilaiEl.value) {
+                li.setAttribute('data-terpilih', '');
+                masih = li;
+            }
+            daftar.insertBefore(li, tambahLi);
+        });
+
+        if (masih) {
+            teksTerpilih = teksOpsi(masih);
+            isian.value = teksTerpilih;
+        } else if (nilaiEl.value !== '') {
+            nilaiEl.value = '';
+            teksTerpilih = '';
+            isian.value = '';
+            aturKeterangan(false);
+            nilaiEl.dispatchEvent(new Event('change', { bubbles: true }));
+        }
     });
 
     panah.addEventListener('mousedown', (event) => event.preventDefault());
