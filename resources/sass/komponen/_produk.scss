@@ -1,0 +1,132 @@
+// Kartu barang (x-product-tile) di Catat jual. Nilai dari komponen.md dan sumber-canvas/App.src.html (tileBase, tiles).
+
+.s-produk {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid $garis-halus;
+  border-radius: $radius-kartu-barang;
+  background: $kartu;
+  color: $teks;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+
+  &:hover {
+    border-color: $tepi-netral;
+    background: $latar-halaman;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $hijau;
+    outline-offset: 2px;
+  }
+
+  // Terpilih: tepi 2px hijau, padding 13px supaya ukuran tetap.
+  &.is-terpilih {
+    padding: 13px;
+    border: 2px solid $hijau;
+    background: $hijau-pucat;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__ubin {
+    width: 52px;
+    height: 52px;
+    color: $hijau;
+    font-size: 30px;
+
+    img {
+      width: 34px;
+      height: 34px;
+    }
+  }
+
+  &__teks {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__nama {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  &__harga {
+    font-size: 15px;
+    line-height: 1.35;
+
+    b {
+      font-weight: 800;
+    }
+
+    span {
+      color: $teks-sekunder;
+    }
+  }
+
+  // Sisa stok dengan titik 7px: aman abu, menipis cokelat, habis merah.
+  &__stok {
+    position: relative;
+    padding-left: 13px;
+    color: $teks-sekunder;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: .5em;
+      left: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .s-produk--menipis & { color: $warn-teks; }
+    .s-produk--habis & { color: $bad-teks; }
+  }
+
+  // Lingkaran kuning berisi jumlah di pesanan.
+  &__jumlah {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 14px;
+    background: $kuning;
+    color: $teks;
+    font-size: 15px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+
+    &[hidden] {
+      display: none;
+    }
+
+    // Kartu terpilih bertepi 2px: geser 1px supaya posisinya sama.
+    .is-terpilih & {
+      top: 9px;
+      right: 9px;
+    }
+  }
+}

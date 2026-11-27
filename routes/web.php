@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\MasukController;
 use App\Http\Controllers\HalamanSementaraController as Sementara;
+use App\Http\Controllers\JualController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -29,7 +30,10 @@ Route::middleware(['auth', 'aktif'])->group(function () {
     Route::post('/keluar', [MasukController::class, 'destroy'])->name('keluar');
 
     // Pemilik dan pekerja: Catat jual, Pesanan online, Sisa stok, Riwayat, Catatan toko (baca).
-    Route::get('/jual', Sementara::class)->name('jual');
+    Route::get('/jual', [JualController::class, 'index'])->name('jual');
+    Route::post('/jual', [JualController::class, 'simpan'])->name('jual.simpan');
+    Route::post('/penjualan/{penjualan}/batal', [JualController::class, 'batal'])
+        ->whereNumber('penjualan')->name('penjualan.batal');
     Route::get('/pesanan', Sementara::class)->name('pesanan.index');
     Route::get('/pesanan/{pesanan}', Sementara::class)->name('pesanan.show');
     Route::get('/stok', Sementara::class)->name('stok.index');

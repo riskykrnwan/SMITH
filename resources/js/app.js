@@ -19,4 +19,7 @@ import './kerangka';
 // Perilaku komponen Blade (combobox, penghitung jumlah, chip, dialog).
 import './komponen';
 
+// Layar Catat jual.
+import './jual';
+
 window.bootstrap = bootstrap;
