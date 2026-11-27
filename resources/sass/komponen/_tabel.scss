@@ -90,7 +90,9 @@
     gap: 12px;
     width: 100%;
     min-height: $target-sentuh;
-    padding: 12px 0;
+    // --s-baris-jarak: ruang tambahan di bawah baris. Di canvas, beberapa layar menaruh baris langsung di
+    // dalam kartu ber-gap, sehingga ada jarak di antara baris (mis. Riwayat 14px). Bawaan 0.
+    padding: 12px 0 calc(12px + var(--s-baris-jarak, 0px));
     color: $teks;
     text-decoration: none;
 

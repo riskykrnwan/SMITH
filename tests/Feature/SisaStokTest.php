@@ -116,13 +116,13 @@ class SisaStokTest extends TestCase
 
     public function test_pekerja_melihat_layar_yang_sama_tanpa_tombol_pesan_dan_tanpa_harga(): void
     {
-        $this->actingAs($this->toko['pekerja'])->get(route('stok.index'))
+        $respons = $this->actingAs($this->toko['pekerja'])->get(route('stok.index'))
             ->assertOk()
             ->assertSee('3 perlu dipesan')
             ->assertSeeInOrder(['Air mineral', 'Minyak goreng', 'Beras', 'Gula pasir'])
             ->assertDontSee('Buat pesan ke pemasok')
-            ->assertDontSee(route('pesan-pemasok'), false)
-            ->assertDontSee('Rp');
+            ->assertDontSee(route('pesan-pemasok'), false);
+        $this->assertTanpaRupiah($respons);
     }
 
     public function test_barang_toko_lain_dan_barang_terhapus_tidak_tampil(): void

@@ -101,6 +101,16 @@ trait MenyiapkanToko
     }
 
     /**
+     * Tidak ada angka rupiah di isi halaman (pekerja tidak melihat uang). Hanya isi <main> yang diperiksa,
+     * dan polanya "Rp" diikuti angka, supaya token CSRF acak yang kebetulan memuat "Rp" tidak membuat uji gagal.
+     */
+    protected function assertTanpaRupiah(\Illuminate\Testing\TestResponse $respons): void
+    {
+        $this->assertSame(1, preg_match('/<main\b.*<\/main>/s', $respons->getContent(), $main), 'Halaman tidak punya <main>.');
+        $this->assertDoesNotMatchRegularExpression('/Rp\s?-?\d/', $main[0], 'Ada angka rupiah di isi halaman.');
+    }
+
+    /**
      * Aturan database.md: stok_jual = sisa_setelah riwayat terbaru = jumlah semua perubahan.
      */
     protected function assertStokKonsisten(?int $tokoId = null): void

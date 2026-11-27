@@ -38,7 +38,7 @@ Route::middleware(['auth', 'aktif'])->group(function () {
     Route::get('/pesanan', Sementara::class)->name('pesanan.index');
     Route::get('/pesanan/{pesanan}', Sementara::class)->name('pesanan.show');
     Route::get('/stok', [StokController::class, 'index'])->name('stok.index');
-    Route::get('/stok/{barang}', Sementara::class)->name('stok.riwayat');
+    Route::get('/stok/{barang}', [StokController::class, 'riwayat'])->name('stok.riwayat');
     Route::get('/catatan', Sementara::class)->name('catatan.index');
 
     // Khusus pemilik. Ditolak 403 di server untuk pekerja.

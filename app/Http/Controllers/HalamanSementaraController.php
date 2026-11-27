@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Barang;
 use App\Models\Pengetahuan;
 use App\Models\Pesanan;
 use Illuminate\Http\Request;
@@ -33,7 +32,6 @@ class HalamanSementaraController extends Controller
 
     /** Layar anak: tombol kembali ke layar induk. */
     private const INDUK = [
-        'stok.riwayat' => ['stok.index', 'Sisa stok'],
         'pesanan.show' => ['pesanan.index', 'Pesanan online'],
         'barang.create' => ['barang.index', 'Data barang'],
         'barang.edit' => ['barang.index', 'Data barang'],
@@ -52,7 +50,6 @@ class HalamanSementaraController extends Controller
             'catatan.index' => ['Catatan toko', $pengguna->adalahPemilik()
                 ? 'SOP dan tanya jawab toko. Pemilik menulis, pekerja bisa membaca dan mencari.'
                 : 'SOP dan tanya jawab dari pemilik toko.'],
-            'stok.riwayat' => ['Riwayat '.mb_strtolower($this->model($request, 'barang', Barang::class)->nama), 'Semua kejadian yang mengubah stok barang ini.'],
             'pesanan.show' => [$this->model($request, 'pesanan', Pesanan::class)->kode, null],
             'catatan.show' => [$this->model($request, 'pengetahuan', Pengetahuan::class)->judul, null],
             default => self::LAYAR[$rute] ?? ['SMITH', null],
