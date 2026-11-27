@@ -26,6 +26,7 @@
     margin: 0;
     text-decoration: none;
     cursor: pointer;
+    @include s-tekan(.97);
 
     // Target sentuh 44px tanpa mengubah tinggi yang terlihat (38px + padding wadah).
     &::after {
@@ -58,7 +59,7 @@
     font-weight: 700;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
-    transition: background-color .15s ease, color .15s ease;
+    transition: background-color $gerak-tekan ease, color $gerak-tekan ease, box-shadow $gerak-tekan ease;
 
     .s-segmen__item:hover & {
       color: $teks;
@@ -140,7 +141,7 @@
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  @include s-tekan(.96);
 
   // Target sentuh 44px.
   &::after {

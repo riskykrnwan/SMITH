@@ -126,3 +126,27 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+// Baris bertautan (mis. ke Riwayat): latar lembut saat disorot atau ditekan. Latar dilebarkan sedikit
+// ke kiri dan kanan supaya teks tidak menempel di tepinya, tanpa menggeser isi baris.
+a.s-baris-hp__isi {
+  position: relative;
+  isolation: isolate;
+  @include s-tekan(.99);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 2px -10px calc(2px + var(--s-baris-jarak, 0px));
+    z-index: -1;
+    border-radius: $radius-tombol;
+    background: $latar-halaman;
+    opacity: 0;
+    transition: opacity $gerak-tekan ease;
+  }
+
+  &:hover::before,
+  &:active::before {
+    opacity: 1;
+  }
+}

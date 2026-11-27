@@ -215,17 +215,11 @@ if (akar) {
         }
     });
 
-    // Cegah simpan ganda. Tombol dimatikan setelah form terkirim supaya nilai tombol (tetap_catat) ikut.
-    let terkirim = false;
+    // Pesanan kosong tidak dikirim. Simpan ganda dan keadaan memuat tombol diurus komponen.js untuk semua form.
     form.addEventListener('submit', (event) => {
-        if (terkirim || pesanan.size === 0) {
+        if (pesanan.size === 0) {
             event.preventDefault();
-            return;
         }
-        terkirim = true;
-        window.setTimeout(() => {
-            semua('[data-s-keranjang-simpan]').forEach((el) => { el.disabled = true; });
-        }, 0);
     });
 
     // Setelah "Penjualan disimpan" ditutup (Catat penjualan baru, Esc, atau klik di luar), pesanan dikosongkan

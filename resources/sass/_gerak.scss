@@ -1,0 +1,152 @@
+// Gerak global: perpindahan halaman, bilah muat, keadaan memuat tombol kirim, umpan balik tekan.
+// Dipasang sekali di sini supaya layar baru otomatis ikut. Perilakunya di resources/js/kerangka.js
+// (navigasi, bilah muat) dan resources/js/komponen.js (kirim form).
+// Aturan: hanya gerak yang menjawab aksi pengguna, tanpa animasi masuk berulang, dan semuanya mati
+// bila pengguna meminta gerak dikurangi.
+
+$gerak-tekan: .14s;
+$gerak-halaman: .18s;
+
+// Umpan balik tekan untuk tombol, chip, kartu barang, item menu, dan baris yang bisa diklik.
+// Warna berganti halus; saat ditekan elemen sedikit mengecil. Elemen nonaktif tidak bereaksi.
+@mixin s-tekan($skala: .97) {
+  -webkit-tap-highlight-color: transparent;
+  transition-property: background-color, border-color, color, box-shadow, opacity, transform;
+  transition-duration: $gerak-tekan;
+  transition-timing-function: ease;
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled, [aria-disabled='true'], .is-memuat) {
+      transform: scale($skala);
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Perpindahan halaman
+// Cross-document View Transitions: isi utama memudar singkat, kerangka (sidebar, top bar, menu bawah HP)
+// diberi nama sendiri sehingga diam. Peramban tanpa dukungan mengabaikan aturan ini.
+// Aturan @view-transition sendiri ada di <head> layouts/dasar.blade.php (harus tersedia sebelum CSS dimuat).
+
+.s-samping {
+  view-transition-name: s-samping;
+}
+
+.s-topbar {
+  view-transition-name: s-topbar;
+}
+
+// Menu bawah HP (bila nanti dibangun) memakai kelas ini supaya ikut diam.
+.s-menu-bawah {
+  view-transition-name: s-menu-bawah;
+}
+
+// Laci atau dialog yang masih terbuka saat berpindah halaman memudar sendiri di atas top bar,
+// bukan ikut lapisan isi (yang tergambar di bawah top bar).
+.offcanvas-backdrop.show {
+  view-transition-name: s-laci-latar;
+}
+
+.s-laci.show {
+  view-transition-name: s-laci;
+}
+
+.modal-backdrop.show {
+  view-transition-name: s-dialog-latar;
+}
+
+.s-dialog.show {
+  view-transition-name: s-dialog;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: $gerak-halaman;
+  animation-timing-function: ease;
+}
+
+// ---------------------------------------------------------------- Bilah muat
+// Garis hijau tipis di atas layar, muncul bila pemuatan lebih dari 150 ms.
+.s-muat {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1090;
+  height: 3px;
+  background: $hijau;
+  opacity: 0;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+
+  &.is-tampil {
+    // Bernama hanya saat tampil: di halaman baru bilah tidak ada, jadi bilah lama memudar di atas isi.
+    view-transition-name: s-muat;
+    opacity: 1;
+  }
+
+  // Cepat di awal lalu merayap, tidak pernah penuh sebelum halaman baru tiba.
+  &.is-jalan {
+    transform: scaleX(.88);
+    transition: transform 8s cubic-bezier(.08, .8, .2, 1);
+  }
+}
+
+// ---------------------------------------------------------------- Keadaan memuat tombol kirim
+// Diatur komponen.js saat form terkirim: tombol nonaktif (aria-disabled), ikon putar, teks tetap terbaca.
+// Tombol tetap terbaca penuh, tidak memudar seperti tombol nonaktif (lihat .s-btn.is-memuat).
+.is-memuat {
+  cursor: progress;
+  pointer-events: none;
+}
+
+.s-putar {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: s-putar .7s linear infinite;
+}
+
+@keyframes s-putar {
+  to { transform: rotate(360deg); }
+}
+
+// ---------------------------------------------------------------- Muncul (dropdown, combobox)
+@keyframes s-pudar-masuk {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes s-muncul {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+// Dropdown Bootstrap: Popper mengatur transform, jadi cukup memudar.
+.dropdown-menu.show {
+  animation: s-pudar-masuk .12s ease-out;
+}
+
+// ---------------------------------------------------------------- Gerak dikurangi
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  // Bilah muat tetap terlihat sebagai tanda, tanpa bergerak.
+  .s-muat.is-tampil {
+    transform: none;
+    transition: none;
+  }
+
+  .s-putar {
+    animation: none;
+  }
+}

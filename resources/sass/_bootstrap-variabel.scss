@@ -207,6 +207,9 @@ $modal-content-box-shadow-xs: $bayangan-dialog;
 $modal-content-box-shadow-sm-up: $bayangan-dialog;
 $modal-inner-padding: 24px;
 $modal-sm: 380px;
+// Dialog muncul dengan memudar dan sedikit naik (bukan turun 50px bawaan Bootstrap).
+$modal-fade-transform: translate(0, 12px);
+$modal-transition: transform .2s cubic-bezier(.2, .8, .2, 1);
 $modal-backdrop-bg: $teks;
 $modal-backdrop-opacity: .45;
 $offcanvas-horizontal-width: 292px;

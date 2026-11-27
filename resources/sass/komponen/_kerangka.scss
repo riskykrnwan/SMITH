@@ -105,6 +105,7 @@
     color: $teks-sekunder;
     font-size: 16px;
     cursor: pointer;
+    @include s-tekan(.94);
 
     // Target sentuh 44px tanpa mengubah ukuran yang terlihat.
     position: relative;
@@ -190,6 +191,7 @@
     font-weight: 500;
     white-space: nowrap;
     text-decoration: none;
+    @include s-tekan(.98);
 
     &:hover {
       background: $latar-halaman;

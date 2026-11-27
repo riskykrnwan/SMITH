@@ -35,6 +35,16 @@ Semua acuan ada di `docs/desain/`. Baca sebelum membuat atau mengubah tampilan a
 - **Animasi:** hanya yang menjawab aksi pengguna (centang setelah menyimpan penjualan, buka-tutup menu, dropdown). Hormati `prefers-reduced-motion`.
 - **Aksesibilitas:** fokus keyboard terlihat, target sentuh minimal 44px, kontras sesuai token, `aria-label` pada tombol berisi ikon saja.
 
+## Aturan frontend: gerak dan respon (wajib untuk layar baru)
+
+Polanya sudah terpasang di kerangka global (`layouts/dasar.blade.php`, `x-app-shell`, `_gerak.scss`, `kerangka.js`, `komponen.js`). Layar baru tinggal memakainya, jangan membuat versi sendiri.
+
+- **Perpindahan halaman:** crossfade global lewat View Transitions (opt-in `@view-transition` di `<head>` `dasar.blade.php`). Layar baru wajib memakai `x-app-shell` atau `x-layouts.dasar` supaya ikut. Jangan memberi `view-transition-name` baru di layar; nama `s-samping`, `s-topbar`, `s-menu-bawah`, `s-muat`, `s-laci`, dan `s-dialog` sudah dipakai kerangka.
+- **Tombol kirim:** semua form otomatis mendapat keadaan memuat (nonaktif, ikon putar, mis. "Menyimpan…") dan anti kirim ganda dari `komponen.js`. Jangan menulis pencegah kirim ganda sendiri di skrip layar. Teks khusus lewat `data-teks-memuat="..."`. Form atau tautan yang menghasilkan unduhan diberi `download` (tautan) atau `data-s-unduh` (form).
+- **Hover dan tekan:** elemen yang bisa diklik memakai komponen yang ada (`x-button`, `x-chip`, `x-product-tile`, `x-tabel.baris-hp`, item menu) atau mixin `@include s-tekan(...)` dari `_gerak.scss`. Transisi warna 120–150 ms, tekan sedikit mengecil.
+- **Tanpa animasi masuk berulang:** tidak ada animasi muncul per kartu, per baris, atau saat halaman dimuat. Gerak hanya menjawab aksi pengguna dan mati saat `prefers-reduced-motion: reduce`.
+- **Gambar:** selalu beri `width` dan `height`; gambar di daftar diberi `loading="lazy" decoding="async"`.
+
 ## Aturan data
 
 - Data di desain dan di `data-contoh.md` adalah **data contoh** (Toko Berkah Jaya, Beras, Minyak goreng, dan seterusnya). Ini bukan data lapangan. Pakai untuk seeder dan untuk membandingkan tampilan, dan beri label "contoh" bila ditampilkan sebagai data demo.

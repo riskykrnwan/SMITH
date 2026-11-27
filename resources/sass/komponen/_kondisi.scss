@@ -57,6 +57,7 @@
     color: $teks;
     font-size: 15px;
     text-decoration: none;
+    @include s-tekan(.98);
 
     &:hover {
       color: $teks;

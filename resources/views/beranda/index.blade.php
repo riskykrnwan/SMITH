@@ -73,7 +73,7 @@
                                 <li @class(['s-laku__baris', 's-laku__baris--utama' => $i === 0])>
                                     <span class="s-ubin-barang s-laku__ubin">
                                         @if ($r['gambar'])
-                                            <img src="{{ $r['gambar'] }}" alt="" width="22" height="22">
+                                            <img src="{{ $r['gambar'] }}" alt="" width="22" height="22" loading="lazy" decoding="async">
                                         @else
                                             <i class="ph-duotone ph-package" aria-hidden="true"></i>
                                         @endif
@@ -109,7 +109,7 @@
             {{-- Analisis stok dan penjualan --}}
             <x-card judul="Analisis stok dan penjualan, 7 hari" ikon="table" id-judul="judul-analisis" class="s-beranda__analisis">
                 <x-slot:aksi>
-                    <x-button varian="secondary" ikon="download-simple" :href="route('beranda.analisis')" class="s-beranda__unduh"
+                    <x-button varian="secondary" ikon="download-simple" :href="route('beranda.analisis')" class="s-beranda__unduh" download
                         aria-label="Unduh analisis stok dan penjualan 7 hari (CSV)">Unduh</x-button>
                 </x-slot:aksi>
 
@@ -126,7 +126,7 @@
                                     <span class="s-barang">
                                         <span class="s-ubin-barang s-ubin-barang--kecil">
                                             @if ($a['gambar'])
-                                                <img src="{{ $a['gambar'] }}" alt="" width="26" height="26">
+                                                <img src="{{ $a['gambar'] }}" alt="" width="26" height="26" loading="lazy" decoding="async">
                                             @else
                                                 <i class="ph-duotone ph-package" aria-hidden="true"></i>
                                             @endif
@@ -156,7 +156,7 @@
                                 <li class="s-analisis-hp">
                                     <span class="s-ubin-barang">
                                         @if ($a['gambar'])
-                                            <img src="{{ $a['gambar'] }}" alt="" width="24" height="24">
+                                            <img src="{{ $a['gambar'] }}" alt="" width="24" height="24" loading="lazy" decoding="async">
                                         @else
                                             <i class="ph-duotone ph-package" aria-hidden="true"></i>
                                         @endif

@@ -24,6 +24,7 @@
     font-size: 14px;
     box-shadow: $bayangan-stepper;
     cursor: pointer;
+    @include s-tekan(.9);
 
     // Target sentuh 44px tanpa mengubah ukuran yang terlihat.
     &::after {

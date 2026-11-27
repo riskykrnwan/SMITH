@@ -20,7 +20,7 @@
   text-decoration: none;
   cursor: pointer;
   user-select: none;
-  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  @include s-tekan;
 
   > .ph,
   > .ph-bold,
@@ -44,6 +44,12 @@
     opacity: .5;
     pointer-events: none;
     cursor: default;
+  }
+
+  // Memuat setelah form dikirim (_gerak.scss, komponen.js): nonaktif, tetapi teks tetap terbaca penuh.
+  &.is-memuat {
+    opacity: 1;
+    cursor: progress;
   }
 
   // Utama: Simpan penjualan, Tambah barang

@@ -1,4 +1,5 @@
-// Perilaku kerangka aplikasi: ciutkan sidebar laptop, laci menu, pintasan Ctrl K.
+// Perilaku kerangka aplikasi: ciutkan sidebar laptop, laci menu, pintasan Ctrl K,
+// dan respon navigasi (item menu langsung aktif, bilah muat, perpindahan halaman).
 
 const akar = document.documentElement;
 const KUNCI_MENU = 'smith.menu';
@@ -63,3 +64,95 @@ if (laci) {
 }
 
 perbaruiTombolCiut();
+
+// ---------------------------------------------------------------- Respon navigasi
+// Halaman tetap dimuat penuh oleh peramban (bukan SPA). Skrip ini hanya memberi tanda segera:
+// item menu yang diklik langsung tampil aktif, dan bilah muat hijau muncul bila pemuatan lebih dari 150 ms.
+// Perpindahan halaman memudar lewat CSS (@view-transition di _gerak.scss).
+
+const bilahMuat = document.querySelector('[data-s-muat]');
+const JEDA_MUAT = 150;
+const BATAS_MUAT = 20000; // mis. unduhan berkas yang tidak berpindah halaman: bilah disembunyikan lagi
+let waktuMuat = null;
+let waktuBatas = null;
+
+export function hentikanMuat() {
+    clearTimeout(waktuMuat);
+    clearTimeout(waktuBatas);
+    bilahMuat?.classList.remove('is-tampil', 'is-jalan');
+}
+
+export function mulaiMuat() {
+    if (!bilahMuat) {
+        return;
+    }
+    hentikanMuat();
+    waktuMuat = setTimeout(() => {
+        bilahMuat.classList.add('is-tampil');
+        void bilahMuat.offsetWidth; // mulai dari nol supaya transisi lebar berjalan
+        bilahMuat.classList.add('is-jalan');
+    }, JEDA_MUAT);
+    waktuBatas = setTimeout(hentikanMuat, BATAS_MUAT);
+}
+
+// Keadaan item menu sebelum diklik, untuk dipulihkan bila halaman dikembalikan dari bfcache.
+const menuAwal = new Map();
+
+function tandaiMenu(tautan) {
+    const tujuan = new URL(tautan.href);
+    document.querySelectorAll('.s-nav__item').forEach((item) => {
+        if (!menuAwal.has(item)) {
+            menuAwal.set(item, item.classList.contains('is-aktif'));
+        }
+        const url = new URL(item.href);
+        item.classList.toggle('is-aktif', url.origin === tujuan.origin && url.pathname === tujuan.pathname);
+    });
+}
+
+// Tautan yang membuat peramban berpindah halaman di tab ini.
+function tautanPindah(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        return null;
+    }
+    const tautan = event.target.closest('a[href]');
+    if (!tautan
+        || tautan.hasAttribute('download')
+        || tautan.hasAttribute('data-bs-toggle')
+        || tautan.hasAttribute('data-s-unduh')
+        || (tautan.target && tautan.target !== '_self')) {
+        return null;
+    }
+    const url = new URL(tautan.href, window.location.href);
+    if (url.origin !== window.location.origin || !/^https?:$/.test(url.protocol)) {
+        return null;
+    }
+    // Lompat ke jangkar di halaman yang sama tidak memuat ulang.
+    const sini = new URL(window.location.href);
+    if (url.hash && url.pathname === sini.pathname && url.search === sini.search) {
+        return null;
+    }
+    return tautan;
+}
+
+// Didengar di fase gelembung: skrip layar yang menangani klik sendiri (mis. saring Sisa stok) memanggil
+// preventDefault lebih dulu, sehingga tidak dianggap berpindah halaman.
+document.addEventListener('click', (event) => {
+    const tautan = tautanPindah(event);
+    if (!tautan) {
+        return;
+    }
+    if (tautan.classList.contains('s-nav__item')) {
+        tandaiMenu(tautan);
+    }
+    mulaiMuat();
+});
+
+// Kembali lewat tombol Back (bfcache): halaman lama muncul apa adanya, jadi tanda memuat dibersihkan.
+window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) {
+        return;
+    }
+    hentikanMuat();
+    menuAwal.forEach((aktif, item) => item.classList.toggle('is-aktif', aktif));
+    menuAwal.clear();
+});

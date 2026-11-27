@@ -263,12 +263,5 @@ if (akar) {
     });
     hitungSemua();
 
-    // Tidak ada kiriman ganda bila tombol Simpan ditekan dua kali.
-    form.addEventListener('submit', (event) => {
-        if (form.dataset.terkirim) {
-            event.preventDefault();
-            return;
-        }
-        form.dataset.terkirim = '1';
-    });
+    // Kiriman ganda dan keadaan memuat tombol Simpan diurus komponen.js untuk semua form.
 }

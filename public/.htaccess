@@ -1,3 +1,14 @@
+# Aset build Vite bernama hash (public/build/assets): isinya tidak pernah berubah, jadi disimpan setahun.
+# Ilustrasi dan ikon di public/aset tidak bernama hash: disimpan sehari lalu diperiksa ulang.
+<IfModule mod_headers.c>
+    <If "%{REQUEST_URI} =~ m#/build/assets/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+    <ElseIf "%{REQUEST_URI} =~ m#/aset/#">
+        Header set Cache-Control "public, max-age=86400"
+    </ElseIf>
+</IfModule>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes

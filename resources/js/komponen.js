@@ -1,7 +1,8 @@
-// Perilaku komponen Blade: combobox, penghitung jumlah, chip tunggal, dialog.
+// Perilaku komponen Blade: combobox, penghitung jumlah, chip tunggal, dialog, keadaan memuat tombol kirim.
 // Spesifikasi di docs/desain/komponen.md.
 
 import { Modal } from 'bootstrap';
+import { mulaiMuat } from './kerangka';
 
 const kurangiGerak = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -470,6 +471,112 @@ document.addEventListener('keydown', (event) => {
     } else if (!event.shiftKey && di === terakhir) {
         event.preventDefault();
         pertama.focus();
+    }
+});
+
+// ---------------------------------------------------------------- Kirim form: keadaan memuat
+// Berlaku untuk semua form. Begitu form terkirim, tombol kirim langsung nonaktif (aria-disabled, supaya fokus
+// dan nilai tombol tetap ikut terkirim), ikon diganti ikon putar, dan teks berganti mis. "Menyimpan…".
+// Kiriman kedua dicegah. Bila halaman dikembalikan dari bfcache (tombol Back), tombol kembali normal.
+// Pengecualian: form dengan target lain atau atribut data-s-unduh (jawaban berupa berkas, halaman tidak pindah).
+// Teks memuat bisa diatur per tombol dengan data-teks-memuat="...".
+
+const KATA_MEMUAT = [
+    [/^simpan\b/i, 'Menyimpan'],
+    [/^kirim\b/i, 'Mengirim'],
+    [/^masuk\b/i, 'Masuk'],
+    [/^keluar\b/i, 'Keluar'],
+    [/^hapus\b/i, 'Menghapus'],
+    [/^batalkan\b/i, 'Membatalkan'],
+    [/^tambah\b/i, 'Menambah'],
+    [/^ubah\b/i, 'Mengubah'],
+    [/^catat\b/i, 'Mencatat'],
+    [/^proses\b/i, 'Memproses'],
+    [/^cari\b/i, 'Mencari'],
+];
+
+function teksMemuat(tombol) {
+    if (tombol.dataset.teksMemuat) {
+        return tombol.dataset.teksMemuat;
+    }
+    const teks = tombol.textContent.trim().replace(/\s+/g, ' ');
+    if (!teks) {
+        return '';
+    }
+    const cocok = KATA_MEMUAT.find(([pola]) => pola.test(teks));
+    return `${cocok ? cocok[1] : teks}…`;
+}
+
+// Keadaan tombol sebelum dikirim, untuk dipulihkan.
+const tombolAwal = new Map();
+
+function tandaiMemuat(tombol, utama) {
+    if (tombolAwal.has(tombol)) {
+        return;
+    }
+    tombolAwal.set(tombol, {
+        html: utama ? tombol.innerHTML : null,
+        ariaDisabled: tombol.getAttribute('aria-disabled'),
+    });
+    tombol.setAttribute('aria-disabled', 'true');
+    if (!utama) {
+        return;
+    }
+
+    const teks = teksMemuat(tombol);
+    const putar = document.createElement('span');
+    putar.className = 's-putar';
+    putar.setAttribute('aria-hidden', 'true');
+    tombol.replaceChildren(putar);
+    if (teks) {
+        const label = document.createElement('span');
+        label.textContent = teks;
+        tombol.append(label);
+    }
+    tombol.classList.add('is-memuat');
+}
+
+function pulihkanTombol() {
+    tombolAwal.forEach((awal, tombol) => {
+        if (awal.html !== null) {
+            tombol.innerHTML = awal.html;
+        }
+        if (awal.ariaDisabled === null) {
+            tombol.removeAttribute('aria-disabled');
+        } else {
+            tombol.setAttribute('aria-disabled', awal.ariaDisabled);
+        }
+        tombol.classList.remove('is-memuat');
+    });
+    tombolAwal.clear();
+    document.querySelectorAll('form[data-s-mengirim]').forEach((form) => form.removeAttribute('data-s-mengirim'));
+}
+
+// Didengar di dokumen (fase gelembung), jadi skrip layar yang membatalkan kiriman (mis. pesanan kosong)
+// sudah berjalan lebih dulu.
+document.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (form.hasAttribute('data-s-mengirim')) {
+        event.preventDefault();
+        return;
+    }
+    if (event.defaultPrevented
+        || form.method === 'dialog'
+        || form.hasAttribute('data-s-unduh')
+        || (form.target && form.target !== '_self')) {
+        return;
+    }
+
+    form.setAttribute('data-s-mengirim', '');
+    const tombolKirim = [...form.elements].filter((el) => el.type === 'submit');
+    const utama = event.submitter && tombolKirim.includes(event.submitter) ? event.submitter : tombolKirim[0];
+    tombolKirim.forEach((tombol) => tandaiMemuat(tombol, tombol === utama));
+    mulaiMuat();
+});
+
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+        pulihkanTombol();
     }
 });
 
