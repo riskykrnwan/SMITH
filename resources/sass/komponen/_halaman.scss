@@ -45,6 +45,39 @@
   }
 }
 
+// Tanggal di kepala halaman (Beranda, Rekap harian): kotak putih seperti tombol, ikon calendar-blank.
+// Di Beranda hanya teks (<p>); di Rekap berupa tombol yang membuka pemilih tanggal.
+.s-tombol-tanggal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: $tinggi-kontrol;
+  margin: 0;
+  padding: 0 18px;
+  border: 0;
+  border-radius: $radius-tombol;
+  background: $kartu;
+  color: $teks;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+
+  i {
+    font-size: 20px;
+  }
+}
+
+button.s-tombol-tanggal {
+  @include s-tekan;
+  cursor: pointer;
+
+  &:hover {
+    background: $hijau-pucat;
+    color: $hijau-tua;
+  }
+}
+
 // Tombol kembali: teks hijau. Tinggi sentuh 44px, posisi terlihat sama dengan desain (36px).
 .s-kembali {
   display: inline-flex;
@@ -98,6 +131,28 @@
     align-items: center;
     gap: 8px;
   }
+}
+
+// Isi kartu: catatan kecil abu di bawah isi, dan keadaan kosong (judul tebal + satu kalimat).
+.s-kartu__catatan {
+  margin: 0;
+  color: $teks-sekunder;
+  font-size: 14px;
+}
+
+.s-kartu__kosong {
+  padding: 4px 0;
+
+  p {
+    margin: 0;
+    color: $teks-sekunder;
+  }
+}
+
+.s-kartu__kosong-judul {
+  margin-bottom: 4px !important;
+  color: $teks !important;
+  font-weight: 700;
 }
 
 // Ubin ikon 42px di kepala kartu dan kartu statistik: tepi halus, ikon duotone hijau.

@@ -15,7 +15,8 @@
     <div class="s-beranda">
         <x-page-head :judul="$sapaan" subjudul="Ringkasan {{ $namaToko }} hari ini.">
             <x-slot:aksi>
-                <p class="s-beranda__tanggal"><i class="ph-duotone ph-calendar-blank" aria-hidden="true"></i>{{ $tanggal }}</p>
+                <p class="s-tombol-tanggal"><i class="ph-duotone ph-calendar-blank" aria-hidden="true"></i>{{ $tanggal }}</p>
+                <x-button varian="dark" ikon="download-simple" :href="route('rekap.cetak')">Unduh rekap</x-button>
             </x-slot:aksi>
         </x-page-head>
 
@@ -45,8 +46,8 @@
                         <x-stock-bar :nama="$b['nama']" :gambar="$b['gambar']" :sisa="$b['sisa']" :persen="$b['persen']"
                             :habis="$b['habis']" :keterangan="$b['batas']" />
                     @empty
-                        <div class="s-beranda__kosong">
-                            <p class="s-beranda__kosong-judul">Semua stok aman</p>
+                        <div class="s-kartu__kosong">
+                            <p class="s-kartu__kosong-judul">Semua stok aman</p>
                             <p>Belum ada barang di bawah batas pesan.</p>
                         </div>
                     @endforelse
@@ -63,8 +64,8 @@
                 <x-card judul="Paling sering dibeli, 7 hari" ikon="trend-up" class="s-beranda__lebar s-beranda__laku">
                     <x-slot:aksi><span class="s-beranda__pil">Transaksi</span></x-slot:aksi>
                     @if ($laku->isEmpty())
-                        <div class="s-beranda__kosong">
-                            <p class="s-beranda__kosong-judul">Belum ada penjualan</p>
+                        <div class="s-kartu__kosong">
+                            <p class="s-kartu__kosong-judul">Belum ada penjualan</p>
                             <p>Barang yang paling sering dibeli 7 hari terakhir tampil di sini.</p>
                         </div>
                     @else
@@ -89,7 +90,7 @@
                             @endforeach
                         </ol>
                     @endif
-                    <p class="s-beranda__catatan">Jumlah transaksi yang memuat barang itu, {{ $rentang }}.</p>
+                    <p class="s-kartu__catatan">Jumlah transaksi yang memuat barang itu, {{ $rentang }}.</p>
                 </x-card>
 
                 <x-card judul="Pesanan online" ikon="shopping-bag" class="s-beranda__sempit s-beranda__online">
@@ -114,8 +115,8 @@
                 </x-slot:aksi>
 
                 @if ($analisis->isEmpty())
-                    <div class="s-beranda__kosong">
-                        <p class="s-beranda__kosong-judul">Belum ada barang</p>
+                    <div class="s-kartu__kosong">
+                        <p class="s-kartu__kosong-judul">Belum ada barang</p>
                         <p>Tambahkan barang di Data barang. Analisis dihitung dari penjualan 7 hari terakhir.</p>
                     </div>
                 @else
@@ -186,8 +187,8 @@
                 <x-slot:aksi><x-button varian="text" :href="route('rekap')">Lihat rekap</x-button></x-slot:aksi>
 
                 @if ($terakhir->isEmpty())
-                    <div class="s-beranda__kosong">
-                        <p class="s-beranda__kosong-judul">Belum ada penjualan</p>
+                    <div class="s-kartu__kosong">
+                        <p class="s-kartu__kosong-judul">Belum ada penjualan</p>
                         <p>Penjualan dari Catat jual dan pesanan online yang selesai tampil di sini.</p>
                     </div>
                 @else

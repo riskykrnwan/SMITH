@@ -19,6 +19,8 @@ use Illuminate\Support\Str;
  *
  * - Hanya penjualan berstatus tersimpan yang dihitung (kecuali daftar "Penjualan terakhir", yang menampilkan statusnya).
  * - "Hari ini" dan tujuh hari terakhir dihitung dalam zona waktu aplikasi (Asia/Jakarta, Keputusan 16).
+ * - "Hari ini" bisa diganti lewat konstruktor: Rekap harian (RekapService) memakai kelas ini dengan tanggal terpilih,
+ *   supaya rumus penjualan, barang masuk, perlu dipesan, dan paling sering dibeli hanya ditulis sekali.
  * - Setiap query dibatasi toko_id secara eksplisit, selain global scope, supaya data toko lain tidak ikut terhitung.
  */
 class BerandaService
@@ -57,6 +59,18 @@ class BerandaService
     }
 
     // ---------------------------------------------------------------- Kartu statistik
+
+    /**
+     * Penjualan tersimpan pada "hari ini" (tanggal acuan): jumlah rupiah dan jumlah transaksi.
+     *
+     * @return array{total: int, transaksi: int}
+     */
+    public function penjualanHari(): array
+    {
+        $hari = $this->grafik()->last();
+
+        return ['total' => $hari['total'], 'transaksi' => $hari['transaksi']];
+    }
 
     /** @return array{hari_ini: int, kemarin: int, persen: int|null} persen dibulatkan ke arah 0; null bila kemarin 0 */
     public function penjualanHariIni(): array
@@ -103,7 +117,7 @@ class BerandaService
     /**
      * Penjualan tersimpan per tanggal, tujuh hari terakhir (hari tanpa penjualan bernilai 0).
      *
-     * @return Collection<int, array{tanggal: Carbon, total: int}>
+     * @return Collection<int, array{tanggal: Carbon, total: int, transaksi: int}>
      */
     public function grafik(): Collection
     {
@@ -113,14 +127,20 @@ class BerandaService
                 ->where('status', Penjualan::TERSIMPAN)
                 ->where('waktu', '>=', $this->mulai)
                 ->where('waktu', '<', $this->besok)
-                ->selectRaw('DATE(waktu) as tanggal, SUM(total) as jumlah')
+                ->selectRaw('DATE(waktu) as tanggal, SUM(total) as jumlah, COUNT(*) as transaksi')
                 ->groupBy('tanggal')
-                ->pluck('jumlah', 'tanggal');
+                ->get()
+                ->keyBy(fn ($baris) => (string) $baris->tanggal);
 
             return collect(range(SaranPesan::HARI - 1, 0))->map(function (int $mundur) use ($per) {
                 $tanggal = $this->hariIni->copy()->subDays($mundur);
+                $baris = $per->get($tanggal->toDateString());
 
-                return ['tanggal' => $tanggal, 'total' => (int) ($per[$tanggal->toDateString()] ?? 0)];
+                return [
+                    'tanggal' => $tanggal,
+                    'total' => (int) ($baris->jumlah ?? 0),
+                    'transaksi' => (int) ($baris->transaksi ?? 0),
+                ];
             })->values();
         })();
     }
@@ -156,14 +176,15 @@ class BerandaService
     // ---------------------------------------------------------------- Paling sering dibeli
 
     /**
-     * Jumlah penjualan tersimpan berbeda yang memuat barang itu, tujuh hari terakhir. Terbanyak dulu, lalu nama.
+     * Jumlah penjualan tersimpan berbeda yang memuat barang itu, dalam $hari hari yang berakhir pada "hari ini"
+     * (Beranda: 7 hari; Rekap harian: 1 hari). Terbanyak dulu, lalu nama.
      * Barang yang sudah dihapus tidak ditampilkan (sama dengan tabel analisis).
      *
      * @return Collection<int, array{barang: Barang, transaksi: int}>
      */
-    public function palingSeringDibeli(int $batas = self::JUMLAH_LAKU): Collection
+    public function palingSeringDibeli(int $batas = self::JUMLAH_LAKU, int $hari = SaranPesan::HARI): Collection
     {
-        $hitung = $this->itemTujuhHari()
+        $hitung = $this->itemSejak($this->hariIni->copy()->subDays(max(1, $hari) - 1))
             ->selectRaw('i.barang_id, COUNT(DISTINCT penjualan.id) as transaksi')
             ->groupBy('i.barang_id')
             ->pluck('transaksi', 'i.barang_id');
@@ -235,7 +256,7 @@ class BerandaService
      */
     public function analisis(): Collection
     {
-        $terjual = $this->itemTujuhHari()
+        $terjual = $this->itemSejak($this->mulai)
             ->selectRaw('i.barang_id, SUM(i.jumlah) as jumlah')
             ->groupBy('i.barang_id')
             ->pluck('jumlah', 'i.barang_id');
@@ -329,14 +350,14 @@ class BerandaService
             : Jumlah::tampil(Jumlah::bulatBawah($rata));
     }
 
-    /** Item penjualan tersimpan tujuh hari terakhir milik toko ini (join ke penjualan). */
-    private function itemTujuhHari()
+    /** Item penjualan tersimpan milik toko ini dari $mulai sampai akhir "hari ini" (join ke penjualan). */
+    private function itemSejak(Carbon $mulai)
     {
         return Penjualan::query()
             ->join('item_penjualan as i', 'i.penjualan_id', '=', 'penjualan.id')
             ->where('penjualan.toko_id', $this->tokoId)
             ->where('penjualan.status', Penjualan::TERSIMPAN)
-            ->where('penjualan.waktu', '>=', $this->mulai)
+            ->where('penjualan.waktu', '>=', $mulai)
             ->where('penjualan.waktu', '<', $this->besok);
     }
 

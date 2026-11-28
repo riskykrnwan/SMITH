@@ -34,4 +34,7 @@ import './barang';
 // Layar Barang masuk.
 import './masuk';
 
+// Layar Rekap harian dan halaman cetaknya.
+import './rekap';
+
 window.bootstrap = bootstrap;

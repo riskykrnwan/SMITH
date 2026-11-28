@@ -42,25 +42,6 @@
     gap: 16px;
   }
 
-  // Tanggal di kepala halaman: kotak putih seperti tombol (tidak bisa diklik; rekap per tanggal ada di Rekap harian).
-  &__tanggal {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: $tinggi-kontrol;
-    margin: 0;
-    padding: 0 18px;
-    border-radius: $radius-tombol;
-    background: $kartu;
-    font-size: 15px;
-    font-weight: 700;
-    white-space: nowrap;
-
-    i {
-      font-size: 20px;
-    }
-  }
-
   // Label rentang di kepala kartu ("7 hari", "Transaksi").
   &__pil {
     display: inline-flex;
@@ -76,27 +57,6 @@
 
   &__menipis-aksi {
     margin-top: auto;
-  }
-
-  &__catatan {
-    margin: 0;
-    color: $teks-sekunder;
-    font-size: 14px;
-  }
-
-  &__kosong {
-    padding: 4px 0;
-
-    p {
-      margin: 0;
-      color: $teks-sekunder;
-    }
-  }
-
-  &__kosong-judul {
-    margin-bottom: 4px !important;
-    color: $teks !important;
-    font-weight: 700;
   }
 
   &__cukup,

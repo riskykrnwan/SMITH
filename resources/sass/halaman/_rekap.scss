@@ -1,0 +1,340 @@
+// Rekap harian (layar/rekap.md) dan halaman cetaknya. Nilai dari sumber-canvas/App.src.html (onRekap).
+// Laptop dan tablet: tiga kartu statistik, lalu dua kartu sejajar yang membungkus. HP: semuanya bertumpuk.
+
+.s-rekap {
+  &__isi,
+  &__baris {
+    display: flex;
+    gap: 20px;
+  }
+
+  &__isi {
+    flex-direction: column;
+  }
+
+  &__baris {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  &__laku,
+  &__perlu {
+    display: flex;
+    flex: 1 1 340px;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__laku { gap: 14px; }
+  &__perlu { gap: 12px; }
+
+  &__pesan {
+    margin-bottom: 20px;
+  }
+
+  // Kartu statistik Rekap di laptop dan tablet: angka 28px, jarak 12px (sumber canvas rekapStats), sedikit lebih
+  // rapat dari Beranda (30px, 14px). Di HP x-stat sudah memakai tata letak berbaris.
+  @include media-breakpoint-up(md) {
+    &__stat .s-stat {
+      row-gap: 12px;
+    }
+
+    &__stat .s-stat__nilai {
+      font-size: 28px;
+    }
+  }
+
+  // Di HP tombol tanggal tetap tampil di bawah judul (tanggal harus bisa diganti); "Unduh rekap" hanya di
+  // laptop dan tablet, sesuai desain dan 00-kerangka.md.
+  @include media-breakpoint-down(md) {
+    &__kepala {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+
+      .s-kepala-halaman__aksi {
+        display: flex;
+      }
+    }
+
+    &__unduh {
+      display: none !important;
+    }
+  }
+}
+
+// Pemilih tanggal: tombol terlihat, isian tanggal asli tak terlihat di bawahnya (jangkar pemilih tanggal).
+.s-pilih-tanggal {
+  position: relative;
+  margin: 0;
+
+  &__isian {
+    position: absolute;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+
+    &:focus-visible {
+      height: auto;
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
+// "Paling sering dibeli" versi rekap: ubin 42px, nama dan angka tebal, bilah 8px hijau semua (bilah penuh = terbesar).
+.s-laku--rekap {
+  gap: 14px;
+
+  .s-laku__nama {
+    font-weight: 700;
+  }
+
+  .s-laku__nilai {
+    color: $teks;
+    font-size: 15px;
+    font-weight: 700;
+
+    strong {
+      margin-right: 0;
+    }
+  }
+
+  .s-laku__bilah {
+    height: 8px;
+    overflow: hidden;
+    background: $garis-halus;
+
+    span {
+      background: $hijau;
+    }
+  }
+}
+
+// Daftar "Perlu dipesan": baris bergaris atas, ubin barang, nama tebal, badge sisa di kanan.
+.s-rekap-perlu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__baris {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid $garis-sangat-halus;
+  }
+
+  &__nama {
+    flex: 1;
+    min-width: 0;
+    font-weight: 700;
+  }
+}
+
+// ---------------------------------------------------------------- Halaman cetak (/rekap/cetak)
+.s-badan-cetak {
+  background: $latar-halaman;
+}
+
+.s-cetak {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+
+  &__alat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-bottom: 16px;
+  }
+
+  &__alat-kanan {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  &__petunjuk {
+    margin: 0;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+}
+
+.s-lembar {
+  padding: 40px;
+  border-radius: $radius-kartu;
+  background: $kartu;
+
+  @include media-breakpoint-down(md) {
+    padding: 20px;
+  }
+
+  &__kepala {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid $hijau;
+  }
+
+  &__merek {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: $hijau-tua;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: .04em;
+  }
+
+  &__judul {
+    text-align: right;
+
+    @include media-breakpoint-down(md) {
+      text-align: left;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__toko {
+    font-weight: 700;
+  }
+
+  &__tanggal {
+    color: $teks-sekunder;
+  }
+
+  &__bagian {
+    margin-bottom: 28px;
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+  }
+
+  &__tabel {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 10px 0;
+      border-bottom: 1px solid $garis-sangat-halus;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    thead th {
+      color: $teks-sekunder;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    tbody th {
+      font-weight: 600;
+    }
+  }
+
+  &__angka {
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    text-align: right !important;
+  }
+
+  &__catatan {
+    padding-right: 16px !important;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
+  &__keterangan,
+  &__kosong {
+    margin: 10px 0 0;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
+  &__kosong {
+    margin: 0;
+  }
+
+  &__kaki {
+    padding-top: 16px;
+    border-top: 1px solid $garis-halus;
+    color: $teks-sekunder;
+    font-size: 13px;
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  .s-badan-cetak {
+    background: $kartu;
+  }
+
+  [data-s-tidak-dicetak],
+  .s-muat {
+    display: none !important;
+  }
+
+  .s-cetak {
+    max-width: none;
+    padding: 0;
+  }
+
+  .s-lembar {
+    padding: 0;
+    border-radius: 0;
+
+    &__bagian,
+    &__tabel tr {
+      break-inside: avoid;
+    }
+  }
+
+  // Warna badge dan garis judul tetap tercetak.
+  .s-lembar,
+  .s-lembar .s-badge {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

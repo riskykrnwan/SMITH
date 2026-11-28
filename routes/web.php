@@ -6,12 +6,16 @@ use App\Http\Controllers\BarangMasukController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\HalamanSementaraController as Sementara;
 use App\Http\Controllers\JualController;
+use App\Http\Controllers\RekapController;
 use App\Http\Controllers\StokController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Sampai layar Landing dibangun: tamu ke halaman masuk, pengguna yang sudah masuk ke halaman awal perannya
+// (pemilik Beranda, pekerja Catat jual).
+Route::get('/', fn (Request $request) => $request->user()
+    ? redirect($request->user()->halamanAwal())
+    : redirect()->route('masuk'))->name('awal');
 
 // Halaman uji tampilan (token dan komponen). Hanya di lingkungan lokal.
 if (app()->isLocal()) {
@@ -51,7 +55,8 @@ Route::middleware(['auth', 'aktif'])->group(function () {
         Route::get('/barang-masuk', [BarangMasukController::class, 'index'])->name('barang-masuk');
         Route::post('/barang-masuk', [BarangMasukController::class, 'simpan'])->name('barang-masuk.simpan');
         Route::get('/pesan-pemasok', Sementara::class)->name('pesan-pemasok');
-        Route::get('/rekap', Sementara::class)->name('rekap');
+        Route::get('/rekap', [RekapController::class, 'index'])->name('rekap');
+        Route::get('/rekap/cetak', [RekapController::class, 'cetak'])->name('rekap.cetak');
         Route::get('/barang', [BarangController::class, 'index'])->name('barang.index');
         Route::get('/barang/tambah', [BarangController::class, 'create'])->name('barang.create');
         Route::post('/barang', [BarangController::class, 'store'])->name('barang.store');
