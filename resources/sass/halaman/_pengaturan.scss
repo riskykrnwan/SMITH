@@ -1,0 +1,245 @@
+// Pengaturan (layar/pengaturan.md). Nilai dari screenshot Pengaturan*.png dan sumber-canvas/App.src.html (onAtur).
+// Laptop dan tablet: kolom kiri (kartu-kartu) dan kolom Paket 300px. HP: satu kolom, Paket paling bawah.
+
+.s-pengaturan {
+  &__isi {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: 20px;
+
+    @include media-breakpoint-down(md) {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+
+  &__kiri {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  &__kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scroll-margin-top: 20px;
+  }
+
+  &__kepala {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    > div {
+      flex: 1;
+      min-width: 0;
+    }
+
+    @include media-breakpoint-down(md) {
+      flex-direction: column;
+    }
+  }
+
+  &__keterangan {
+    margin: 2px 0 0;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
+  &__teks {
+    margin: 0;
+    color: $teks-sekunder;
+  }
+
+  &__alamat {
+    white-space: nowrap;
+  }
+
+  &__ubah-hp {
+    color: $hijau;
+    font-weight: 700;
+  }
+
+  .s-info a {
+    color: $hijau;
+    font-weight: 700;
+  }
+}
+
+// Baris label dan nilai (Profil toko, Akun saya).
+.s-pengaturan-dl {
+  margin: 0;
+
+  > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid $garis-sangat-halus;
+  }
+
+  > div:last-child {
+    padding-bottom: 0;
+  }
+
+  dt {
+    flex-shrink: 0;
+    color: $teks-sekunder;
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+}
+
+// Alamat halaman toko: kotak seperti kolom isian (awalan abu + slug), lalu Salin dan Bagikan.
+.s-pengaturan-alamat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  &__isi {
+    display: flex;
+    flex: 1 1 260px;
+    align-items: center;
+    min-width: 0;
+    height: $tinggi-kontrol;
+    padding: 0 14px;
+    overflow: hidden;
+    border: 1px solid $tepi-input;
+    border-radius: $radius-tombol;
+    background: $latar-halaman;
+    white-space: nowrap;
+
+    b {
+      overflow: hidden;
+      font-weight: 600;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &__awalan {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: $teks-sekunder;
+    text-overflow: ellipsis;
+  }
+}
+
+// ---------------------------------------------------------------- Paket
+.s-pengaturan-paket {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: 20px;
+
+  &__kepala {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__badge.s-badge {
+    background: $kuning-muda;
+    color: $teks;
+  }
+
+  &__daftar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: $radius-tombol-besar;
+      background: $latar-halaman;
+    }
+
+    b {
+      font-weight: 700;
+    }
+
+    span {
+      color: $teks-sekunder;
+      font-size: 14px;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Form (profil, pekerja, kata sandi)
+.s-pengaturan-form {
+  display: flex;
+  flex-direction: column;
+
+  &__kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 760px;
+
+    &--sempit {
+      max-width: 520px;
+    }
+  }
+
+  &__kartu + &__kartu,
+  form + &__kartu {
+    margin-top: 20px;
+  }
+
+  &__dua {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+
+    @include media-breakpoint-down(md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__ket-jam {
+    margin-top: -10px;
+  }
+
+  // Nama pendek + akhiran ".slug" yang bisa sampai 20 karakter.
+  &__pendek .s-isian--berakhiran {
+    padding-right: 180px;
+  }
+
+  &__tetap {
+    margin: 0;
+  }
+
+  &__aksi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+}
+
+.s-pengaturan-status {
+  gap: 12px;
+}
+
+// HP: baris akun pekerja, badge status dan "Ubah" sebaris di kanan.
+.s-pengaturan__baris-hp .s-baris-hp__kanan {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}

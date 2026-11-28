@@ -3,6 +3,7 @@ Table toko {
   nama varchar(120) [note: 'Nama toko, mis. Toko Berkah Jaya']
   jenis varchar(60) [note: 'Kebutuhan harian, Kelontong, Sembako, Grosir kecil, Minimarket, atau teks bebas ("Jenis lain")']
   lokasi varchar(255) [null]
+  no_whatsapp varchar(20) [null, note: 'Nomor WhatsApp toko untuk tombol Hubungi toko di halaman pelanggan. Diisi di Pengaturan. Kosong = tombol tidak tampil']
   jam_buka time [note: 'Bawaan 07:00']
   jam_tutup time [note: 'Bawaan 21:00. Dipakai menutup rekap harian']
   paket varchar(20) [note: 'uji_coba (bawaan), gratis, toko, pendampingan']

@@ -28,3 +28,32 @@ Screenshot: `screenshot/baru/PengaturanOnlineLaptop.png` (hanya kartu baru; leta
 - Kartu **Pesanan online** (`shopping-bag`, sakelar di kanan): penjelasan singkat; "Alamat halaman toko" = awalan abu `smith.id/toko/` + slug yang bisa diubah, tombol "Salin" (`copy`) dan "Bagikan" (`whatsapp-logo`); bantuan "Huruf kecil dan tanda hubung. Mengubah alamat membuat tautan lama tidak berlaku." Slug unik; validasi `^[a-z0-9-]{3,60}$`.
 - Kartu **Barang yang tampil di halaman toko**: tabel Barang, Sisa, sakelar "Tampil online" (`barang.tampil_online`). Barang dengan sisa 0 tetap bisa disetel tetapi tidak tampil ("0 botol, tidak tampil"). Catatan: "Barang dengan sisa 0 otomatis disembunyikan dan muncul lagi setelah barang masuk."
 - Saran: sakelar "Tampil online" juga ada di form Tambah/ubah barang.
+
+## Penerapan (tahap 5e)
+
+Permintaan pengguna untuk tahap ini, yang menggantikan sebagian isi di atas:
+
+- **Profil toko** juga berisi **Nomor WhatsApp toko** (kolom baru `toko.no_whatsapp`, database.md). "Hubungi toko" di halaman pelanggan memakai nomor ini; bila kosong tombolnya tidak tampil.
+- **Alamat halaman toko (slug) tidak bisa diubah** di Pengaturan, karena tautan toko sudah tersebar. Ini menggantikan isian slug yang bisa diubah di bagian "Tambahan: pesanan online".
+- **Kartu Pesanan online** berisi sakelar terima pesanan online, alamat halaman toko sebenarnya dengan tombol Salin dan Bagikan, dan jumlah barang yang tampil online dengan tautan ke Data barang. Tabel "Barang yang tampil di halaman toko" tidak dibuat; centang "Tampilkan di toko online" ada di form barang.
+- **Keterangan Akun pekerja** mengikuti Keputusan 11: "Pekerja hanya bisa membuka Catat jual, Pesanan online, Sisa stok, dan Catatan toko."
+- **Tombol "Tanya lewat WhatsApp"** di kartu Paket disembunyikan sampai nomor admin SMITH ditentukan.
+
+## Catatan penerapan (tahap 5e, saran Claude, perlu dikonfirmasi pengguna)
+
+1. **Halaman terpisah untuk mengubah:** `/pengaturan/profil`, `/pengaturan/pekerja/tambah`, `/pengaturan/pekerja/{id}/ubah`, `/pengaturan/kata-sandi`. Sakelar pesanan online langsung menyimpan (form kecil `x-sakelar`, tetap berfungsi tanpa skrip).
+2. **Urutan kartu:** kiri Profil toko, Akun pekerja, Pesanan online, Akun saya; kanan Paket (300px). HP: satu kolom, Paket paling bawah. Kartu "Masa uji coba" di sidebar menuju `#paket`.
+3. **Kolom "Jabatan"**, bukan "Peran" seperti di desain, karena isinya jabatan (Kasir, Pelayan, teks bebas) yang tidak mengubah hak akses; peran (pemilik atau pekerja) tetap kolom terpisah. Jabatan wajib, dipilih atau diketik lewat combobox (huruf pertama kapital).
+4. **Nama pendek tidak bisa diubah** setelah akun dibuat (nama pengguna lengkap dipakai untuk masuk). Setelah akun dibuat, nama pengguna lengkap ditampilkan sekali di kartu Akun pekerja untuk diberikan ke pekerja.
+5. **Nomor HP pekerja** opsional, unik di semua toko, dan bisa dipakai untuk masuk.
+6. **Hanya akun berperan pekerja** yang bisa diubah di sini; akun pemilik (termasuk diri sendiri) dijawab 404 di rute pekerja.
+7. **Keluar dari semua perangkat** saat kata sandi pekerja diganti atau akunnya dinonaktifkan: remember token diganti, baris sesinya dihapus (driver database), dan middleware `auth.session` menolak sesi serta cookie "tetap masuk" yang menyimpan hash kata sandi lama. Pemilik yang mengganti kata sandinya sendiri tetap masuk di perangkat itu; perangkat lain keluar. Pekerja yang dikeluarkan karena kata sandi diganti melihat halaman Masuk dengan lembar "Sesi berakhir".
+8. **Jam buka dan jam tutup** dipakai untuk tanda Buka/Tutup di halaman toko (rekap tetap per tanggal kalender, rekap.md keputusan 1). Jam tutup harus berbeda dari jam buka; jam tutup lewat tengah malam boleh.
+9. **Bagikan** membuka `https://wa.me/?text=` berisi nama toko dan alamat halaman toko (tanpa nomor tujuan; pemilik memilih kontak di WhatsApp).
+10. **Jejak log** (tanpa kata sandi dan nomor HP): "Profil toko diubah" (nama kolom yang berubah), "Pesanan online diubah", "Akun pekerja dibuat", "Akun pekerja diubah" (kolom dan apakah kata sandi diganti), "Akun pekerja dinonaktifkan"/"diaktifkan", "Kata sandi pemilik diganti".
+
+## Sisa pekerjaan
+
+- Tombol "Tanya lewat WhatsApp" di kartu Paket: menunggu nomor admin SMITH.
+- Halaman `/kebijakan` (kebijakan keamanan) belum dibangun.
+

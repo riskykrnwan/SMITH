@@ -108,6 +108,8 @@ class DataContohSeeder extends Seeder
             'nama' => 'Toko Berkah Jaya',
             'jenis' => 'Kebutuhan harian',
             'lokasi' => 'Pasar Sentral, Blok B no. 12',
+            // Disamarkan seperti nomor lain di desain; tombol "Hubungi toko" tidak tampil sampai pemilik mengisi nomor asli.
+            'no_whatsapp' => '08xx xxxx xxxx',
             'jam_buka' => '07:00:00',
             'jam_tutup' => '21:00:00',
             'paket' => 'uji_coba',

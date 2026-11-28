@@ -14,7 +14,7 @@ class Toko extends Model
     protected $table = 'toko';
 
     protected $fillable = [
-        'nama', 'jenis', 'lokasi', 'jam_buka', 'jam_tutup', 'paket',
+        'nama', 'jenis', 'lokasi', 'no_whatsapp', 'jam_buka', 'jam_tutup', 'paket',
         'uji_coba_sampai', 'slug', 'terima_pesanan_online',
     ];
 
@@ -34,13 +34,6 @@ class Toko extends Model
     public function barang(): HasMany
     {
         return $this->hasMany(Barang::class, 'toko_id');
-    }
-
-    /** Pemilik toko (untuk tombol "Hubungi toko" di halaman status pelanggan). */
-    public function pemilik(): ?Pengguna
-    {
-        return Pengguna::withoutGlobalScopes()->where('toko_id', $this->id)
-            ->where('peran', Pengguna::PEMILIK)->where('status', 'aktif')->orderBy('id')->first();
     }
 
     /** "Buka 07.00 sampai 21.00" (toko-online.md, kepala halaman toko). */

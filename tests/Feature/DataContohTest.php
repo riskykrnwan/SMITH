@@ -111,6 +111,8 @@ class DataContohTest extends TestCase
     public function test_toko_contoh_menerima_pesanan_online_dan_halaman_tokonya_terbuka(): void
     {
         $this->assertTrue((bool) Toko::where('slug', 'berkah-jaya')->value('terima_pesanan_online'));
+        // Nomor WhatsApp toko contoh disamarkan: tombol "Hubungi toko" tidak tampil sampai pemilik mengisi nomor asli.
+        $this->assertSame('08xx xxxx xxxx', Toko::where('slug', 'berkah-jaya')->value('no_whatsapp'));
         $this->assertGreaterThanOrEqual(2, Pesanan::where('status', 'selesai')->count());
 
         // Semua barang tampil_online; air mineral tidak tampil karena stok 0 (data-contoh.md).

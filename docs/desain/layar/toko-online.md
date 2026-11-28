@@ -27,16 +27,18 @@ Rute saran: `/toko/{slug}` (katalog), `/toko/{slug}/pesan` (data pemesan), `/tok
 - Halaman status meminta kode + nomor HP; keduanya harus cocok. Tidak menampilkan data pelanggan lain.
 - Tidak ada pembayaran online dan ongkos kirim (Keputusan 13).
 
-## Catatan penerapan (tahap 5c, saran Claude, perlu dikonfirmasi pengguna)
+## Catatan penerapan (tahap 5c, saran Claude)
+
+Butir bertanda DIPUTUSKAN sudah disetujui pengguna; sisanya saran yang belum dikonfirmasi.
 
 1. **Keranjang di sesi server**, bukan di peramban: "Lanjut pesan" mengirim jumlah ke `POST /toko/{slug}/keranjang`, server memeriksa barang (milik toko, tampil online, stok cukup) lalu menyimpannya di sesi. Halaman data pemesan meringkas dengan harga database saat itu dan memberi tahu bila harga berubah. Pesanan memakai harga database saat dikirim (snapshot), bukan harga dari peramban.
 2. **Stepper bilangan bulat** di katalog, paling banyak stok utuh saat ini. Server tetap menerima jumlah sampai 3 desimal.
-3. **Kode pesanan `PSN-` + 6 huruf acak** dari 31 huruf dan angka (tanpa 0, O, 1, I, L), dibuat dengan `random_int`, unik per toko. Contoh desain memakai 4 huruf (`PSN-7F3K`); 6 huruf dipilih supaya lebih sulit ditebak. Pesanan contoh di seeder tetap 4 huruf.
+3. DIPUTUSKAN (disetujui pengguna, 29 November 2026). **Kode pesanan `PSN-` + 6 huruf acak** dari 31 huruf dan angka (tanpa 0, O, 1, I, L), dibuat dengan `random_int`, unik per toko. Contoh desain memakai 4 huruf (`PSN-7F3K`); 6 huruf dipilih supaya lebih sulit ditebak. Pesanan contoh di seeder tetap 4 huruf.
 4. **Batas kirim pesanan: 5 pesanan berhasil per 10 menit per IP.** Percobaan yang gagal validasi tidak dihitung, supaya pelanggan yang salah ketik tidak terkunci. Pesan: "Terlalu banyak pesanan dari perangkat ini. Coba lagi beberapa menit lagi."
 5. **Jebakan robot:** kolom tersembunyi `situs` harus kosong; bila terisi pesanan ditolak dengan "Pesanan tidak bisa dikirim. Muat ulang halaman lalu coba lagi."
 6. **Halaman status** terbuka tanpa bertanya hanya untuk peramban yang mengirim pesanan itu. Peramban lain melihat form Cek pesanan (kode + nomor HP), dengan jawaban yang sama baik kodenya ada maupun tidak. Galat cek: "Kode pesanan atau nomor HP tidak cocok."; 5 kegagalan per 10 menit per IP per toko lalu ditolak sementara. Halaman status tidak menampilkan nama, nomor HP, alamat, atau alasan pembatalan.
 7. **Tautan "Cek pesanan"** ada di catatan bawah katalog ("Sudah memesan? Cek pesanan") karena desain tidak menggambar letaknya.
-8. **"Hubungi toko"** memakai nomor HP pemilik toko (`pengguna.no_hp` pemilik aktif) karena tabel `toko` tidak punya kolom nomor. Bila pemilik tidak punya nomor, tombolnya tidak tampil. Ini membuka nomor pemilik kepada pelanggan yang sudah memesan; perlu dikonfirmasi.
+8. DIPUTUSKAN (disetujui pengguna, 29 November 2026). **"Hubungi toko"** memakai nomor WhatsApp toko (`toko.no_whatsapp`, diisi pemilik di Pengaturan, tahap 5e), bukan nomor pemilik. Bila kosong atau tidak lengkap (mis. nomor contoh yang disamarkan), tombolnya tidak tampil.
 9. **Pesanan dibatalkan** tampil di halaman status sebagai "Pesanan ini dibatalkan toko. Hubungi toko bila ada pertanyaan."
 10. **Laptop (>= 1180px)** memakai panel "Pesanan Anda"; HP dan tablet memakai bilah bawah. Halaman data pemesan, status, dan cek tetap satu kolom (maks 560px) di layar lebar.
 11. **Form yang terlalu lama terbuka (419)** di halaman toko kembali ke katalog dengan pesan "Halaman sudah terlalu lama terbuka. Silakan pilih barang lagi."

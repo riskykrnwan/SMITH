@@ -8,6 +8,7 @@ use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\CatatanController;
 use App\Http\Controllers\HalamanSementaraController as Sementara;
 use App\Http\Controllers\JualController;
+use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\RekapController;
 use App\Http\Controllers\StokController;
@@ -55,7 +56,9 @@ Route::prefix('/toko/{toko:slug}')->name('toko.')->controller(TokoPublikControll
 | Aplikasi. Rute mengikuti docs/desain/layar/00-kerangka.md.
 | Isi sementara (HalamanSementaraController) diganti saat tiap layar dibangun.
 */
-Route::middleware(['auth', 'aktif'])->group(function () {
+// auth.session (AuthenticateSession): sesi dan cookie "tetap masuk" dengan hash kata sandi lama ditolak setelah
+// kata sandi diganti, jadi ganti kata sandi mengeluarkan akun itu dari perangkat lain (Pengaturan).
+Route::middleware(['auth', 'auth.session', 'aktif'])->group(function () {
     Route::post('/keluar', [MasukController::class, 'destroy'])->name('keluar');
 
     // Pemilik dan pekerja: Catat jual, Pesanan online, Sisa stok, Riwayat, Catatan toko (baca).
@@ -91,7 +94,20 @@ Route::middleware(['auth', 'aktif'])->group(function () {
         Route::delete('/barang/{barang}', [BarangController::class, 'destroy'])->whereNumber('barang')->name('barang.destroy');
         Route::get('/penyesuaian', Sementara::class)->name('penyesuaian');
         Route::get('/pemasok', Sementara::class)->name('pemasok');
-        Route::get('/pengaturan', Sementara::class)->name('pengaturan');
+        Route::get('/pengaturan', [PengaturanController::class, 'index'])->name('pengaturan');
+        Route::get('/pengaturan/profil', [PengaturanController::class, 'editProfil'])->name('pengaturan.profil');
+        Route::put('/pengaturan/profil', [PengaturanController::class, 'updateProfil'])->name('pengaturan.profil.simpan');
+        Route::put('/pengaturan/pesanan-online', [PengaturanController::class, 'pesananOnline'])->name('pengaturan.pesanan-online');
+        Route::get('/pengaturan/pekerja/tambah', [PengaturanController::class, 'createPekerja'])->name('pengaturan.pekerja.tambah');
+        Route::post('/pengaturan/pekerja', [PengaturanController::class, 'storePekerja'])->name('pengaturan.pekerja.simpan');
+        Route::get('/pengaturan/pekerja/{pengguna}/ubah', [PengaturanController::class, 'editPekerja'])
+            ->whereNumber('pengguna')->name('pengaturan.pekerja.ubah');
+        Route::put('/pengaturan/pekerja/{pengguna}', [PengaturanController::class, 'updatePekerja'])
+            ->whereNumber('pengguna')->name('pengaturan.pekerja.perbarui');
+        Route::put('/pengaturan/pekerja/{pengguna}/status', [PengaturanController::class, 'statusPekerja'])
+            ->whereNumber('pengguna')->name('pengaturan.pekerja.status');
+        Route::get('/pengaturan/kata-sandi', [PengaturanController::class, 'editKataSandi'])->name('pengaturan.kata-sandi');
+        Route::put('/pengaturan/kata-sandi', [PengaturanController::class, 'updateKataSandi'])->name('pengaturan.kata-sandi.simpan');
         Route::get('/catatan/tulis', [CatatanController::class, 'create'])->name('catatan.create');
         Route::post('/catatan', [CatatanController::class, 'store'])->name('catatan.store');
         Route::get('/catatan/{pengetahuan}/ubah', [CatatanController::class, 'edit'])

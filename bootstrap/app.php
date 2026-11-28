@@ -43,7 +43,7 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Kata sandi tidak pernah ikut disimpan sebagai isian lama di sesi saat validasi gagal.
-        $exceptions->dontFlash(['kata_sandi', 'kata_sandi_confirmation', 'password', 'password_confirmation', 'current_password']);
+        $exceptions->dontFlash(['kata_sandi', 'kata_sandi_lama', 'kata_sandi_baru', 'kata_sandi_confirmation', 'password', 'password_confirmation', 'current_password']);
 
         // Penolakan dari Policy (403) dicatat seperti penolakan peran (keamanan.md: "Percobaan ini tercatat.").
         $exceptions->render(function (AccessDeniedHttpException $e, Request $request) {

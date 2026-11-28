@@ -222,3 +222,74 @@
     }
   }
 }
+
+// ---------------------------------------------------------------- Sakelar (x-sakelar)
+// 48 x 28 px, hijau saat hidup, abu saat mati (PengaturanOnlineLaptop.png). Target sentuh 44px.
+.s-sakelar-form {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.s-sakelar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 48px;
+  height: 28px;
+  padding: 3px;
+  border: 0;
+  border-radius: $radius-pil;
+  background: $tepi-netral;
+  cursor: pointer;
+  transition: background-color $gerak-tekan ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -8px -2px;
+  }
+
+  &__tombol {
+    display: block;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: $kartu;
+    box-shadow: $bayangan-stepper;
+    transition: transform $gerak-tekan ease;
+  }
+
+  &[aria-checked='true'] {
+    background: $hijau;
+
+    .s-sakelar__tombol {
+      transform: translateX(20px);
+    }
+  }
+
+  &:hover {
+    background: $tepi-input;
+  }
+
+  &[aria-checked='true']:hover {
+    background: $hijau-tua;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $hijau;
+    outline-offset: 2px;
+  }
+
+  &[aria-disabled='true'] {
+    opacity: .6;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &__tombol {
+      transition: none;
+    }
+  }
+}

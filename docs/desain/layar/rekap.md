@@ -27,6 +27,7 @@ Diputuskan pemilik proyek, 28 November 2026 (tahap 5).
 ## Catatan penerapan
 
 - Angka memakai hitungan yang sama dengan Beranda (`BerandaService`): penjualan dan jumlah transaksi per tanggal, barang masuk dan jumlah nota, daftar perlu dipesan, dan "Paling sering dibeli" (di Rekap jendelanya satu hari, tiga barang teratas, bilah penuh = nilai terbesar). Barang yang sudah dihapus tidak tampil di "Paling sering dibeli", sama dengan Beranda keputusan 3.
-- **Perlu dipesan** selalu mengikuti sisa stok saat ini, juga ketika tanggal lampau dipilih, karena tombol "Buat pesan" dipakai untuk memesan sekarang. Untuk tanggal lampau kartu dan halaman cetak menulis "Mengikuti sisa stok saat ini."
+- **Perlu dipesan, DIPUTUSKAN (disetujui pengguna, 29 November 2026):** selalu mengikuti sisa stok saat ini, juga ketika tanggal lampau dipilih, karena tombol "Buat pesan" dipakai untuk memesan sekarang. Untuk tanggal lampau kartu dan halaman cetak menulis "Mengikuti sisa stok saat ini."
+- **Tombol "Buat pesan" disembunyikan bila semua stok aman, DIPUTUSKAN (disetujui pengguna, 29 November 2026),** sama dengan Beranda; kartu menampilkan "Semua stok aman".
 - Selisih uang boleh negatif (barang masuk lebih besar dari penjualan) dan tampil dengan tanda minus. Kalimat "Belum dikurangi sewa, listrik, gaji" tampil di semua ukuran layar, termasuk HP (desain HP menulis "sebelum biaya").
 - Di HP tombol tanggal tetap tampil di bawah judul supaya tanggal bisa diganti; "Unduh rekap" hanya di laptop dan tablet, sesuai desain.

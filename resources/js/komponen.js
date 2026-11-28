@@ -574,7 +574,8 @@ document.addEventListener('submit', (event) => {
     form.setAttribute('data-s-mengirim', '');
     const tombolKirim = [...form.elements].filter((el) => el.type === 'submit');
     const utama = event.submitter && tombolKirim.includes(event.submitter) ? event.submitter : tombolKirim[0];
-    tombolKirim.forEach((tombol) => tandaiMemuat(tombol, tombol === utama));
+    // data-s-memuat-diam (mis. x-sakelar): tombol hanya dinonaktifkan, isinya tidak diganti ikon putar.
+    tombolKirim.forEach((tombol) => tandaiMemuat(tombol, tombol === utama && !tombol.hasAttribute('data-s-memuat-diam')));
     mulaiMuat();
 });
 

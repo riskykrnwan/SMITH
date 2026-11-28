@@ -5,8 +5,8 @@
 <text x="34" y="1031" font-size="13" font-weight="800" fill="#23472F">Keterangan</text>
 <text x="34" xml:space="preserve" y="1060" font-size="11.5" fill="#3E4A43" font-weight="700">Notasi crow&#x27;s foot. Garis dengan dua palang = satu (induk),</text><text x="34" xml:space="preserve" y="1079" font-size="11.5" fill="#3E4A43" font-weight="500">kaki tiga = banyak (anak). Dua palang di kedua ujung (penjualan</text><text x="34" xml:space="preserve" y="1098" font-size="11.5" fill="#3E4A43" font-weight="500">dan pesanan) = paling banyak satu pesanan per penjualan.</text><text x="34" xml:space="preserve" y="1117" font-size="11.5" fill="#3E4A43" font-weight="500"></text><text x="34" xml:space="preserve" y="1136" font-size="11.5" fill="#3E4A43" font-weight="700">Tidak digambar supaya garis tidak menumpuk:</text><text x="34" xml:space="preserve" y="1155" font-size="11.5" fill="#3E4A43" font-weight="500">• toko_id → toko.id di 11 tabel (semua kecuali toko dan tiga tabel item)</text><text x="34" xml:space="preserve" y="1174" font-size="11.5" fill="#3E4A43" font-weight="500">• dicatat_oleh, dibatalkan_oleh, ditangani_oleh, dibuat_oleh,</text><text x="34" xml:space="preserve" y="1193" font-size="11.5" fill="#3E4A43" font-weight="500">&#160;&#160;diubah_oleh, pengguna_id → pengguna.id</text><text x="34" xml:space="preserve" y="1212" font-size="11.5" fill="#3E4A43" font-weight="500">• riwayat_stok.sumber_tipe/sumber_id: polimorfik ke</text><text x="34" xml:space="preserve" y="1231" font-size="11.5" fill="#3E4A43" font-weight="500">&#160;&#160;item_penjualan, item_nota_masuk, penyesuaian</text><text x="34" xml:space="preserve" y="1250" font-size="11.5" fill="#3E4A43" font-weight="500">• barang → satuan dua kali: satuan_beli_id dan satuan_jual_id</text><text x="34" xml:space="preserve" y="1269" font-size="11.5" fill="#3E4A43" font-weight="500">• pengetahuan hanya terhubung ke toko dan pengguna</text>
 <g stroke="#2F6B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M165.0 303.0 L165.0 360.0" fill="none"/>
-<line x1="158.0" y1="313.0" x2="172.0" y2="313.0"/><line x1="158.0" y1="318.0" x2="172.0" y2="318.0"/>
+<path d="M165.0 324.0 L165.0 360.0" fill="none"/>
+<line x1="158.0" y1="330.0" x2="172.0" y2="330.0"/><line x1="158.0" y1="335.0" x2="172.0" y2="335.0"/>
 <line x1="165.0" y1="344.0" x2="173.0" y2="360.0"/><line x1="165.0" y1="344.0" x2="165.0" y2="360.0"/><line x1="165.0" y1="344.0" x2="157.0" y2="360.0"/>
 <path d="M495.0 156.0 L495.0 240.0 L770.0 240.0 L770.0 330.0" fill="none"/>
 <line x1="488.0" y1="166.0" x2="502.0" y2="166.0"/><line x1="488.0" y1="171.0" x2="502.0" y2="171.0"/>
@@ -51,7 +51,7 @@
 <line x1="703.0" y1="729.0" x2="717.0" y2="729.0"/><line x1="703.0" y1="734.0" x2="717.0" y2="734.0"/>
 <line x1="620.0" y1="834.0" x2="628.0" y2="850.0"/><line x1="620.0" y1="834.0" x2="620.0" y2="850.0"/><line x1="620.0" y1="834.0" x2="612.0" y2="850.0"/>
 </g>
-<rect x="20" y="40" width="290" height="263" rx="10" fill="#fff" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="20" y="40" width="290" height="284" rx="10" fill="#fff" stroke="#8C968F" stroke-width="1.2"/>
 <path d="M20 50 a10 10 0 0 1 10 -10 h270 a10 10 0 0 1 10 10 v22 h-290 z" fill="#23472F"/>
 <text x="32" y="61" font-size="14" font-weight="800" fill="#fff" letter-spacing=".3">toko</text>
 <rect x="28" y="76" width="22" height="13" rx="4" fill="#FDF1DC"/>
@@ -66,22 +66,25 @@
 <rect x="21" y="135" width="288" height="21" fill="#F7F8F5"/>
 <text x="58" y="150" font-size="12.5" font-weight="600" fill="#18241C">lokasi</text>
 <text x="300" y="150" font-size="10.5" fill="#5C6760" text-anchor="end">varchar(255) null</text>
-<text x="58" y="171" font-size="12.5" font-weight="600" fill="#18241C">jam_buka</text>
-<text x="300" y="171" font-size="10.5" fill="#5C6760" text-anchor="end">time</text>
+<text x="58" y="171" font-size="12.5" font-weight="600" fill="#18241C">no_whatsapp</text>
+<text x="300" y="171" font-size="10.5" fill="#5C6760" text-anchor="end">varchar(20) null</text>
 <rect x="21" y="177" width="288" height="21" fill="#F7F8F5"/>
-<text x="58" y="192" font-size="12.5" font-weight="600" fill="#18241C">jam_tutup</text>
+<text x="58" y="192" font-size="12.5" font-weight="600" fill="#18241C">jam_buka</text>
 <text x="300" y="192" font-size="10.5" fill="#5C6760" text-anchor="end">time</text>
-<text x="58" y="213" font-size="12.5" font-weight="600" fill="#18241C">paket</text>
-<text x="300" y="213" font-size="10.5" fill="#5C6760" text-anchor="end">enum</text>
+<text x="58" y="213" font-size="12.5" font-weight="600" fill="#18241C">jam_tutup</text>
+<text x="300" y="213" font-size="10.5" fill="#5C6760" text-anchor="end">time</text>
 <rect x="21" y="219" width="288" height="21" fill="#F7F8F5"/>
-<text x="58" y="234" font-size="12.5" font-weight="600" fill="#18241C">uji_coba_sampai</text>
-<text x="300" y="234" font-size="10.5" fill="#5C6760" text-anchor="end">date null</text>
-<text x="58" y="255" font-size="12.5" font-weight="600" fill="#18241C">slug</text>
-<text x="300" y="255" font-size="10.5" fill="#5C6760" text-anchor="end">varchar(60)</text>
+<text x="58" y="234" font-size="12.5" font-weight="600" fill="#18241C">paket</text>
+<text x="300" y="234" font-size="10.5" fill="#5C6760" text-anchor="end">enum</text>
+<text x="58" y="255" font-size="12.5" font-weight="600" fill="#18241C">uji_coba_sampai</text>
+<text x="300" y="255" font-size="10.5" fill="#5C6760" text-anchor="end">date null</text>
 <rect x="21" y="261" width="288" height="21" fill="#F7F8F5"/>
-<text x="58" y="276" font-size="12.5" font-weight="600" fill="#18241C">terima_pesanan_online</text>
-<text x="300" y="276" font-size="10.5" fill="#5C6760" text-anchor="end">boolean</text>
-<text x="58" y="297" font-size="12.5" font-weight="600" fill="#18241C">timestamps</text>
+<text x="58" y="276" font-size="12.5" font-weight="600" fill="#18241C">slug</text>
+<text x="300" y="276" font-size="10.5" fill="#5C6760" text-anchor="end">varchar(60)</text>
+<text x="58" y="297" font-size="12.5" font-weight="600" fill="#18241C">terima_pesanan_online</text>
+<text x="300" y="297" font-size="10.5" fill="#5C6760" text-anchor="end">boolean</text>
+<rect x="21" y="303" width="288" height="21" fill="#F7F8F5"/>
+<text x="58" y="318" font-size="12.5" font-weight="600" fill="#18241C">timestamps</text>
 <rect x="20" y="360" width="290" height="263" rx="10" fill="#fff" stroke="#8C968F" stroke-width="1.2"/>
 <path d="M20 370 a10 10 0 0 1 10 -10 h270 a10 10 0 0 1 10 10 v22 h-290 z" fill="#23472F"/>
 <text x="32" y="381" font-size="14" font-weight="800" fill="#fff" letter-spacing=".3">pengguna</text>

@@ -135,7 +135,6 @@ class TokoPublikController extends Controller
         }
 
         $langkah = TampilanPesanan::langkah($pesanan->status);
-        $pemilik = $toko->pemilik();
 
         return view('toko.status', $this->dasar($toko) + [
             'pesanan' => $pesanan,
@@ -146,7 +145,8 @@ class TokoPublikController extends Controller
                 'keterangan' => TampilanPesanan::KETERANGAN_LANGKAH[$s].($i === 0 ? ', '.TampilanPesanan::jam($pesanan->created_at) : ''),
                 'lewat' => $langkah >= $i,
             ]),
-            'waToko' => ($nomor = TampilanPesanan::nomorWa($pemilik?->no_hp))
+            // Nomor WhatsApp toko dari Pengaturan (toko.no_whatsapp). Kosong atau tidak lengkap: tombol tidak tampil.
+            'waToko' => ($nomor = TampilanPesanan::nomorWa($toko->no_whatsapp))
                 ? 'https://wa.me/'.$nomor.'?text='.rawurlencode("Halo {$toko->nama}, saya ingin menanyakan pesanan {$pesanan->kode}.")
                 : null,
         ]);

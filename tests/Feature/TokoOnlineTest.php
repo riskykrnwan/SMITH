@@ -431,16 +431,23 @@ class TokoOnlineTest extends TestCase
             ->assertDontSeeText('Alasan internal toko');
     }
 
-    public function test_hubungi_toko_memakai_nomor_pemilik_bila_ada(): void
+    public function test_hubungi_toko_memakai_nomor_whatsapp_toko_bila_ada(): void
     {
         $this->pesan([$this->gula->id => 1]);
         $kode = $this->pesananTerakhir()->kode;
 
+        // Nomor pemilik tidak dipakai; toko tanpa nomor: tombol tidak tampil.
+        $this->toko['pemilik']->update(['no_hp' => '081199990000']);
+        $this->get($this->url('toko.status', ['kode' => $kode]))->assertDontSeeText('Hubungi toko')->assertDontSee('6281199990000');
+
+        // Nomor disamarkan (data contoh) juga tidak tampil.
+        $this->toko['toko']->update(['no_whatsapp' => '08xx xxxx xxxx']);
         $this->get($this->url('toko.status', ['kode' => $kode]))->assertDontSeeText('Hubungi toko');
 
-        $this->toko['pemilik']->update(['no_hp' => '081100002222']);
+        $this->toko['toko']->update(['no_whatsapp' => '081100002222']);
         $this->get($this->url('toko.status', ['kode' => $kode]))
             ->assertSeeText('Hubungi toko')
-            ->assertSee('https://wa.me/6281100002222?text=', false);
+            ->assertSee('https://wa.me/6281100002222?text=', false)
+            ->assertDontSee('6281199990000');
     }
 }

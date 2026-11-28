@@ -52,7 +52,7 @@
                         <span class="s-promo__judul">Masa uji coba</span>
                     </span>
                     <span class="s-promo__teks">Semua fitur terbuka sampai uji coba selesai.</span>
-                    <x-button varian="secondary" :href="route('pengaturan')" penuh class="s-promo__tombol">Lihat paket</x-button>
+                    <x-button varian="secondary" :href="route('pengaturan').'#paket'" penuh class="s-promo__tombol">Lihat paket</x-button>
                 </div>
             @endif
         </aside>

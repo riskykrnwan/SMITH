@@ -39,6 +39,7 @@ Satu baris per toko. Induk semua data (multi-toko).
 | `nama` | varchar(120) |  | Nama toko, mis. Toko Berkah Jaya |
 | `jenis` | varchar(60) |  | Kebutuhan harian, Kelontong, Sembako, Grosir kecil, Minimarket, atau teks bebas ("Jenis lain") |
 | `lokasi` | varchar(255) null |  |  |
+| `no_whatsapp` | varchar(20) null |  | Nomor WhatsApp toko (angka, awalan 0) untuk tombol "Hubungi toko" di halaman pelanggan. Diisi pemilik di Pengaturan. Kosong = tombol tidak tampil. Ditambahkan tahap 5e |
 | `jam_buka` | time |  | Bawaan 07:00 |
 | `jam_tutup` | time |  | Bawaan 21:00. Dipakai menutup rekap harian |
 | `paket` | enum |  | uji_coba (bawaan), gratis, toko, pendampingan |
@@ -308,6 +309,7 @@ erDiagram
     varchar nama
     varchar jenis
     varchar lokasi
+    varchar no_whatsapp
     time jam_buka
     time jam_tutup
     enum paket

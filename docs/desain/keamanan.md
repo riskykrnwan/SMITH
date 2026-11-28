@@ -44,12 +44,13 @@ Uji yang wajib ada (feature test): pekerja ditolak 403 di rute pemilik; pengguna
 | 3. Hash bcrypt lewat cast `hashed` | Ada | `Pengguna::casts()`; `BCRYPT_ROUNDS` bawaan 12 | `AutentikasiTest::test_kata_sandi_tersimpan_sebagai_hash`, `KeamananTest` (daftar) |
 | 3. Kata sandi tidak disimpan atau dicatat asli | Ada | `$exceptions->dontFlash([...'kata_sandi'...])` di `bootstrap/app.php` (tahap 5b; sebelumnya kata sandi ikut tersimpan sebagai isian lama di sesi saat masuk gagal); log masuk tanpa kata sandi | `KeamananTest` |
 | 3. Minimal 8 karakter | Ada | `Password::defaults()` di `AppServiceProvider`, `DaftarRequest` | `KeamananTest` |
-| 3. Ganti kata sandi pekerja oleh pemilik | Belum | Layar Pengaturan | |
+| 3. Ganti kata sandi pekerja oleh pemilik | Ada (tahap 5e) | `PengaturanController::updatePekerja`, `SimpanPekerjaRequest`, `Rules\KataSandiAman` (tidak sama dengan nama pengguna atau nomor HP); pemilik mengganti kata sandinya sendiri dengan kata sandi lama (`GantiKataSandiRequest`) | `PengaturanTest` |
 | 4. `SESSION_DRIVER=database`, `SESSION_LIFETIME=120` | Ada | `.env`, `.env.example`, `config/session.php` | `KeamananTest` |
 | 4. `regenerate()` setelah masuk dan daftar | Ada | `MasukController::store()`, `DaftarController::store()` | `AutentikasiTest::test_id_sesi_diganti_saat_masuk` |
 | 4. `invalidate()` + `regenerateToken()` saat keluar | Ada | `MasukController::destroy()`, `PastikanAkunAktif` | `AutentikasiTest::test_keluar_menghapus_sesi` |
 | 4. Cookie `http_only`, `same_site=lax`, `secure` di HTTPS | Ada | `config/session.php` (`http_only` true, `same_site` lax, `secure` null = otomatis aman bila permintaan HTTPS) | `KeamananTest` |
 | 4. "Tetap masuk" = remember token | Ada | `Auth::login($pengguna, tetap_masuk)` di `MasukRequest::authenticate()` | `KeamananTest` |
+| 4. Ganti kata sandi atau nonaktifkan mengeluarkan akun dari semua perangkat | Ada (tahap 5e) | Middleware `auth.session` (AuthenticateSession) di grup rute aplikasi; `Services\AkunService` (remember token diganti, baris sesi database dihapus); `PastikanAkunAktif`; pemilik: `logoutOtherDevices` | `PengaturanTest` |
 | 4. Lembar "Sesi berakhir" | Ada (tahap 5b) | `components/sesi-berakhir.blade.php`, `autentikasi.js`, `Support\PenandaSesi`, penanganan 419 di `bootstrap/app.php` | `KeamananTest` |
 | 5. Satu `FormRequest` per form | Ada | `app/Http/Requests` (Masuk, Daftar, SimpanPenjualan, SimpanBarangMasuk, SimpanBarang, Rekap) | per layar |
 | 5. Galat di bawah kolom | Ada | `components/field.blade.php` | per layar |
