@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\MasukController;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\BarangMasukController;
 use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\CatatanController;
 use App\Http\Controllers\HalamanSementaraController as Sementara;
 use App\Http\Controllers\JualController;
 use App\Http\Controllers\PesananController;
@@ -71,7 +72,7 @@ Route::middleware(['auth', 'aktif'])->group(function () {
     Route::post('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])->whereNumber('pesanan')->name('pesanan.batal');
     Route::get('/stok', [StokController::class, 'index'])->name('stok.index');
     Route::get('/stok/{barang}', [StokController::class, 'riwayat'])->name('stok.riwayat');
-    Route::get('/catatan', Sementara::class)->name('catatan.index');
+    Route::get('/catatan', [CatatanController::class, 'index'])->name('catatan.index');
 
     // Khusus pemilik. Ditolak 403 di server untuk pekerja.
     Route::middleware('peran:pemilik')->group(function () {
@@ -91,13 +92,18 @@ Route::middleware(['auth', 'aktif'])->group(function () {
         Route::get('/penyesuaian', Sementara::class)->name('penyesuaian');
         Route::get('/pemasok', Sementara::class)->name('pemasok');
         Route::get('/pengaturan', Sementara::class)->name('pengaturan');
-        Route::get('/catatan/tulis', Sementara::class)->name('catatan.create');
-        Route::get('/catatan/{pengetahuan}/ubah', Sementara::class)
+        Route::get('/catatan/tulis', [CatatanController::class, 'create'])->name('catatan.create');
+        Route::post('/catatan', [CatatanController::class, 'store'])->name('catatan.store');
+        Route::get('/catatan/{pengetahuan}/ubah', [CatatanController::class, 'edit'])
             ->whereNumber('pengetahuan')->name('catatan.edit');
+        Route::put('/catatan/{pengetahuan}', [CatatanController::class, 'update'])
+            ->whereNumber('pengetahuan')->name('catatan.update');
+        Route::delete('/catatan/{pengetahuan}', [CatatanController::class, 'destroy'])
+            ->whereNumber('pengetahuan')->name('catatan.destroy');
     });
 
     // Didaftarkan setelah /catatan/tulis supaya "tulis" tidak dibaca sebagai id.
-    Route::get('/catatan/{pengetahuan}', Sementara::class)
+    Route::get('/catatan/{pengetahuan}', [CatatanController::class, 'show'])
         ->whereNumber('pengetahuan')->name('catatan.show');
 });
 

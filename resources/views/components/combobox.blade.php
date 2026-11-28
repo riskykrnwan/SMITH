@@ -11,7 +11,8 @@
     Yang dikirim ke server adalah nilai di input tersembunyi bernama "name". Nilai baru hasil "Tambah" dikirim
     sebagai teksnya (sudah dirapikan), jadi server mencocokkan atau membuat baris berdasarkan nama per toko.
     tambah: satuan, kategori, pemasok (atau jenis lain). Kosong = tidak bisa menambah.
-    format: kecil (bawaan satuan) atau judul (huruf kapital di awal kata, bawaan kategori dan pemasok).
+    format: kecil (bawaan satuan), judul (huruf kapital di awal kata, bawaan kategori dan pemasok), atau kalimat
+        (hanya huruf pertama kapital, kategori Catatan toko).
     kosong-tanpa-opsi: teks di daftar saat belum ada pilihan sama sekali (mis. "Pilih barang dulu.").
     Saat nilai baru ditambahkan, elemen memancarkan event "s-combobox:tambah" dengan detail { nama, jenis }.
     Daftar bisa diganti skrip lain lewat event "s-combobox:opsi" (lihat resources/js/komponen.js).

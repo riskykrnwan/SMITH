@@ -4,9 +4,11 @@ namespace Tests\Feature;
 
 use App\Models\Barang;
 use App\Models\NotaMasuk;
+use App\Models\Pengetahuan;
 use App\Models\Pengguna;
 use App\Models\Penjualan;
 use App\Models\Pesanan;
+use App\Models\Toko;
 use Database\Seeders\DataContohSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -108,7 +110,7 @@ class DataContohTest extends TestCase
 
     public function test_toko_contoh_menerima_pesanan_online_dan_halaman_tokonya_terbuka(): void
     {
-        $this->assertTrue((bool) \App\Models\Toko::where('slug', 'berkah-jaya')->value('terima_pesanan_online'));
+        $this->assertTrue((bool) Toko::where('slug', 'berkah-jaya')->value('terima_pesanan_online'));
         $this->assertGreaterThanOrEqual(2, Pesanan::where('status', 'selesai')->count());
 
         // Semua barang tampil_online; air mineral tidak tampil karena stok 0 (data-contoh.md).
@@ -116,5 +118,25 @@ class DataContohTest extends TestCase
             ->assertSeeText('Toko Berkah Jaya')
             ->assertSeeInOrder(['Beras', 'Minyak goreng', 'Gula pasir', 'Mi instan'])
             ->assertDontSeeText('Air mineral');
+    }
+
+    public function test_catatan_toko_contoh_sesuai_data_contoh(): void
+    {
+        $catatan = Pengetahuan::orderBy('id')->get(['jenis', 'kategori', 'judul', 'terkait_layar'])
+            ->map(fn ($c) => [$c->jenis, $c->kategori, $c->judul, $c->terkait_layar])->all();
+
+        $this->assertSame([
+            ['sop', 'Stok', 'Menerima barang dari pemasok', 'barang-masuk'],
+            ['sop', 'Stok', 'Hitung ulang stok mingguan', 'penyesuaian'],
+            ['sop', 'Pemasok', 'Retur barang rusak ke pemasok', 'penyesuaian'],
+            ['sop', 'Pesanan online', 'Memproses pesanan online', 'pesanan'],
+            ['faq', 'Kasir', 'Pembeli minta barang yang tercatat habis', 'jual'],
+            ['faq', 'Kasir', 'Salah mencatat penjualan', 'jual'],
+        ], $catatan);
+
+        $kasir = Pengguna::where('nama_pengguna', 'kasir1.berkah-jaya')->firstOrFail();
+        $this->actingAs($kasir)->get('/catatan')->assertOk()
+            ->assertSeeText('Menerima barang dari pemasok')
+            ->assertSeeInOrder(['<li value="1">', '<li value="5">'], false);
     }
 }

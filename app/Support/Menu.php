@@ -46,9 +46,7 @@ class Menu
 
     private ?array $lencana = null;
 
-    public function __construct(private readonly Pengguna $pengguna)
-    {
-    }
+    public function __construct(private readonly Pengguna $pengguna) {}
 
     /**
      * @return array<int, array{judul: ?string, item: array<int, array<string, mixed>>}>
@@ -56,7 +54,7 @@ class Menu
     public function grup(): array
     {
         if ($this->pengguna->adalahPekerja()) {
-            return [['judul' => null, 'item' => $this->susun(['jual', 'pesanan', 'stok', 'catatan'])]];
+            return [['judul' => null, 'item' => $this->susun(self::MENU_PEKERJA)]];
         }
 
         return [
@@ -79,6 +77,36 @@ class Menu
         }
 
         return $daftar;
+    }
+
+    /** Item menu pekerja (yang juga boleh dibuka pekerja). */
+    private const MENU_PEKERJA = ['jual', 'pesanan', 'stok', 'catatan'];
+
+    /**
+     * Layar yang bisa dipilih sebagai "Terkait layar" di Catatan toko (semua item menu kecuali Catatan toko).
+     *
+     * @return array<string, string> kunci => label
+     */
+    public static function layarTerkait(): array
+    {
+        return collect(self::ITEM)->except('catatan')->map(fn (array $i) => $i[0])->all();
+    }
+
+    /** Label, ikon, dan alamat satu layar menurut kuncinya, atau null bila kunci tidak dikenal. */
+    public static function layar(?string $kunci): ?array
+    {
+        if ($kunci === null || ! isset(self::ITEM[$kunci])) {
+            return null;
+        }
+        [$label, $rute, $ikon] = self::ITEM[$kunci];
+
+        return ['kunci' => $kunci, 'label' => $label, 'ikon' => $ikon, 'url' => Route::has($rute) ? route($rute) : null];
+    }
+
+    /** Pekerja hanya membuka layar di menunya; pemilik semua. Sama dengan middleware peran di routes/web.php. */
+    public static function bolehDibuka(string $kunci, Pengguna $pengguna): bool
+    {
+        return $pengguna->adalahPemilik() || in_array($kunci, self::MENU_PEKERJA, true);
     }
 
     public static function namaLayar(?string $rute): ?string

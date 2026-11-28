@@ -1,0 +1,345 @@
+// Catatan toko (layar/catatan-toko.md). Nilai dari sumber-canvas/baru/s_catatan.py dan base.py.
+// Laptop: daftar 360px + panel baca. Tablet: daftar 300px. HP: /catatan hanya daftar, /catatan/{id} hanya baca.
+
+.s-catatan {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  .s-kepala-halaman {
+    margin-bottom: 0;
+  }
+
+  &__kepala-baca,
+  &__tulis-hp {
+    display: none !important;
+  }
+
+  &__saring {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__cari .s-cari-barang {
+    height: 46px;
+  }
+
+  &__segmen {
+    align-self: flex-start;
+  }
+
+  &__isi {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  &__daftar {
+    display: flex;
+    flex: 0 0 360px;
+    flex-direction: column;
+    min-width: 0;
+
+    @include media-breakpoint-down(lg) {
+      flex-basis: 300px;
+    }
+  }
+
+  &__item-daftar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__kosong {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+
+    p {
+      margin: 0;
+      color: $teks-sekunder;
+    }
+
+    a {
+      color: $hijau;
+      font-weight: 700;
+    }
+
+    .s-btn {
+      margin-top: 10px;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Item daftar
+.s-catatan-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid $garis-halus;
+  border-radius: $radius-kartu-barang;
+  background: $kartu;
+  color: $teks;
+  text-decoration: none;
+  @include s-tekan(.99);
+
+  &:hover {
+    border-color: $tepi-netral;
+    background: $hijau-pucat;
+    color: $teks;
+  }
+
+  &.is-terpilih {
+    padding: 13px 15px;
+    border: 2px solid $hijau;
+    background: $hijau-pucat;
+  }
+
+  &__ubin.s-ubin {
+    width: 38px;
+    height: 38px;
+    background: $kartu;
+    font-size: 18px;
+  }
+
+  &__teks {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__judul {
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  &__info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+}
+
+// ---------------------------------------------------------------- Panel baca
+.s-catatan-baca {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px;
+
+  &__kepala {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid $garis-sangat-halus;
+  }
+
+  &__teks {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  &__badge {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__judul {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  &__oleh {
+    margin: 0;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
+  &__ubah.s-btn {
+    height: 40px;
+  }
+
+
+  &__isi {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__layar {
+    color: $hijau-tua;
+    font-weight: 700;
+  }
+}
+
+// Langkah bernomor dari baris isi yang diawali angka: lingkaran daun 28px.
+.s-langkah-kerja {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 12px;
+  }
+
+  &__nomor {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: $ok-latar;
+    color: $hijau-tua;
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__teks {
+    min-width: 0;
+    padding-top: 2px;
+  }
+}
+
+// Bilah bawah HP (halaman baca). Laptop dan tablet memakai tombol "Ubah" di kepala panel.
+.s-catatan-bilah {
+  display: none;
+}
+
+// ---------------------------------------------------------------- Form tulis dan ubah
+.s-catatan-form {
+  &__kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 760px;
+
+    .s-segmen {
+      align-self: flex-start;
+    }
+  }
+
+  &__dua {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+
+    @include media-breakpoint-down(md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__isi .s-isian--teks-panjang {
+    min-height: 180px;
+  }
+
+  &__aksi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  &__hapus {
+    margin-right: auto;
+  }
+}
+
+// ---------------------------------------------------------------- HP
+@include media-breakpoint-down(md) {
+  .s-catatan {
+    gap: 16px;
+
+    &__tulis-hp {
+      display: flex !important;
+    }
+
+    &__isi {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__daftar {
+      flex-basis: auto;
+    }
+
+    // /catatan di HP: hanya daftar, tanpa item terpilih.
+    &:not(.s-catatan--baca) .s-catatan-baca {
+      display: none;
+    }
+
+    &:not(.s-catatan--baca) .s-catatan-item.is-terpilih {
+      padding: 14px 16px;
+      border: 1px solid $garis-halus;
+      background: $kartu;
+    }
+
+    // /catatan/{id} di HP: halaman baca dengan kepala layar anak dan bilah "Ubah catatan".
+    &--baca {
+      padding-bottom: 76px;
+
+      .s-catatan__kepala,
+      .s-catatan__saring,
+      .s-catatan__daftar {
+        display: none !important;
+      }
+
+      .s-catatan__kepala-baca {
+        display: flex !important;
+      }
+    }
+  }
+
+  .s-catatan-baca {
+    flex-basis: auto;
+  }
+
+  .s-catatan-baca__ubah {
+    display: none !important;
+  }
+
+  .s-catatan--baca .s-catatan-bilah {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1020;
+    display: flex;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid $garis-halus;
+    background: $kartu;
+  }
+}

@@ -29,3 +29,16 @@ Pemilik: "Belum ada catatan. Tulis langkah kerja yang sering ditanyakan pekerja,
 ## Data
 
 Tabel `pengetahuan` (lihat `database.md`). Contoh judul di `data-contoh.md` bagian Catatan toko.
+
+## Catatan penerapan (tahap 5d, saran Claude, perlu dikonfirmasi pengguna)
+
+1. **Satu tampilan untuk dua alamat**, seperti Pesanan online: `/catatan` menampilkan daftar dan panel baca catatan pertama (laptop dan tablet; di HP hanya daftar), `/catatan/{id}` menampilkan catatan itu (di HP menjadi `CatatanBacaHP` dengan bilah "Ubah catatan" untuk pemilik). Saringan (`q`, `jenis`, `kategori`) ikut di tautan supaya daftar tidak berubah saat membuka catatan.
+2. **Urutan daftar** mengikuti urutan catatan ditulis (sama dengan desain). Chip kategori diambil dari data, urut kemunculan pertama. Angka di segmented mengikuti kata cari dan kategori yang sedang dipakai.
+3. **Pencarian** memakai `LIKE` di judul dan isi (tidak peka huruf besar-kecil); `%`, `_`, dan `\` dari pengguna dibaca sebagai huruf biasa. Kata cari paling panjang 100 karakter.
+4. **Langkah bernomor:** baris yang diawali angka diikuti titik atau tutup kurung ("1." atau "1)") menjadi langkah; nomornya mengikuti yang ditulis. Baris lain menjadi paragraf. Nama layar SMITH di dalam teks (mis. "Barang masuk") ditebalkan seperti desain. Semua tetap teks biasa yang di-escape; tidak ada HTML dari pengguna yang dirender.
+5. **Terkait layar** hanya satu layar per catatan (kolom `terkait_layar` varchar(40)). Desain menulis dua layar ("Barang masuk, Retur dan penyesuaian"); itu tidak didukung skema dan tidak diubah. Kotaknya berisi tautan ke layar itu; untuk pekerja, layar khusus pemilik tampil tanpa tautan dengan keterangan "(khusus pemilik)". Kalimat "Tombol Lihat panduan di layar itu membuka catatan ini" tidak ditampilkan karena tautan "Lihat panduan" di layar lain belum dibangun (saran di bagian Perilaku). Keterangan kolom di form: "Tautan ke layar itu tampil di bawah catatan."
+6. **Ikon item:** tanya jawab `question`; SOP mengikuti ikon menu layar terkait, atau `book-open-text` bila tidak ada. Akibatnya "Hitung ulang stok mingguan" (terkait Retur dan penyesuaian) memakai ikon `arrow-counter-clockwise`, bukan `package` seperti di papan desain.
+7. **Kategori** bebas (kolom `pengetahuan.kategori`, maks 40). Combobox berisi kategori yang sudah dipakai di toko ini; kategori baru diawali huruf kapital, sisanya seperti diketik ("barang rusak" jadi "Barang rusak"). Kategori yang sudah ada dipakai ulang walau beda huruf besar-kecil ("kasir" jadi "Kasir").
+8. **Hapus catatan** ada di form Ubah (tombol "Hapus catatan" di kiri baris tombol) dengan dialog konfirmasi, sama dengan Hapus barang. Penghapusan permanen (tabel `pengetahuan` tidak memakai soft delete).
+9. **Ditulis dan diubah:** "Ditulis <penulis>. Diubah <tanggal>." Bila pengubah berbeda dari penulis: "Ditulis <penulis>. Diubah <pengubah>, <tanggal>."
+

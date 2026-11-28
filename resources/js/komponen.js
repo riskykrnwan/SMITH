@@ -17,6 +17,10 @@ function rapikan(teks, format) {
     if (format === 'kecil') {
         return t.toLocaleLowerCase('id');
     }
+    // Kalimat biasa: hanya huruf pertama kapital (kategori Catatan toko, mis. "Pesanan online").
+    if (format === 'kalimat') {
+        return t.charAt(0).toLocaleUpperCase('id') + t.slice(1);
+    }
     // Huruf kapital di awal kata, sisanya dibiarkan seperti diketik.
     return t.replace(/(^|\s)(\S)/g, (_, spasi, huruf) => spasi + huruf.toLocaleUpperCase('id'));
 }
