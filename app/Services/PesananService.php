@@ -153,9 +153,9 @@ class PesananService
         );
     }
 
-    public function selesaikan(Pesanan $pesanan, Pengguna $oleh, bool $tetapCatat = false): Penjualan
+    public function selesaikan(Pesanan $pesanan, Pengguna $oleh, bool $tetapCatat = false, ?string $metode = null, ?int $uangDiterima = null): Penjualan
     {
-        return $this->stok->selesaikanPesanan($pesanan, $oleh, $tetapCatat);
+        return $this->stok->selesaikanPesanan($pesanan, $oleh, $tetapCatat, $metode, $uangDiterima);
     }
 
     /**

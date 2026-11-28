@@ -140,6 +140,9 @@
                                 @if ($detail['penjualan']['url'] ?? null)
                                     <a href="{{ $detail['penjualan']['url'] }}" class="s-pesanan-detail__tautan">Lihat penjualan</a>
                                 @endif
+                                @if ($detail['penjualan']['struk'] ?? null)
+                                    <a href="{{ $detail['penjualan']['struk'] }}" class="s-pesanan-detail__tautan">Cetak struk</a>
+                                @endif
                             </x-note>
                             @break
                         @case (\App\Models\Pesanan::DIBATALKAN)
@@ -154,9 +157,16 @@
                             @if ($detail['aksi'])
                                 <form method="POST" action="{{ route($detail['aksi']['rute'], $detail['model']) }}" class="s-pesanan-aksi__utama" id="form-status-pesanan">
                                     @csrf
-                                    <x-button type="submit" ikon="check" gaya-ikon="bold" penuh data-teks-memuat="{{ $detail['aksi']['memuat'] }}">
-                                        {{ $detail['aksi']['teks'] }}
-                                    </x-button>
+                                    @if ($detail['status'] === \App\Models\Pesanan::SIAP)
+                                        {{-- Dibayar saat diterima: Tandai selesai menanyakan metode bayar dulu (dialog Bayar, tahap 6). --}}
+                                        <x-button ikon="check" gaya-ikon="bold" penuh data-bs-toggle="modal" data-bs-target="#dialog-bayar">
+                                            {{ $detail['aksi']['teks'] }}
+                                        </x-button>
+                                    @else
+                                        <x-button type="submit" ikon="check" gaya-ikon="bold" penuh data-teks-memuat="{{ $detail['aksi']['memuat'] }}">
+                                            {{ $detail['aksi']['teks'] }}
+                                        </x-button>
+                                    @endif
                                 </form>
                             @endif
                             <div class="s-pesanan-aksi__lain">
@@ -196,7 +206,13 @@
         </x-modal>
     @endif
 
-    {{-- Keputusan 3: stok kurang saat Tandai selesai, sama dengan Catat jual. --}}
+    {{-- Tahap 6: Tandai selesai menanyakan metode bayar; isian ikut form-status-pesanan. --}}
+    @if ($detail && $detail['status'] === \App\Models\Pesanan::SIAP)
+        <x-dialog-bayar form="form-status-pesanan" :total="$detail['model']->total" judul="Pembayaran pesanan" tombol="Tandai selesai"
+            :buka="$bayarBuka && ! $stokKurang" />
+    @endif
+
+    {{-- Keputusan 3: stok kurang saat Tandai selesai, sama dengan Catat jual. Isian Bayar ikut terkirim. --}}
     @if ($stokKurang && $detail)
         <x-modal id="dialog-stok-kurang" judul="Tetap catat?" buka>
             @foreach ($stokKurang as $k)
@@ -204,11 +220,7 @@
             @endforeach
             <p class="mt-2">Bila tetap dicatat, stok menjadi minus dan ditandai perlu dicek di Sisa stok.</p>
             <x-slot:aksi>
-                <form method="POST" action="{{ route('pesanan.selesai', $detail['model']) }}" class="w-100">
-                    @csrf
-                    <input type="hidden" name="tetap_catat" value="1">
-                    <x-button type="submit" varian="primary" penuh data-teks-memuat="Mencatat…">Tetap catat</x-button>
-                </form>
+                <x-button type="submit" form="form-status-pesanan" name="tetap_catat" value="1" varian="primary" penuh data-teks-memuat="Mencatat…">Tetap catat</x-button>
                 <x-button varian="text" data-bs-dismiss="modal">Kembali</x-button>
             </x-slot:aksi>
         </x-modal>

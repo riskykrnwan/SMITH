@@ -58,6 +58,16 @@ class RekapService
     }
 
     /**
+     * Rincian penjualan tanggal itu per metode bayar (sama dengan Beranda, BerandaService::penjualanPerMetode).
+     *
+     * @return array<int, array{kunci: string, label: string, total: int, transaksi: int}>
+     */
+    public function perMetode(): array
+    {
+        return $this->dasar->penjualanPerMetode();
+    }
+
+    /**
      * Barang yang paling sering dibeli pada tanggal itu. persen = panjang bilah, terbesar = 100.
      *
      * @return Collection<int, array{barang: Barang, transaksi: int, persen: int}>

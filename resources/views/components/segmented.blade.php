@@ -13,6 +13,7 @@
     ikon: ikon duotone di depan teks per pilihan, mis. ['ambil' => 'storefront', 'antar' => 'truck'].
     putih: wadah putih dan pilihan aktif daun (Pesanan online, di atas latar halaman).
     penuh: pilihan membagi lebar wadah sama rata (Cara terima di halaman toko publik).
+    form: id form pemilik radio, bila segmented berada di luar form itu (mis. dialog Bayar di Catat jual).
 --}}
 @props([
     'label',
@@ -25,6 +26,7 @@
     'ikon' => [],
     'putih' => false,
     'penuh' => false,
+    'form' => null,
 ])
 
 @php
@@ -44,7 +46,7 @@
     <div role="radiogroup" aria-label="{{ $label }}" {{ $attributes->class($kelas) }}>
         @foreach ($pilihan as $kunci => $teks)
             <label class="s-segmen__item">
-                <input type="radio" class="s-segmen__input" name="{{ $name }}" value="{{ $kunci }}" @checked((string) $kunci === (string) $nilai)>
+                <input type="radio" class="s-segmen__input" name="{{ $name }}" value="{{ $kunci }}" @checked((string) $kunci === (string) $nilai) @if ($form) form="{{ $form }}" @endif>
                 <span class="s-segmen__teks">@if (isset($ikon[$kunci]))<i class="ph-duotone ph-{{ $ikon[$kunci] }}" aria-hidden="true"></i>@endif{{ $teks }}@if (! empty($angka[$kunci]))<em class="s-segmen__angka">{{ $angka[$kunci] }}</em>@endif</span>
             </label>
         @endforeach

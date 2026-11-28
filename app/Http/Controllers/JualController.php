@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\StatusStok;
 use App\Exceptions\AturanStokException;
 use App\Exceptions\StokKurangException;
+use App\Exceptions\UangKurangException;
 use App\Http\Requests\SimpanPenjualanRequest;
 use App\Models\Barang;
 use App\Models\Penjualan;
@@ -56,6 +57,9 @@ class JualController extends Controller
             'keranjang' => $keranjang->filter(fn ($b) => $b['jumlah'] > 0)->values(),
             'disimpan' => $disimpan,
             'ringkasDisimpan' => $disimpan ? $this->ringkas($disimpan) : null,
+            'bayarDisimpan' => $disimpan ? self::teksBayar($disimpan) : null,
+            // Galat isian Bayar dari server: dialog Bayar dibuka lagi dengan pesannya.
+            'bayarBuka' => $request->session()->get('errors')?->hasAny(['metode_bayar', 'uang_diterima']) ?? false,
             'stokKurang' => $this->stokKurang($request, $barang),
             'dibatalkan' => $request->session()->get('penjualan_dibatalkan'),
             'galatBatal' => $request->session()->get('galat_batal'),
@@ -65,10 +69,13 @@ class JualController extends Controller
     public function simpan(SimpanPenjualanRequest $request, StokService $stok): RedirectResponse
     {
         try {
-            $penjualan = $stok->simpanPenjualan($request->user(), $request->baris(), $request->boolean('tetap_catat'));
+            $penjualan = $stok->simpanPenjualan($request->user(), $request->baris(), $request->boolean('tetap_catat'),
+                $request->metodeBayar(), $request->uangDiterima());
         } catch (StokKurangException $e) {
-            // Keputusan 3: boleh dijual, setelah pengguna menjawab "Tetap catat?".
+            // Keputusan 3: boleh dijual, setelah pengguna menjawab "Tetap catat?". Isian Bayar ikut dikembalikan.
             return redirect()->route('jual')->withInput()->with('stok_kurang', $e->kekurangan);
+        } catch (UangKurangException $e) {
+            return redirect()->route('jual')->withInput()->withErrors(['uang_diterima' => $e->getMessage()]);
         } catch (AturanStokException $e) {
             return redirect()->route('jual')->withInput()->withErrors(['item' => $e->getMessage()]);
         }
@@ -134,6 +141,17 @@ class JualController extends Controller
 
             return $k + ['diminta_teks' => trim(Jumlah::tampil($k['diminta']).' '.$satuan)];
         }, $kurang);
+    }
+
+    /** "Tunai. Uang diterima Rp50.000, kembalian Rp4.000." atau "Dibayar dengan QRIS." (tahap 6). */
+    public static function teksBayar(Penjualan $p): ?string
+    {
+        return match (true) {
+            $p->metode_bayar === null => null,
+            $p->metode_bayar === Penjualan::TUNAI => 'Tunai. Uang diterima '.Rupiah::tampil((int) $p->uang_diterima)
+                .', kembalian '.Rupiah::tampil((int) $p->kembalian()).'.',
+            default => 'Dibayar dengan '.$p->teksMetode().'.',
+        };
     }
 
     /** "Rp46.000, 3 barang" (jumlah semua satuan, data-contoh.md). */

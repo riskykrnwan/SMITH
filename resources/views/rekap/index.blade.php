@@ -29,6 +29,8 @@
                 @endforeach
             </div>
 
+            <x-rincian-bayar :rincian="$perMetode" judul="Pembayaran" />
+
             <div class="s-rekap__baris">
                 <x-card judul="Paling sering dibeli" class="s-rekap__laku">
                     @if ($laku->isEmpty())

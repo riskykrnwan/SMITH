@@ -153,7 +153,7 @@ class PesananLayarTest extends TestCase
         $this->assertSame(Pesanan::SIAP, $p->fresh()->status);
         $this->assertEquals(36, (float) $this->minyak->fresh()->stok_jual);
 
-        $this->actingAs($pekerja)->post(route('pesanan.selesai', $p))
+        $this->actingAs($pekerja)->post(route('pesanan.selesai', $p), ['metode_bayar' => 'qris'])
             ->assertSessionHas('pesanan_kabar', 'Pesanan PSN-UJI1 selesai dan dicatat sebagai penjualan. Stok sudah dikurangi.');
 
         $p->refresh();
@@ -190,7 +190,7 @@ class PesananLayarTest extends TestCase
 
         foreach ($tidakSah as $i => [$status, $rute]) {
             $p = $this->pesanan($status, "PSN-TS{$i}");
-            $this->actingAs($this->toko['pemilik'])->post(route($rute, $p))
+            $this->actingAs($this->toko['pemilik'])->post(route($rute, $p), ['metode_bayar' => 'qris'])
                 ->assertRedirect(route('pesanan.show', $p))
                 ->assertSessionHas('pesanan_galat');
             $this->assertSame($status, $p->fresh()->status, "{$rute} dari {$status}");
@@ -204,8 +204,8 @@ class PesananLayarTest extends TestCase
     {
         $p = $this->pesanan(Pesanan::SIAP);
 
-        $this->actingAs($this->toko['pemilik'])->post(route('pesanan.selesai', $p))->assertSessionHas('pesanan_kabar');
-        $this->actingAs($this->toko['pekerja'])->post(route('pesanan.selesai', $p))
+        $this->actingAs($this->toko['pemilik'])->post(route('pesanan.selesai', $p), ['metode_bayar' => 'qris'])->assertSessionHas('pesanan_kabar');
+        $this->actingAs($this->toko['pekerja'])->post(route('pesanan.selesai', $p), ['metode_bayar' => 'qris'])
             ->assertSessionHas('pesanan_galat', 'Hanya pesanan berstatus Siap yang bisa ditandai selesai.');
 
         $this->assertSame(1, Penjualan::count());
@@ -223,7 +223,7 @@ class PesananLayarTest extends TestCase
     {
         $p = $this->pesanan(Pesanan::SIAP, isi: [[$this->minyak, 40]]);
 
-        $this->actingAs($this->toko['pemilik'])->post(route('pesanan.selesai', $p))->assertRedirect(route('pesanan.show', $p));
+        $this->actingAs($this->toko['pemilik'])->post(route('pesanan.selesai', $p), ['metode_bayar' => 'qris'])->assertRedirect(route('pesanan.show', $p));
         $this->assertSame(Pesanan::SIAP, $p->fresh()->status);
         $this->assertSame(0, Penjualan::count());
 
@@ -234,7 +234,7 @@ class PesananLayarTest extends TestCase
             ->assertSeeText('Minyak goreng: stok tercatat 36 botol, dipesan 40 botol.')
             ->assertSee('name="tetap_catat" value="1"', false);
 
-        $this->actingAs($this->toko['pemilik'])->post(route('pesanan.selesai', $p), ['tetap_catat' => '1'])->assertSessionHas('pesanan_kabar');
+        $this->actingAs($this->toko['pemilik'])->post(route('pesanan.selesai', $p), ['tetap_catat' => '1', 'metode_bayar' => 'qris'])->assertSessionHas('pesanan_kabar');
         $this->assertSame(Pesanan::SELESAI, $p->fresh()->status);
         $this->assertEquals(-4, (float) $this->minyak->fresh()->stok_jual);
         $this->assertStokKonsisten();

@@ -22,7 +22,10 @@ import './komponen';
 // Grafik batang (x-bar-chart): tooltip batang yang disorot, diketuk, atau difokus.
 import './grafik';
 
-// Layar Catat jual.
+// Dialog Bayar (Catat jual, Tandai selesai di Pesanan online).
+import './bayar';
+
+// Layar Catat jual (dengan kamera pemindai barcode; ZXing dimuat hanya saat dialog kamera dibuka).
 import './jual';
 
 // Layar Sisa stok.

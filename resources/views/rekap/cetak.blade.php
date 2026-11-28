@@ -43,6 +43,21 @@
                 <p class="s-lembar__keterangan">Selisih uang = penjualan dikurangi barang masuk pada hari itu, jadi bukan laba.</p>
             </section>
 
+            <section class="s-lembar__bagian" aria-labelledby="cetak-bayar">
+                <h2 id="cetak-bayar">Pembayaran</h2>
+                <table class="s-lembar__tabel">
+                    <tbody>
+                        @foreach ($perMetode as $r)
+                            <tr>
+                                <th scope="row">{{ $r['label'] }}</th>
+                                <td class="s-lembar__catatan">{{ $r['transaksi'] }} transaksi</td>
+                                <td class="s-lembar__angka">{{ \App\Support\Rupiah::tampil($r['total']) }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </section>
+
             <section class="s-lembar__bagian" aria-labelledby="cetak-laku">
                 <h2 id="cetak-laku">Paling sering dibeli</h2>
                 @if ($laku->isEmpty())

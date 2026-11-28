@@ -31,6 +31,8 @@
                     :varian-badge="$stat['perlu']['varian']" :catatan="$stat['perlu']['catatan']" :catatan-di-hp="false" />
             </div>
 
+            <x-rincian-bayar :rincian="$perMetode" judul="Pembayaran hari ini" />
+
             {{-- Grafik 7 hari + Stok menipis --}}
             <div class="s-beranda__baris">
                 <x-card judul="Penjualan 7 hari terakhir" ikon="chart-bar" class="s-beranda__lebar s-beranda__grafik">

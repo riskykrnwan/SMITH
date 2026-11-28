@@ -1,5 +1,8 @@
-// Catat jual (docs/desain/layar/jual.md): susun pesanan dari kartu barang, saring katalog, simpan.
+// Catat jual (docs/desain/layar/jual.md): susun pesanan dari kartu barang, saring katalog, simpan lewat dialog Bayar.
 // Server menghitung ulang harga dan total saat menyimpan; angka di sini hanya tampilan.
+
+import { Modal } from 'bootstrap';
+import { pasangKamera } from './kamera-barcode';
 
 const akar = document.querySelector('[data-s-jual]');
 
@@ -14,6 +17,7 @@ if (akar) {
     const cari = akar.querySelector('[data-s-jual-cari]');
     const takCocok = akar.querySelector('[data-s-jual-tak-cocok]');
     const semua = (sel) => document.querySelectorAll(sel);
+    const dialogBayar = document.getElementById('dialog-bayar');
 
     const rupiah = (n) => `Rp${new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(Math.round(n))}`;
     const angka = (n) => new Intl.NumberFormat('id-ID', { maximumFractionDigits: 3 }).format(n);
@@ -111,6 +115,11 @@ if (akar) {
             el.textContent = ada ? `${angka(bulat3(jumlahSemua))} barang` : 'Belum ada barang';
         });
         semua('[data-s-keranjang-total]').forEach((el) => { el.textContent = rupiah(total); });
+        // Dialog Bayar memakai total yang sama (pratinjau; server menghitung ulang).
+        if (dialogBayar) {
+            dialogBayar.dataset.total = String(Math.round(total));
+            dialogBayar.dispatchEvent(new CustomEvent('s-bayar:perbarui'));
+        }
         semua('[data-s-keranjang-simpan]').forEach((el) => { el.disabled = !ada; });
 
         // Isian yang dikirim ke server.
@@ -198,6 +207,22 @@ if (akar) {
         saring();
     });
 
+    /**
+     * Kode barcode yang cocok persis dengan barang di kasir: tambah 1 ke pesanan. Dipakai pemindai USB (kolom cari)
+     * dan kamera (kamera-barcode.js). Mengembalikan barang yang ditambahkan, atau null bila kode belum terdaftar.
+     */
+    function tambahDariBarcode(kodeMentah) {
+        const kode = String(kodeMentah || '').trim().toLowerCase();
+        const hit = kode ? [...barang.entries()].find(([, b]) => b.barcode && b.barcode === kode) : null;
+        if (!hit) {
+            return null;
+        }
+        atur(hit[0], (pesanan.get(hit[0]) || 0) + 1);
+        const pesan = `${hit[1].nama} ditambahkan, ${angka(pesanan.get(hit[0]))} di pesanan.`;
+        umumkan(pesan);
+        return { nama: hit[1].nama, jumlah: pesanan.get(hit[0]), pesan };
+    }
+
     // Pemindai barcode mengetik kode lalu Enter: kode yang cocok persis langsung masuk pesanan.
     cari?.addEventListener('input', saring);
     cari?.addEventListener('keydown', (event) => {
@@ -205,20 +230,31 @@ if (akar) {
             return;
         }
         event.preventDefault();
-        const kode = cari.value.trim().toLowerCase();
-        const hit = [...barang.entries()].find(([, b]) => b.barcode && b.barcode === kode);
-        if (hit) {
-            atur(hit[0], (pesanan.get(hit[0]) || 0) + 1);
-            umumkan(`${hit[1].nama} ditambahkan, ${angka(pesanan.get(hit[0]))} di pesanan.`);
+        if (tambahDariBarcode(cari.value)) {
             cari.value = '';
             saring();
         }
     });
 
+    // Kamera sebagai pemindai (tahap 6): kode yang terbaca masuk lewat fungsi yang sama.
+    const dialogKamera = document.getElementById('dialog-kamera');
+    if (dialogKamera) {
+        pasangKamera(dialogKamera, tambahDariBarcode);
+    }
+
+    // "Simpan penjualan" membuka dialog Bayar dulu. Yang benar-benar mengirim: tombol simpan di dialog Bayar dan
+    // "Tetap catat" (peringatan stok kurang, isian Bayar ikut terkirim lewat atribut form).
     // Pesanan kosong tidak dikirim. Simpan ganda dan keadaan memuat tombol diurus komponen.js untuk semua form.
     form.addEventListener('submit', (event) => {
         if (pesanan.size === 0) {
             event.preventDefault();
+            return;
+        }
+        const tombol = event.submitter;
+        const dariBayar = tombol?.hasAttribute('data-s-bayar-kirim') || tombol?.name === 'tetap_catat';
+        if (dialogBayar && !dariBayar) {
+            event.preventDefault();
+            Modal.getOrCreateInstance(dialogBayar).show();
         }
     });
 

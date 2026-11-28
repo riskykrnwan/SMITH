@@ -1,0 +1,431 @@
+// Fitur kasir tahap 6 (layar/jual.md): dialog Bayar, kamera pemindai barcode, rincian per metode bayar, struk 58 mm.
+// Tanpa desain visual: komponen dan token yang sudah ada.
+
+// ---------------------------------------------------------------- Dialog Bayar (x-dialog-bayar)
+.s-bayar {
+  --bs-modal-width: 420px;
+
+  .s-dialog__teks {
+    align-self: stretch;
+    text-align: left;
+  }
+
+  &__isi {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  &__total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: $radius-tombol-besar;
+    background: $latar-halaman;
+
+    span {
+      color: $teks-sekunder;
+      font-weight: 600;
+    }
+
+    strong {
+      color: $teks;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__metode .s-segmen__teks {
+    padding: 0 8px;
+  }
+
+  &__tunai {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    .s-isian {
+      height: 52px;
+      font-size: 20px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__cepat {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    .s-chip {
+      flex: 1 1 auto;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__kembalian {
+    min-height: 28px;
+    margin: 0;
+    color: $teks-sekunder;
+
+    strong {
+      color: $hijau-tua;
+      font-size: 22px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &--kurang {
+      color: $bad-teks;
+      font-weight: 700;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Catat jual: tombol kamera, info bayar di dialog simpan
+.s-cari-barang__kamera {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-right: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: $radius-tombol-ikon-kecil;
+  background: transparent;
+  color: $teks-sekunder;
+  font-size: 22px;
+  cursor: pointer;
+  @include s-tekan(.94);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+  }
+
+  &:hover {
+    background: $latar-halaman;
+    color: $hijau-tua;
+  }
+}
+
+.s-jual__bayar {
+  margin: 6px 0 0;
+  color: $teks;
+  font-weight: 600;
+}
+
+.s-jual__struk.s-btn {
+  margin-top: 8px;
+}
+
+// ---------------------------------------------------------------- Dialog kamera
+.s-kamera {
+  --bs-modal-width: 440px;
+
+  .s-dialog__teks {
+    align-self: stretch;
+  }
+
+  &__layar {
+    position: relative;
+    width: 100%;
+    margin-top: 8px;
+    overflow: hidden;
+    border-radius: $radius-kartu-barang;
+    background: $teks;
+    aspect-ratio: 4 / 3;
+  }
+
+  &__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  // Bingkai bidik: kotak kuning di tengah.
+  &__bingkai {
+    position: absolute;
+    inset: 24% 10%;
+    border: 3px solid $kuning;
+    border-radius: $radius-tombol;
+    pointer-events: none;
+  }
+
+  &__galat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 20px 16px;
+    border-radius: $radius-kartu-barang;
+    background: $bad-latar;
+    color: $bad-teks;
+    text-align: center;
+
+    i {
+      font-size: 32px;
+    }
+
+    p {
+      margin: 0;
+      font-weight: 600;
+    }
+  }
+
+  &__galat:not([hidden]) + &__status {
+    display: none;
+  }
+
+  &__status {
+    min-height: 48px;
+    margin: 12px 0 0;
+    color: $teks-sekunder;
+    font-weight: 600;
+
+    &[data-jenis='ok'] {
+      color: $hijau-tua;
+    }
+
+    &[data-jenis='warn'] {
+      color: $warn-teks;
+    }
+  }
+
+  &__bip {
+    justify-content: center;
+    font-size: 14px;
+  }
+}
+
+// Saat galat, layar video disembunyikan (kamera-barcode.js menyembunyikan video).
+.s-kamera__layar:has(.s-kamera__video[hidden]) {
+  display: none;
+}
+
+// ---------------------------------------------------------------- Rincian per metode bayar (x-rincian-bayar)
+.s-rincian-bayar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  &__daftar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 0;
+
+    @include media-breakpoint-down(md) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__kotak {
+    padding: 12px 14px;
+    border-radius: $radius-tombol-besar;
+    background: $latar-halaman;
+
+    dt {
+      color: $teks-sekunder;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    dd {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+    }
+
+    strong {
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    span {
+      color: $teks-sekunder;
+      font-size: 14px;
+    }
+
+    &--belum {
+      background: $kartu;
+      outline: 1px dashed $tepi-netral;
+      outline-offset: -1px;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Struk 58 mm
+.s-badan-struk {
+  background: $latar-halaman;
+}
+
+.s-struk-halaman {
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+
+  &__alat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+}
+
+.s-struk {
+  position: relative;
+  width: 58mm;
+  margin: 0 auto;
+  padding: 4mm 3mm 5mm;
+  background: $kartu;
+  color: $teks;
+  font-size: 12px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+
+  &__batal {
+    margin: 0 0 3mm;
+    padding: 1mm 0;
+    border: 2px solid $bad-teks;
+    color: $bad-teks;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-align: center;
+  }
+
+  &__kepala {
+    padding-bottom: 2mm;
+    text-align: center;
+
+    h1 {
+      margin: 0 0 1mm;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__info,
+  &__jumlah {
+    margin: 0;
+
+    > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 2mm;
+    }
+
+    dt {
+      font-weight: 400;
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+      text-align: right;
+    }
+  }
+
+  &__info,
+  &__barang,
+  &__jumlah {
+    padding: 2mm 0;
+    border-top: 1px dashed $teks;
+  }
+
+  &__barang {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+
+    li + li {
+      margin-top: 1.5mm;
+    }
+  }
+
+  &__nama {
+    display: block;
+    font-weight: 700;
+  }
+
+  &__baris {
+    display: flex;
+    justify-content: space-between;
+    gap: 2mm;
+  }
+
+  &__total {
+    font-size: 14px;
+
+    dt,
+    dd {
+      font-weight: 800 !important;
+    }
+  }
+
+  &__catatan {
+    margin: 2mm 0 0;
+    color: $bad-teks;
+    font-weight: 600;
+  }
+
+  &__terima-kasih {
+    margin: 3mm 0 0;
+    padding-top: 2mm;
+    border-top: 1px dashed $teks;
+    font-weight: 700;
+    text-align: center;
+  }
+}
+
+@media print {
+  // Halaman cetak bernama: lebar kertas 58 mm, tidak mengganggu aturan A4 halaman cetak Rekap.
+  @page struk {
+    size: 58mm 297mm;
+    margin: 0;
+  }
+
+  .s-badan-struk {
+    background: $kartu;
+  }
+
+  .s-struk-halaman {
+    max-width: none;
+    padding: 0;
+  }
+
+  .s-struk {
+    page: struk;
+    width: 58mm;
+    margin: 0;
+    padding: 2mm 3mm;
+    color: $teks;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

@@ -41,7 +41,8 @@ class CatatJualTest extends TestCase
 
     private function jual(Pengguna $oleh, array $item, array $tambahan = [])
     {
-        return $this->actingAs($oleh)->post(route('jual.simpan'), ['item' => $item] + $tambahan);
+        // Tahap 6: metode bayar wajib; QRIS supaya uang diterima = total (uji pembayaran ada di PembayaranTest).
+        return $this->actingAs($oleh)->post(route('jual.simpan'), ['item' => $item] + $tambahan + ['metode_bayar' => 'qris']);
     }
 
     // ------------------------------------------------------------ Tampil

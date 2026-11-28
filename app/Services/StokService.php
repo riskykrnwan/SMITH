@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Exceptions\AturanStokException;
 use App\Exceptions\StokKurangException;
+use App\Exceptions\UangKurangException;
 use App\Models\Barang;
 use App\Models\ItemNotaMasuk;
 use App\Models\ItemPenjualan;
@@ -38,16 +39,12 @@ class StokService
      *
      * @throws StokKurangException bila stok kurang dan $tetapCatat false (Keputusan 3)
      */
-    public function simpanPenjualan(Pengguna $oleh, array $baris, bool $tetapCatat = false): Penjualan
+    public function simpanPenjualan(Pengguna $oleh, array $baris, bool $tetapCatat = false, ?string $metode = null, ?int $uangDiterima = null): Penjualan
     {
         $baris = $this->gabungBaris($baris);
 
-        return DB::transaction(function () use ($oleh, $baris, $tetapCatat) {
+        return DB::transaction(function () use ($oleh, $baris, $tetapCatat, $metode, $uangDiterima) {
             $barang = $this->kunciBarang($oleh->toko_id, array_keys($baris));
-
-            if (! $tetapCatat) {
-                $this->pastikanStokCukup($barang, $baris);
-            }
 
             $denganHarga = [];
             foreach ($baris as $barangId => $jumlah) {
@@ -58,7 +55,14 @@ class StokService
                 ];
             }
 
-            return $this->catatPenjualan($oleh, $barang, $denganHarga);
+            // Pembayaran diperiksa terhadap total dari harga database, sebelum stok disentuh.
+            $bayar = $this->pembayaran($metode, $uangDiterima, $this->hitungTotal($denganHarga));
+
+            if (! $tetapCatat) {
+                $this->pastikanStokCukup($barang, $baris);
+            }
+
+            return $this->catatPenjualan($oleh, $barang, $denganHarga, null, $bayar);
         });
     }
 
@@ -247,9 +251,9 @@ class StokService
      *
      * @throws StokKurangException bila stok kurang dan $tetapCatat false (Keputusan 3 dan 12)
      */
-    public function selesaikanPesanan(Pesanan $pesanan, Pengguna $oleh, bool $tetapCatat = false): Penjualan
+    public function selesaikanPesanan(Pesanan $pesanan, Pengguna $oleh, bool $tetapCatat = false, ?string $metode = null, ?int $uangDiterima = null): Penjualan
     {
-        return DB::transaction(function () use ($pesanan, $oleh, $tetapCatat) {
+        return DB::transaction(function () use ($pesanan, $oleh, $tetapCatat, $metode, $uangDiterima) {
             $terkunci = Pesanan::withoutGlobalScope(TokoScope::class)
                 ->whereKey($pesanan->getKey())
                 ->lockForUpdate()
@@ -275,20 +279,20 @@ class StokService
                 $kebutuhan[$baris->barang_id] = Jumlah::tambah($kebutuhan[$baris->barang_id] ?? '0', $baris->jumlah);
             }
 
+            $denganHarga = $item->map(fn ($baris) => [
+                'barang_id' => $baris->barang_id,
+                'jumlah' => $baris->jumlah,
+                'harga_satuan' => $baris->harga_satuan,
+            ])->all();
+
+            // Dibayar saat diterima: metode ditanyakan di Tandai selesai (tahap 6).
+            $bayar = $this->pembayaran($metode, $uangDiterima, $this->hitungTotal($denganHarga));
+
             if (! $tetapCatat) {
                 $this->pastikanStokCukup($barang, $kebutuhan);
             }
 
-            $penjualan = $this->catatPenjualan(
-                $oleh,
-                $barang,
-                $item->map(fn ($baris) => [
-                    'barang_id' => $baris->barang_id,
-                    'jumlah' => $baris->jumlah,
-                    'harga_satuan' => $baris->harga_satuan,
-                ])->all(),
-                "Pesanan online {$terkunci->kode}",
-            );
+            $penjualan = $this->catatPenjualan($oleh, $barang, $denganHarga, "Pesanan online {$terkunci->kode}", $bayar);
 
             $terkunci->forceFill([
                 'status' => Pesanan::SELESAI,
@@ -303,7 +307,43 @@ class StokService
     /**
      * @param  array<int, array{barang_id:int, jumlah:string, harga_satuan:int}>  $baris
      */
-    private function catatPenjualan(Pengguna $oleh, Collection $barang, array $baris, ?string $keterangan = null): Penjualan
+    /**
+     * Metode bayar dan uang diterima yang disimpan (tahap 6). Tunai: uang diterima wajib dan tidak boleh kurang dari
+     * total; QRIS dan transfer: uang diterima = total. Tanpa metode (pemanggil lama, mis. seeder): keduanya null.
+     *
+     * @return array{metode_bayar: ?string, uang_diterima: ?int}
+     *
+     * @throws UangKurangException
+     */
+    private function pembayaran(?string $metode, ?int $uangDiterima, int $total): array
+    {
+        if ($metode === null) {
+            return ['metode_bayar' => null, 'uang_diterima' => null];
+        }
+
+        if (! array_key_exists($metode, Penjualan::METODE)) {
+            throw new AturanStokException('Pilih metode bayar: Tunai, QRIS, atau Transfer.');
+        }
+
+        if ($metode !== Penjualan::TUNAI) {
+            return ['metode_bayar' => $metode, 'uang_diterima' => $total];
+        }
+
+        if ($uangDiterima === null || $uangDiterima < $total) {
+            throw new UangKurangException($total, (int) $uangDiterima);
+        }
+
+        return ['metode_bayar' => $metode, 'uang_diterima' => $uangDiterima];
+    }
+
+    /** @param  array<int, array{jumlah: string|int, harga_satuan: int}>  $baris */
+    private function hitungTotal(array $baris): int
+    {
+        return array_sum(array_map(fn ($b) => Jumlah::rupiah(Jumlah::normal($b['jumlah']), (int) $b['harga_satuan']), $baris));
+    }
+
+    /** @param  array{metode_bayar: ?string, uang_diterima: ?int}  $bayar */
+    private function catatPenjualan(Pengguna $oleh, Collection $barang, array $baris, ?string $keterangan = null, array $bayar = ['metode_bayar' => null, 'uang_diterima' => null]): Penjualan
     {
         $penjualan = Penjualan::create([
             'toko_id' => $oleh->toko_id,
@@ -311,7 +351,7 @@ class StokService
             'waktu' => Carbon::now(),
             'total' => 0,
             'status' => Penjualan::TERSIMPAN,
-        ]);
+        ] + $bayar);
 
         $total = 0;
         foreach ($baris as $b) {

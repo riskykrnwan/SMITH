@@ -29,9 +29,9 @@
 <path d="M990.0 372.5 L1030.0 372.5 L1030.0 674.5 L1070.0 674.5" fill="none"/>
 <line x1="1000.0" y1="379.5" x2="1000.0" y2="365.5"/><line x1="1005.0" y1="379.5" x2="1005.0" y2="365.5"/>
 <line x1="1054.0" y1="674.5" x2="1070.0" y2="666.5"/><line x1="1054.0" y1="674.5" x2="1070.0" y2="674.5"/><line x1="1054.0" y1="674.5" x2="1070.0" y2="682.5"/>
-<path d="M495.0 551.0 L495.0 620.0" fill="none"/>
-<line x1="488.0" y1="561.0" x2="502.0" y2="561.0"/><line x1="488.0" y1="566.0" x2="502.0" y2="566.0"/>
-<line x1="495.0" y1="604.0" x2="503.0" y2="620.0"/><line x1="495.0" y1="604.0" x2="495.0" y2="620.0"/><line x1="495.0" y1="604.0" x2="487.0" y2="620.0"/>
+<path d="M495.0 593.0 L495.0 620.0" fill="none"/>
+<line x1="488.0" y1="597.0" x2="502.0" y2="597.0"/><line x1="488.0" y1="601.0" x2="502.0" y2="601.0"/>
+<line x1="495.0" y1="607.0" x2="503.0" y2="620.0"/><line x1="495.0" y1="607.0" x2="495.0" y2="620.0"/><line x1="495.0" y1="607.0" x2="487.0" y2="620.0"/>
 <path d="M700.0 372.5 L670.0 372.5 L670.0 704.5 L640.0 704.5" fill="none"/>
 <line x1="690.0" y1="365.5" x2="690.0" y2="379.5"/><line x1="685.0" y1="365.5" x2="685.0" y2="379.5"/>
 <line x1="656.0" y1="704.5" x2="640.0" y2="712.5"/><line x1="656.0" y1="704.5" x2="640.0" y2="704.5"/><line x1="656.0" y1="704.5" x2="640.0" y2="696.5"/>
@@ -179,7 +179,7 @@
 <text x="630" y="129" font-size="10.5" fill="#5C6760" text-anchor="end">varchar(60)</text>
 <rect x="351" y="135" width="288" height="21" fill="#F7F8F5"/>
 <text x="388" y="150" font-size="12.5" font-weight="600" fill="#18241C">timestamps</text>
-<rect x="350" y="330" width="290" height="221" rx="10" fill="#fff" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="350" y="330" width="290" height="263" rx="10" fill="#fff" stroke="#8C968F" stroke-width="1.2"/>
 <path d="M350 340 a10 10 0 0 1 10 -10 h270 a10 10 0 0 1 10 10 v22 h-290 z" fill="#23472F"/>
 <text x="362" y="351" font-size="14" font-weight="800" fill="#fff" letter-spacing=".3">penjualan</text>
 <rect x="358" y="366" width="22" height="13" rx="4" fill="#FDF1DC"/>
@@ -201,16 +201,21 @@
 <text x="388" y="461" font-size="12.5" font-weight="600" fill="#18241C">total</text>
 <text x="630" y="461" font-size="10.5" fill="#5C6760" text-anchor="end">unsigned bigint</text>
 <rect x="351" y="467" width="288" height="21" fill="#F7F8F5"/>
-<text x="388" y="482" font-size="12.5" font-weight="600" fill="#18241C">status</text>
-<text x="630" y="482" font-size="10.5" fill="#5C6760" text-anchor="end">enum</text>
-<text x="388" y="503" font-size="12.5" font-weight="600" fill="#18241C">dibatalkan_pada</text>
-<text x="630" y="503" font-size="10.5" fill="#5C6760" text-anchor="end">datetime null</text>
+<text x="388" y="482" font-size="12.5" font-weight="600" fill="#18241C">metode_bayar</text>
+<text x="630" y="482" font-size="10.5" fill="#5C6760" text-anchor="end">enum null</text>
+<text x="388" y="503" font-size="12.5" font-weight="600" fill="#18241C">uang_diterima</text>
+<text x="630" y="503" font-size="10.5" fill="#5C6760" text-anchor="end">unsigned bigint null</text>
 <rect x="351" y="509" width="288" height="21" fill="#F7F8F5"/>
-<rect x="358" y="513" width="22" height="13" rx="4" fill="#E7F0E8"/>
-<text x="369" y="523" font-size="8.5" font-weight="800" fill="#2F6B45" text-anchor="middle">FK</text>
-<text x="388" y="524" font-size="12.5" font-weight="600" fill="#18241C">dibatalkan_oleh</text>
-<text x="630" y="524" font-size="10.5" fill="#5C6760" text-anchor="end">bigint null</text>
-<text x="388" y="545" font-size="12.5" font-weight="600" fill="#18241C">timestamps</text>
+<text x="388" y="524" font-size="12.5" font-weight="600" fill="#18241C">status</text>
+<text x="630" y="524" font-size="10.5" fill="#5C6760" text-anchor="end">enum</text>
+<text x="388" y="545" font-size="12.5" font-weight="600" fill="#18241C">dibatalkan_pada</text>
+<text x="630" y="545" font-size="10.5" fill="#5C6760" text-anchor="end">datetime null</text>
+<rect x="351" y="551" width="288" height="21" fill="#F7F8F5"/>
+<rect x="358" y="555" width="22" height="13" rx="4" fill="#E7F0E8"/>
+<text x="369" y="565" font-size="8.5" font-weight="800" fill="#2F6B45" text-anchor="middle">FK</text>
+<text x="388" y="566" font-size="12.5" font-weight="600" fill="#18241C">dibatalkan_oleh</text>
+<text x="630" y="566" font-size="10.5" fill="#5C6760" text-anchor="end">bigint null</text>
+<text x="388" y="587" font-size="12.5" font-weight="600" fill="#18241C">timestamps</text>
 <rect x="350" y="620" width="290" height="158" rx="10" fill="#fff" stroke="#8C968F" stroke-width="1.2"/>
 <path d="M350 630 a10 10 0 0 1 10 -10 h270 a10 10 0 0 1 10 10 v22 h-290 z" fill="#23472F"/>
 <text x="362" y="641" font-size="14" font-weight="800" fill="#fff" letter-spacing=".3">item_penjualan</text>

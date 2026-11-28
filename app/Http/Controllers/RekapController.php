@@ -56,6 +56,7 @@ class RekapController extends Controller
                 ['ikon' => 'tray-arrow-down', 'label' => 'Barang masuk', 'nilai' => Rupiah::tampil($r['masuk']), 'catatan' => $r['nota'].' nota pemasok'],
                 ['ikon' => 'scales', 'label' => 'Selisih uang', 'nilai' => Rupiah::tampil($r['selisih']), 'catatan' => self::CATATAN_SELISIH],
             ],
+            'perMetode' => $rekap->perMetode(),
             'laku' => $rekap->palingSeringDibeli()->map(fn (array $l) => [
                 'nama' => $l['barang']->nama,
                 'gambar' => GambarBarang::url($l['barang']),

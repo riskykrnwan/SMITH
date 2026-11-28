@@ -50,6 +50,14 @@ class Pengguna extends Authenticatable
         return $this->status === 'aktif';
     }
 
+    /** Nama pendek tanpa akhiran toko: "kasir1" dari "kasir1.berkah-jaya" (Keputusan 1). */
+    public function namaPendek(): string
+    {
+        $akhiran = '.'.$this->toko?->slug;
+
+        return str_ends_with($this->nama_pengguna, $akhiran) ? substr($this->nama_pengguna, 0, -strlen($akhiran)) : $this->nama_pengguna;
+    }
+
     /** Halaman pertama setelah masuk: pemilik ke Beranda, pekerja ke Catat jual. */
     public function halamanAwal(): string
     {

@@ -12,6 +12,7 @@ use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\RekapController;
 use App\Http\Controllers\StokController;
+use App\Http\Controllers\StrukController;
 use App\Http\Controllers\TokoPublikController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -66,6 +67,8 @@ Route::middleware(['auth', 'auth.session', 'aktif'])->group(function () {
     Route::post('/jual', [JualController::class, 'simpan'])->name('jual.simpan');
     Route::post('/penjualan/{penjualan}/batal', [JualController::class, 'batal'])
         ->whereNumber('penjualan')->name('penjualan.batal');
+    Route::get('/penjualan/{penjualan}/struk', [StrukController::class, 'show'])
+        ->whereNumber('penjualan')->name('penjualan.struk');
     Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/cek', [PesananController::class, 'cek'])->name('pesanan.cek');
     Route::get('/pesanan/{pesanan}', [PesananController::class, 'show'])->whereNumber('pesanan')->name('pesanan.show');

@@ -122,6 +122,8 @@ Table penjualan {
   dicatat_oleh bigint
   waktu datetime
   total bigint [note: 'unsigned']
+  metode_bayar varchar(10) [null, note: 'tunai, qris, atau transfer (tahap 6). Null = penjualan lama, Belum tercatat']
+  uang_diterima bigint [null, note: 'unsigned. Tunai: uang dari pembeli; QRIS dan transfer: sama dengan total. Kembalian = uang_diterima - total, tidak disimpan']
   status varchar(20) [note: 'tersimpan (bawaan) atau dibatalkan']
   dibatalkan_pada datetime [null]
   dibatalkan_oleh bigint [null]

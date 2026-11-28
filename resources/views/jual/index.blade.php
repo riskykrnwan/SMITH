@@ -18,7 +18,10 @@
                     <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
                     <input type="search" class="s-cari-barang__isian" placeholder="Cari barang atau scan barcode"
                         aria-label="Cari barang atau scan barcode" autocomplete="off" enterkeyhint="search" data-s-jual-cari>
-                    <i class="ph ph-barcode s-cari-barang__barcode" aria-hidden="true"></i>
+                    <button type="button" class="s-cari-barang__kamera" data-bs-toggle="modal" data-bs-target="#dialog-kamera"
+                        aria-label="Scan barcode dengan kamera" title="Scan barcode dengan kamera">
+                        <i class="ph ph-camera" aria-hidden="true"></i>
+                    </button>
                 </label>
 
                 @if ($kategori->count() > 1)
@@ -64,6 +67,29 @@
         </div>
     </div>
 
+    {{-- Tahap 6: "Simpan penjualan" membuka dialog Bayar (jual.js); isiannya ikut form "pesanan". --}}
+    <x-dialog-bayar form="pesanan" tombol="Simpan penjualan" :buka="$bayarBuka && ! $stokKurang" />
+
+    {{-- Tahap 6: kamera sebagai pemindai barcode (kamera-barcode.js). --}}
+    <x-modal id="dialog-kamera" judul="Scan barcode" class="s-kamera">
+        <div class="s-kamera__layar">
+            <video class="s-kamera__video" muted playsinline autoplay width="640" height="480" data-s-kamera-video></video>
+            <span class="s-kamera__bingkai" aria-hidden="true"></span>
+        </div>
+        <div class="s-kamera__galat" role="alert" hidden data-s-kamera-galat>
+            <i class="ph-duotone ph-camera-slash" aria-hidden="true"></i>
+            <p data-s-kamera-galat-teks></p>
+        </div>
+        <p class="s-kamera__status" aria-live="polite" data-s-kamera-status>Arahkan kamera ke barcode barang.</p>
+        <label class="s-centang s-kamera__bip">
+            <input type="checkbox" data-s-kamera-bip checked>
+            <span>Bunyi bip saat barang terbaca</span>
+        </label>
+        <x-slot:aksi>
+            <x-button varian="primary" penuh data-bs-dismiss="modal">Selesai</x-button>
+        </x-slot:aksi>
+    </x-modal>
+
     {{-- Keputusan 3: stok kurang boleh dijual setelah dikonfirmasi. --}}
     @if ($stokKurang)
         <x-modal id="dialog-stok-kurang" judul="Tetap catat?" buka>
@@ -80,9 +106,13 @@
 
     @if ($disimpan)
         <x-modal id="dialog-simpan" judul="Penjualan disimpan" centang buka data-s-jual-disimpan>
-            {{ $ringkasDisimpan }}. Stok sudah dikurangi.
+            <p>{{ $ringkasDisimpan }}. Stok sudah dikurangi.</p>
+            @if ($bayarDisimpan)
+                <p class="s-jual__bayar" data-s-jual-bayar>{{ $bayarDisimpan }}</p>
+            @endif
             <x-slot:aksi>
                 <x-button varian="primary" penuh data-bs-dismiss="modal">Catat penjualan baru</x-button>
+                <x-button varian="secondary" penuh ikon="printer" :href="route('penjualan.struk', $disimpan)" class="s-jual__struk">Cetak struk</x-button>
                 @can('batalkan', $disimpan)
                     <form method="POST" action="{{ route('penjualan.batal', $disimpan) }}">
                         @csrf

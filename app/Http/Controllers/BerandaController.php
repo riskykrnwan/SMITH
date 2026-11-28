@@ -52,6 +52,7 @@ class BerandaController extends Controller
                 'perlu' => $this->statPerlu($perlu),
             ],
             'grafik' => $grafik,
+            'perMetode' => $dasbor->penjualanPerMetode(),
             'menipis' => $dasbor->barangPerluDipesan()->take(BerandaService::JUMLAH_MENIPIS)->map(function ($b) {
                 $batasJual = $b->batasPesanJual();
                 $persen = Jumlah::banding($batasJual, '0') > 0

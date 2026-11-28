@@ -177,6 +177,8 @@ Satu transaksi Catat jual (kepala).
 | `dicatat_oleh` | bigint | FK | pengguna.id |
 | `waktu` | datetime |  |  |
 | `total` | unsigned bigint |  |  |
+| `metode_bayar` | enum null |  | tunai, qris, atau transfer, dari dialog Bayar di Catat jual dan Tandai selesai di Pesanan online. Null = penjualan sebelum tahap 6 ("Belum tercatat", tampil "–"). Ditambahkan tahap 6 |
+| `uang_diterima` | unsigned bigint null |  | Tunai: uang dari pembeli, harus >= total (diperiksa server terhadap total dari database). QRIS dan transfer: sama dengan total. Kembalian = uang_diterima − total, tidak disimpan. Ditambahkan tahap 6 |
 | `status` | enum |  | tersimpan (bawaan) atau dibatalkan |
 | `dibatalkan_pada` | datetime null |  |  |
 | `dibatalkan_oleh` | bigint null | FK | pengguna.id |
@@ -390,6 +392,8 @@ erDiagram
     bigint dicatat_oleh FK
     datetime waktu
     ubigint total
+    enum metode_bayar
+    ubigint uang_diterima
     enum status
     datetime dibatalkan_pada
     bigint dibatalkan_oleh FK
@@ -481,7 +485,7 @@ Semua alur berjalan dalam satu `DB::transaction`. Baris `barang` dikunci (`lockF
 **Simpan penjualan** (Catat jual)
 1. Buat `penjualan` (status `tersimpan`, `dicatat_oleh` = pengguna yang masuk, `waktu` = sekarang).
 2. Untuk tiap barang di pesanan: buat `item_penjualan` dengan `harga_satuan` = `barang.harga_jual` saat itu; kurangi `barang.stok_jual` sebesar `jumlah`; tulis `riwayat_stok` (`jenis` = `terjual`, `perubahan` = −jumlah, `sisa_setelah`, sumber = item itu).
-3. Isi `penjualan.total`. Dialog "Penjualan disimpan" tampil.
+3. Isi `penjualan.total`, `metode_bayar`, dan `uang_diterima` (tahap 6). Tunai ditolak bila `uang_diterima` < total yang dihitung dari harga database; QRIS dan transfer: `uang_diterima` = total. Dialog "Penjualan disimpan" tampil dengan metode dan kembalian.
 
 **Batalkan penjualan** ("Batalkan penjualan ini")
 1. Ubah `penjualan.status` jadi `dibatalkan`, isi `dibatalkan_pada` dan `dibatalkan_oleh`. Baris tidak dihapus. Hanya boleh sekali.
@@ -518,6 +522,8 @@ Semua alur berjalan dalam satu `DB::transaction`. Baris `barang` dikunci (`lockF
 - **Perlu dipesan** = barang dengan status `Menipis` atau `Habis`. Lencana menu "Sisa stok" dan kartu "Perlu dipesan" memakai hitungan ini.
 - **Pesan ke pemasok**: barang yang perlu dipesan, dikelompokkan menurut `pemasok_id`. Barang tanpa pemasok masuk kelompok "Tanpa pemasok".
 - **Penjualan hari ini** = jumlah `penjualan.total` berstatus `tersimpan` pada hari itu. **Barang masuk** = jumlah `nota_masuk.total` hari itu. **Selisih uang** = penjualan − barang masuk (bukan laba; teks "belum dikurangi sewa, listrik, gaji" wajib tampil).
+- **Rincian per metode bayar** (Beranda, Rekap harian, tahap 6) = jumlah `penjualan.total` dan banyak transaksi berstatus `tersimpan` pada hari itu, dikelompokkan menurut `metode_bayar` (Tunai, QRIS, Transfer; null = "Belum tercatat"). Jumlah semua kelompok = Penjualan hari itu.
+- **Kembalian** = `uang_diterima` − `total` (hanya tunai; tidak disimpan).
 - **Grafik 7 hari** = penjualan `tersimpan` dikelompokkan per tanggal, tujuh hari terakhir.
 - **Paling sering dibeli** = jumlah penjualan `tersimpan` yang memuat barang itu, hari terpilih.
 - **Riwayat satu barang** = `riwayat_stok` barang itu, terbaru dulu, dengan nama pengguna dari `pengguna_id`.

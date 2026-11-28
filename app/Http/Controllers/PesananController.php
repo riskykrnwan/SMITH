@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Exceptions\AturanStokException;
 use App\Exceptions\StokKurangException;
+use App\Exceptions\UangKurangException;
 use App\Http\Requests\BatalkanPesananRequest;
+use App\Http\Requests\SelesaikanPesananRequest;
 use App\Http\Requests\UbahStatusPesananRequest;
 use App\Models\Barang;
 use App\Models\Pesanan;
@@ -56,15 +58,17 @@ class PesananController extends Controller
         return $this->ubah($pesanan, fn () => $layanan->tandaiSiap($pesanan, $request->user()), "Pesanan {$pesanan->kode} siap diambil atau diantar.");
     }
 
-    public function selesai(UbahStatusPesananRequest $request, Pesanan $pesanan, PesananService $layanan): RedirectResponse
+    public function selesai(SelesaikanPesananRequest $request, Pesanan $pesanan, PesananService $layanan): RedirectResponse
     {
         Gate::authorize('ubahStatus', $pesanan);
 
         try {
-            $layanan->selesaikan($pesanan, $request->user(), $request->boolean('tetap_catat'));
+            $layanan->selesaikan($pesanan, $request->user(), $request->boolean('tetap_catat'), $request->metodeBayar(), $request->uangDiterima());
         } catch (StokKurangException $e) {
-            // Keputusan 3: sama dengan Catat jual, boleh dicatat setelah pengguna menjawab "Tetap catat?".
-            return redirect()->route('pesanan.show', $pesanan)->with('stok_kurang', $e->kekurangan);
+            // Keputusan 3: sama dengan Catat jual, boleh dicatat setelah pengguna menjawab "Tetap catat?". Isian Bayar ikut.
+            return redirect()->route('pesanan.show', $pesanan)->withInput()->with('stok_kurang', $e->kekurangan);
+        } catch (UangKurangException $e) {
+            return redirect()->route('pesanan.show', $pesanan)->withInput()->withErrors(['uang_diterima' => $e->getMessage()]);
         } catch (AturanStokException $e) {
             return redirect()->route('pesanan.show', $pesanan)->with('pesanan_galat', $e->getMessage());
         }
@@ -148,6 +152,8 @@ class PesananController extends Controller
             'tokoAktif' => (bool) $toko->terima_pesanan_online,
             'terbaru' => (int) Pesanan::where('status', Pesanan::BARU)->max('id'),
             'stokKurang' => $this->stokKurang($request, $terpilih),
+            // Galat isian Bayar (Tandai selesai): dialog Bayar dibuka lagi dengan pesannya.
+            'bayarBuka' => $request->session()->get('errors')?->hasAny(['metode_bayar', 'uang_diterima']) ?? false,
         ];
     }
 
@@ -184,7 +190,9 @@ class PesananController extends Controller
             'bisaBatal' => in_array($p->status, self::STATUS_BERJALAN, true),
             'wa' => TampilanPesanan::tautanWa($p, $pengguna->toko),
             'penjualan' => $p->penjualan ? [
-                'teks' => 'Dicatat sebagai penjualan '.TampilanPesanan::waktu($p->penjualan->waktu).' oleh '.($p->penjualan->pencatat?->nama ?? '-').'.',
+                'teks' => 'Dicatat sebagai penjualan '.TampilanPesanan::waktu($p->penjualan->waktu).' oleh '.($p->penjualan->pencatat?->nama ?? '-').'.'
+                    .(JualController::teksBayar($p->penjualan) ? ' '.JualController::teksBayar($p->penjualan) : ''),
+                'struk' => route('penjualan.struk', $p->penjualan),
                 // Rekap hanya untuk pemilik; pekerja melihat keterangannya saja.
                 'url' => $pengguna->adalahPemilik() ? route('rekap', ['tanggal' => $p->penjualan->waktu->toDateString()]) : null,
             ] : null,

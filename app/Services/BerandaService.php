@@ -72,6 +72,36 @@ class BerandaService
         return ['total' => $hari['total'], 'transaksi' => $hari['transaksi']];
     }
 
+    /**
+     * Rincian penjualan tersimpan "hari ini" per metode bayar (tahap 6): Tunai, QRIS, Transfer selalu ada; "Belum
+     * tercatat" (metode null, penjualan sebelum tahap 6) hanya bila ada. Jumlah semua baris = penjualanHari().
+     *
+     * @return array<int, array{kunci: string, label: string, total: int, transaksi: int}>
+     */
+    public function penjualanPerMetode(): array
+    {
+        $per = Penjualan::query()
+            ->where('penjualan.toko_id', $this->tokoId)
+            ->where('status', Penjualan::TERSIMPAN)
+            ->where('waktu', '>=', $this->hariIni)
+            ->where('waktu', '<', $this->besok)
+            ->selectRaw('metode_bayar, SUM(total) as jumlah, COUNT(*) as transaksi')
+            ->groupBy('metode_bayar')
+            ->get()
+            ->keyBy(fn ($b) => $b->metode_bayar ?? 'belum');
+
+        $baris = [];
+        foreach (Penjualan::METODE + ['belum' => 'Belum tercatat'] as $kunci => $label) {
+            $b = $per->get($kunci);
+            if ($kunci === 'belum' && $b === null) {
+                continue;
+            }
+            $baris[] = ['kunci' => $kunci, 'label' => $label, 'total' => (int) ($b->jumlah ?? 0), 'transaksi' => (int) ($b->transaksi ?? 0)];
+        }
+
+        return $baris;
+    }
+
     /** @return array{hari_ini: int, kemarin: int, persen: int|null} persen dibulatkan ke arah 0; null bila kemarin 0 */
     public function penjualanHariIni(): array
     {

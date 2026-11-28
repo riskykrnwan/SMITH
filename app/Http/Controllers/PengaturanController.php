@@ -235,9 +235,7 @@ class PengaturanController extends Controller
     /** "kasir1" dari "kasir1.berkah-jaya". */
     public static function namaPendek(Pengguna $p): string
     {
-        $slug = '.'.$p->toko?->slug;
-
-        return str_ends_with($p->nama_pengguna, $slug) ? substr($p->nama_pengguna, 0, -strlen($slug)) : $p->nama_pengguna;
+        return $p->namaPendek();
     }
 
     private static function jam(?string $jam): string

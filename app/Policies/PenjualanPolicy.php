@@ -10,6 +10,15 @@ use Illuminate\Support\Carbon;
 class PenjualanPolicy
 {
     /**
+     * Struk (tahap 6): pemilik dan pekerja boleh melihat dan mencetak struk penjualan toko mereka, termasuk yang
+     * dibatalkan (bertanda DIBATALKAN). Penjualan toko lain 404 supaya keberadaannya tidak bocor.
+     */
+    public function lihat(Pengguna $pengguna, Penjualan $penjualan): Response
+    {
+        return (int) $pengguna->toko_id === (int) $penjualan->toko_id ? Response::allow() : Response::denyAsNotFound();
+    }
+
+    /**
      * Keputusan 5: pemilik boleh membatalkan penjualan mana pun kapan saja. Pekerja hanya
      * penjualan yang ia catat sendiri, dan hanya pada hari yang sama (WIB, Keputusan 16).
      */
