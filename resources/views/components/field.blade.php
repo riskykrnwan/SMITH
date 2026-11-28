@@ -10,6 +10,7 @@
         <x-field label="Pesan ulang kalau sisa" name="batas_pesan" value="3" akhiran="dus" />
     akhiran: satuan di sisi kanan kolom (teks biasa, ikut dibaca lewat aria-describedby).
     sandi: kolom kata sandi dengan tombol "Tampilkan"/"Sembunyikan" di dalam kolom (komponen.js). Nilai lama tidak diisi.
+    opsional: tanda "(opsional)" di label; isi teks untuk menggantinya, mis. opsional="(boleh kosong)".
     aksi-label (slot): tautan atau tombol di kanan label, mis. "Lupa kata sandi?".
         <x-field label="Kata sandi" name="kata_sandi" sandi autocomplete="current-password">
             <x-slot:aksi-label><button type="button" class="s-field__aksi">Lupa kata sandi?</button></x-slot:aksi-label>
@@ -56,12 +57,12 @@
 <div {{ $attributes->only('class')->class('s-field') }}>
     @if ($aksiLabel && $aksiLabel->isNotEmpty())
         <div class="s-field__kepala">
-            <label for="{{ $id }}" class="s-field__label">{{ $label }}@if ($opsional) <span class="s-field__opsional">(opsional)</span>@endif</label>
+            <label for="{{ $id }}" class="s-field__label">{{ $label }}@if ($opsional) <span class="s-field__opsional">{{ is_string($opsional) ? $opsional : '(opsional)' }}</span>@endif</label>
             {{ $aksiLabel }}
         </div>
     @else
         <label for="{{ $id }}" class="s-field__label">
-            {{ $label }}@if ($opsional) <span class="s-field__opsional">(opsional)</span>@endif
+            {{ $label }}@if ($opsional) <span class="s-field__opsional">{{ is_string($opsional) ? $opsional : '(opsional)' }}</span>@endif
         </label>
     @endif
 

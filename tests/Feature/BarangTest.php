@@ -460,4 +460,17 @@ class BarangTest extends TestCase
         $this->actingAs($this->toko['pemilik'])->delete(route('barang.destroy', $barang))->assertRedirect(route('barang.index'));
         $this->assertSoftDeleted($barang);
     }
+
+    public function test_tampil_di_toko_online_bawaan_mati_dan_bisa_dinyalakan_lalu_dimatikan(): void
+    {
+        $this->simpan($this->isian());
+        $this->assertFalse($this->barangBaru()->tampil_online);
+
+        $barang = $this->barangBaru();
+        $this->actingAs($this->toko['pemilik'])->put(route('barang.update', $barang), $this->isian(['tampil_online' => '1']));
+        $this->assertTrue($barang->fresh()->tampil_online);
+
+        $this->actingAs($this->toko['pemilik'])->put(route('barang.update', $barang), $this->isian(['tampil_online' => '0']));
+        $this->assertFalse($barang->fresh()->tampil_online);
+    }
 }

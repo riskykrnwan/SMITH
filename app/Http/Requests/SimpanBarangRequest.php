@@ -68,6 +68,7 @@ class SimpanBarangRequest extends FormRequest
                 ? str_replace(['.', ' '], '', preg_replace('/^\s*rp/i', '', $this->input('harga_jual')))
                 : $this->input('harga_jual'),
             'tampil_di_kasir' => $this->boolean('tampil_di_kasir'),
+            'tampil_online' => $this->boolean('tampil_online'),
         ];
 
         // Satuan jual terkunci: nilai dari peramban diabaikan, yang dipakai satuan jual barang itu.
@@ -97,6 +98,7 @@ class SimpanBarangRequest extends FormRequest
             'harga_jual' => ['required', 'regex:/^\d{1,12}$/'],
             'batas_pesan' => ['required', 'decimal:0,3', 'gte:0', 'max:999999'],
             'tampil_di_kasir' => ['boolean'],
+            'tampil_online' => ['boolean'],
         ];
     }
 
@@ -189,6 +191,7 @@ class SimpanBarangRequest extends FormRequest
             'harga_jual' => (int) $v['harga_jual'],
             'batas_pesan' => Jumlah::normal($v['batas_pesan']),
             'tampil_di_kasir' => (bool) ($v['tampil_di_kasir'] ?? false),
+            'tampil_online' => (bool) ($v['tampil_online'] ?? false),
         ];
     }
 }

@@ -73,6 +73,12 @@ return Application::configure(basePath: dirname(__DIR__))
                     ->withErrors(['umum' => 'Halaman sudah terlalu lama terbuka. Silakan coba lagi.']);
             }
 
+            // Halaman toko publik: pelanggan kembali ke katalog toko itu dengan pesan (keranjang ikut sesi yang habis).
+            if (Str::startsWith((string) $rute, 'toko.') && $request->route('toko')) {
+                return redirect()->route('toko.katalog', $request->route('toko'))
+                    ->with('toko_kabar', 'Halaman sudah terlalu lama terbuka. Silakan pilih barang lagi.');
+            }
+
             // Masih masuk, atau tamu yang memang belum pernah masuk di perangkat ini: halaman 419 biasa.
             if (! PenandaSesi::sesiBerakhir($request)) {
                 return null;

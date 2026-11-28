@@ -1,0 +1,464 @@
+// Pesanan online (layar/pesanan-online.md). Nilai dari sumber-canvas/baru/s_pesanan.py dan base.py.
+// Laptop: daftar 340px + kartu detail. Tablet: daftar 300px. HP: /pesanan hanya daftar, /pesanan/{id} hanya detail
+// dengan kepala layar anak dan bilah bawah.
+
+.s-pesanan {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  // Kepala layar biasa memberi jarak lewat gap wadah.
+  .s-kepala-halaman {
+    margin-bottom: 0;
+  }
+
+  &__kepala-detail {
+    display: none;
+  }
+
+  &__segmen {
+    align-self: flex-start;
+  }
+
+  &__galat {
+    margin: 0;
+  }
+
+  &__isi {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  &__daftar {
+    display: flex;
+    flex: 0 0 340px;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+
+    @include media-breakpoint-down(lg) {
+      flex-basis: 300px;
+    }
+  }
+
+  &__kartu-daftar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__kosong {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+
+    p {
+      margin: 0;
+      color: $teks-sekunder;
+    }
+
+    .s-btn {
+      margin-top: 10px;
+    }
+  }
+
+  // Catatan alamat halaman toko di bawah daftar (latar halaman, tanpa kotak).
+  &__tautan.s-info {
+    padding: 4px 16px;
+    background: transparent;
+  }
+
+  &__alamat {
+    color: $teks;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  &__tautan-hp {
+    display: none;
+  }
+
+  // Kabar "Ada pesanan baru" (pesanan.js): bentuk toast, bisa diketuk.
+  &__kabar-baru {
+    padding: 12px 18px;
+    border: 0;
+    cursor: pointer;
+    @include s-tekan;
+
+    &:hover {
+      background: $hijau;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $kuning;
+      outline-offset: 2px;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Kartu daftar
+.s-pesanan-kartu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid $garis-halus;
+  border-radius: $radius-kartu-barang;
+  background: $kartu;
+  color: $teks;
+  text-decoration: none;
+  @include s-tekan(.99);
+
+  &:hover {
+    border-color: $tepi-netral;
+    background: $hijau-pucat;
+    color: $teks;
+  }
+
+  // Terpilih: tepi hijau 2px (padding dikurangi 1px supaya isi tidak bergeser).
+  &.is-terpilih {
+    padding: 15px;
+    border: 2px solid $hijau;
+    background: $hijau-pucat;
+  }
+
+  &__atas {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__nama {
+    flex: 1;
+    min-width: 0;
+    font-weight: 700;
+  }
+
+  &__kode {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: $teks-sekunder;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__bawah {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__cara.s-badge {
+    gap: 6px;
+    font-weight: 600;
+
+    i {
+      font-size: 16px;
+    }
+  }
+
+  &__barang {
+    flex: 1;
+    color: $teks-sekunder;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  &__total {
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// ---------------------------------------------------------------- Kartu detail
+.s-pesanan-detail {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 24px;
+
+  &__kepala {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    > div {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  &__waktu {
+    margin: 0;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
+  &__nama {
+    margin: 2px 0 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  &__barang {
+    padding-top: 18px;
+    border-top: 1px solid $garis-sangat-halus;
+  }
+
+  &__subjudul {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  &__total {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid $garis-halus;
+
+    span {
+      flex: 1;
+      font-weight: 600;
+    }
+
+    b {
+      font-size: 24px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__tautan {
+    color: $hijau;
+    font-weight: 700;
+  }
+}
+
+// Bilah langkah Baru, Diproses, Siap, Selesai.
+.s-langkah {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  &__bilah {
+    height: 6px;
+    border-radius: $radius-pil;
+    background: $garis-halus;
+  }
+
+  &__label {
+    color: $teks-sekunder;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  &__item.is-aktif &__bilah {
+    background: $hijau;
+  }
+
+  &__item[aria-current='step'] &__label {
+    color: $hijau-tua;
+    font-weight: 700;
+  }
+}
+
+// Kisi info: Pelanggan, Nomor HP, Cara terima, Catatan pelanggan.
+.s-pesanan-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 0;
+
+  > div {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: start;
+    column-gap: 12px;
+  }
+
+  i {
+    grid-row: span 2;
+    color: $hijau;
+    font-size: 20px;
+  }
+
+  dt {
+    color: $teks-sekunder;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+}
+
+.s-pesanan-barang {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+
+    & + li {
+      border-top: 1px solid $garis-sangat-halus;
+    }
+
+    .s-ubin-barang img {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  &__teks {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+
+    span {
+      color: $teks-sekunder;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__subtotal {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.s-pesanan-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  &__utama {
+    display: flex;
+    flex: 1 1 200px;
+  }
+
+  &__lain {
+    display: flex;
+    gap: 10px;
+  }
+}
+
+.s-pesanan-batal {
+  margin-top: 12px;
+  text-align: left;
+}
+
+// ---------------------------------------------------------------- HP
+@include media-breakpoint-down(md) {
+  .s-pesanan {
+    gap: 16px;
+
+    &__isi {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    &__daftar {
+      flex-basis: auto;
+    }
+
+    &__segmen {
+      align-self: stretch;
+    }
+
+    &__tautan-hp {
+      display: inline;
+    }
+
+    &__tautan-lebar {
+      display: none;
+    }
+
+    // /pesanan di HP: hanya daftar, tanpa kartu terpilih (PesananHP.png).
+    &:not(.s-pesanan--detail) .s-pesanan-detail {
+      display: none;
+    }
+
+    &:not(.s-pesanan--detail) .s-pesanan-kartu.is-terpilih {
+      padding: 16px;
+      border: 1px solid $garis-halus;
+      background: $kartu;
+    }
+
+    // /pesanan/{id} di HP: kepala layar anak, detail satu kolom, tombol di bilah bawah.
+    &--detail {
+      padding-bottom: 132px;
+
+      .s-pesanan__kepala,
+      .s-pesanan__segmen,
+      .s-pesanan__daftar {
+        display: none;
+      }
+
+      .s-pesanan__kepala-detail {
+        display: flex;
+      }
+    }
+  }
+
+  .s-pesanan-detail {
+    flex-basis: auto;
+    padding: 24px 24px 24px;
+  }
+
+  .s-pesanan-info {
+    grid-template-columns: 1fr;
+  }
+
+  .s-pesanan--detail .s-pesanan-aksi {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1020;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid $garis-halus;
+    background: $kartu;
+
+    .s-pesanan-aksi__utama {
+      flex-basis: auto;
+    }
+
+    .s-pesanan-aksi__lain .s-btn {
+      flex: 1;
+    }
+  }
+}

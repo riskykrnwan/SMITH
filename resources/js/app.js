@@ -40,4 +40,8 @@ import './rekap';
 // Masuk (hitung mundur keadaan terkunci) dan lembar "Sesi berakhir".
 import './autentikasi';
 
+// Pesanan online (salin tautan toko, pemeriksaan pesanan baru) dan halaman toko publik.
+import './pesanan';
+import './toko';
+
 window.bootstrap = bootstrap;

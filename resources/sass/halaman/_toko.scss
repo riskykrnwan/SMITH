@@ -1,0 +1,613 @@
+// Halaman toko publik untuk pelanggan (layar/toko-online.md). Nilai dari sumber-canvas/baru/s_toko.py dan base.py.
+// HP adalah tampilan utama. Laptop (>= 1180px): katalog + panel "Pesanan Anda" 340px, isi maks 1120px.
+
+.s-badan-toko {
+  min-height: 100vh;
+  background: $latar-halaman;
+}
+
+// ---------------------------------------------------------------- Kepala
+.s-toko-kepala {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: $kartu;
+
+  @include media-breakpoint-up(md) {
+    padding: 16px 40px;
+  }
+
+  &__ubin {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: $radius-ubin;
+    background: $ok-latar;
+    color: $hijau;
+    font-size: 24px;
+  }
+
+  &__teks {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__nama {
+    color: $teks;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      color: $hijau-tua;
+    }
+  }
+
+  &__jam {
+    color: $teks-sekunder;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__lokasi {
+    @include media-breakpoint-down(md) {
+      display: none;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Isi
+.s-toko {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 16px 28px;
+
+  // Halaman satu kolom (data pemesan, status, cek): selebar HP di tengah layar lebar.
+  &--sempit {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+
+    @include media-breakpoint-up(md) {
+      padding-top: 32px;
+    }
+  }
+
+  &--status {
+    padding-top: 28px;
+  }
+
+  &__kepala {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__judul {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+
+    @include media-breakpoint-up(lg) {
+      font-size: 26px;
+    }
+
+    &--sedang {
+      font-size: 24px;
+    }
+  }
+
+  &__sub {
+    margin: 0;
+    color: $teks-sekunder;
+  }
+
+  &__catatan {
+    margin: 8px 0 0;
+    color: $teks-sekunder;
+    font-size: 14px;
+    text-align: center;
+
+    a {
+      display: inline-block;
+      color: $hijau;
+      font-weight: 700;
+    }
+
+    &--kiri {
+      margin: 0;
+      text-align: left;
+    }
+  }
+
+  &__kosong-cari {
+    margin: 0;
+    color: $teks-sekunder;
+    text-align: center;
+  }
+
+  &__lanjut.s-btn {
+    height: 52px;
+    border-radius: $radius-tombol-besar;
+  }
+
+  .s-kembali {
+    margin-bottom: -4px;
+  }
+}
+
+// ---------------------------------------------------------------- Katalog
+.s-toko-katalog {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  // Ruang untuk bilah bawah HP.
+  padding-bottom: 76px;
+
+  &__isi {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  @include media-breakpoint-up(lg) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 40px;
+
+    &__isi {
+      gap: 18px;
+    }
+  }
+}
+
+.s-toko--katalog {
+  @include media-breakpoint-up(lg) {
+    padding: 32px 0 48px;
+  }
+}
+
+.s-toko-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
+}
+
+.s-toko-barang {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid $garis-halus;
+  border-radius: $radius-kartu-barang;
+  background: $kartu;
+
+  &.is-dipilih {
+    padding: 13px;
+    border: 2px solid $hijau;
+    background: $hijau-pucat;
+  }
+
+  &__ubin.s-ubin-barang {
+    width: 52px;
+    height: 52px;
+
+    img {
+      width: 30px;
+      height: 30px;
+    }
+  }
+
+  &__nama {
+    margin-top: 6px;
+    font-weight: 700;
+  }
+
+  &__harga {
+    font-variant-numeric: tabular-nums;
+
+    b {
+      font-weight: 700;
+    }
+
+    span {
+      color: $teks-sekunder;
+    }
+  }
+
+  &__aksi {
+    display: flex;
+    margin-top: auto;
+    padding-top: 4px;
+
+    .s-stepper {
+      align-self: flex-start;
+    }
+  }
+
+  &__tambah {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 38px;
+    min-height: $target-sentuh;
+    margin: -3px 0;
+    padding: 0 12px;
+    border: 1px solid $tepi-netral;
+    border-radius: $radius-tombol;
+    background: $kartu;
+    color: $hijau;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    @include s-tekan;
+
+    &:hover {
+      border-color: $hijau;
+      background: $hijau-pucat;
+    }
+
+    &:disabled {
+      color: $teks-sekunder;
+      cursor: not-allowed;
+      opacity: .6;
+    }
+  }
+}
+
+// Panel "Pesanan Anda" (laptop).
+.s-toko-panel {
+  display: none;
+
+  @include media-breakpoint-up(lg) {
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex: 0 0 340px;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__kosong {
+    margin: 0;
+    padding: 10px 0;
+    border-top: 1px solid $garis-sangat-halus;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
+  &__daftar {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid $garis-sangat-halus;
+
+      .s-ubin-barang {
+        width: 40px;
+        height: 40px;
+
+        img {
+          width: 22px;
+          height: 22px;
+        }
+      }
+
+      > b {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+  }
+
+  &__teks {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+
+    b {
+      font-weight: 700;
+    }
+
+    span {
+      color: $teks-sekunder;
+      font-size: 14px;
+    }
+  }
+
+  &__total {
+    display: flex;
+    align-items: baseline;
+    padding-top: 12px;
+    border-top: 1px solid $garis-halus;
+
+    span {
+      flex: 1;
+      font-weight: 600;
+    }
+
+    b {
+      font-size: 26px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+// Bilah bawah (HP dan tablet).
+.s-toko-bilah {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1020;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid $garis-halus;
+  background: $kartu;
+
+  @include media-breakpoint-up(lg) {
+    display: none;
+  }
+
+  &__ringkas {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  &__jumlah {
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
+  &__total {
+    font-size: 20px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__tombol {
+    flex: 1.4;
+  }
+}
+
+// ---------------------------------------------------------------- Data pemesan
+.s-toko-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .s-segmen {
+    background: $latar-halaman;
+  }
+}
+
+.s-toko-ringkas {
+  &__judul {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .s-info {
+    margin: 8px 0;
+  }
+
+  &__daftar {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      gap: 12px;
+      padding: 8px 0;
+
+      span {
+        flex: 1;
+      }
+
+      b {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+  }
+
+  &__total {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid $garis-halus;
+
+    span {
+      flex: 1;
+      font-weight: 600;
+    }
+
+    b {
+      font-size: 22px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+.s-toko-privasi.s-info {
+  background: transparent;
+}
+
+// Jebakan robot: di luar layar, tidak bisa difokus, tidak dibacakan.
+.s-jebakan {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+// ---------------------------------------------------------------- Status
+.s-toko-terkirim {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+
+  &__ikon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: $ok-latar;
+    color: $hijau;
+    font-size: 40px;
+  }
+}
+
+.s-toko-kode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+
+  &__label,
+  &__petunjuk {
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
+  &__nilai {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.s-toko-langkah {
+  &__judul {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  &__daftar {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__baris {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    padding-bottom: 14px;
+
+    // Garis penghubung ke langkah berikutnya.
+    &:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      top: 26px;
+      bottom: 0;
+      left: 12px;
+      width: 2px;
+      background: $garis-halus;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  &__titik {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border: 2px solid $tepi-netral;
+    border-radius: 50%;
+    background: $kartu;
+    color: $kartu;
+    font-size: 14px;
+  }
+
+  &__teks {
+    display: flex;
+    flex-direction: column;
+
+    b {
+      color: $teks-sekunder;
+      font-weight: 700;
+    }
+
+    span:last-child {
+      color: $teks-sekunder;
+      font-size: 14px;
+    }
+  }
+
+  &__baris.is-lewat &__titik {
+    border-color: $hijau;
+    background: $hijau;
+  }
+
+  &__baris.is-lewat &__teks b {
+    color: $hijau-tua;
+  }
+}
+
+.s-toko-hubungi.s-btn {
+  height: 50px;
+}
+
+.s-toko-kembali.s-btn {
+  align-self: center;
+}

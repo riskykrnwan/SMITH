@@ -18,6 +18,7 @@
     $nama = old('nama', $nilai['nama']);
     $harga = old('harga_jual', $nilai['harga_jual']);
     $tampil = (bool) old('tampil_di_kasir', $nilai['tampil_di_kasir']);
+    $tampilOnline = (bool) old('tampil_online', $nilai['tampil_online']);
 @endphp
 
 <x-app-shell :judul="$judul">
@@ -86,6 +87,11 @@
                         <input type="hidden" name="tampil_di_kasir" value="0">
                         <input type="checkbox" name="tampil_di_kasir" value="1" @checked($tampil)>
                         <span>Tampilkan di halaman Catat jual</span>
+                    </label>
+                    <label class="s-centang">
+                        <input type="hidden" name="tampil_online" value="0">
+                        <input type="checkbox" name="tampil_online" value="1" @checked($tampilOnline)>
+                        <span>Tampilkan di toko online</span>
                     </label>
                 </x-card>
 

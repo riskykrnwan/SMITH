@@ -130,6 +130,7 @@ class BarangController extends Controller
                 'harga_jual' => $barang ? Rupiah::tampil($barang->harga_jual) : null,
                 'batas_pesan' => $barang ? Jumlah::tampil($barang->batas_pesan) : null,
                 'tampil_di_kasir' => $barang?->tampil_di_kasir ?? true,
+                'tampil_online' => $barang?->tampil_online ?? false,
             ],
             'satuanJualTerkunci' => $terkunci,
             'gambar' => $barang ? GambarBarang::url($barang) : null,

@@ -105,4 +105,16 @@ class DataContohTest extends TestCase
         $this->post('/masuk', ['nama_pengguna' => 'pemilik.berkah-jaya', 'kata_sandi' => DataContohSeeder::KATA_SANDI])
             ->assertRedirect('/beranda');
     }
+
+    public function test_toko_contoh_menerima_pesanan_online_dan_halaman_tokonya_terbuka(): void
+    {
+        $this->assertTrue((bool) \App\Models\Toko::where('slug', 'berkah-jaya')->value('terima_pesanan_online'));
+        $this->assertGreaterThanOrEqual(2, Pesanan::where('status', 'selesai')->count());
+
+        // Semua barang tampil_online; air mineral tidak tampil karena stok 0 (data-contoh.md).
+        $this->get('/toko/berkah-jaya')->assertOk()
+            ->assertSeeText('Toko Berkah Jaya')
+            ->assertSeeInOrder(['Beras', 'Minyak goreng', 'Gula pasir', 'Mi instan'])
+            ->assertDontSeeText('Air mineral');
+    }
 }

@@ -37,3 +37,15 @@ Judul "Pesanan online", subjudul "Pesanan pelanggan dari halaman toko. Stok berk
 ## Data
 
 `pesanan`, `item_pesanan`, `barang`. Contoh di `data-contoh.md` bagian Pesanan online.
+
+## Catatan penerapan (tahap 5c, saran Claude, perlu dikonfirmasi pengguna)
+
+1. **Satu tampilan untuk dua alamat.** `/pesanan?status=...` menampilkan daftar status itu dan detail pesanan pertama (laptop dan tablet); di HP hanya daftar. `/pesanan/{id}` menampilkan pesanan itu terpilih; di HP menjadi layar anak (`PesananDetailHP`) dengan bilah bawah. Status bawaan: Baru. Daftar dibatasi 100 pesanan terbaru per status.
+2. **Warna badge status:** Baru kuning, Diproses netral, Siap dan Selesai hijau, Dibatalkan netral.
+3. **"Lihat penjualan"** (Selesai) menuju Rekap harian tanggal penjualan itu, hanya untuk pemilik, karena belum ada layar rincian satu penjualan. Pekerja melihat keterangan "Dicatat sebagai penjualan ... oleh ..." tanpa tautan.
+4. **"Hubungi"** memakai `https://wa.me/62...` dengan pesan sesuai status (Baru/Diproses: "sedang kami siapkan"; Siap: "sudah siap diambil" atau "sudah siap dan segera kami antar"; Selesai; Dibatalkan). Nomor yang tidak lengkap (mis. nomor contoh "08xx xxxx 4410") membuat tombol nonaktif.
+5. **Pemeriksaan pesanan baru** tiap 30 detik ke `GET /pesanan/cek` (JSON jumlah Baru dan id terbaru), hanya saat tab terlihat dan pengguna berinteraksi (memuat halaman, mengetuk, mengetik) dalam 30 menit terakhir. Setelah itu pemeriksaan berhenti supaya sesi tetap bisa berakhir; paling lama sesi bertahan 30 + 120 menit sejak interaksi terakhir. Pemeriksaan dicatat sebagai aktivitas untuk lembar "Sesi berakhir". Kabar "Ada pesanan baru" memuat daftar Baru.
+6. **Dialog Batalkan:** "Batalkan pesanan PSN-...?", kolom "Alasan singkat (boleh kosong)" maks 255 karakter, tombol "Batalkan pesanan" dan "Kembali". Alasan tampil di detail pesanan yang dibatalkan, tidak di halaman pelanggan.
+7. **Peringatan stok kurang** saat Tandai selesai memakai dialog "Tetap catat?" seperti Catat jual, dengan kalimat "dipesan" menggantikan "dijual".
+8. **Alamat halaman toko** di bawah daftar dan tombol "Salin tautan toko" memakai alamat sebenarnya dari rute (`/toko/{slug}`), bukan `smith.id`. Bila toko belum menerima pesanan online, catatannya mengatakan begitu.
+

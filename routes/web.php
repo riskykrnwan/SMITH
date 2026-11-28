@@ -7,8 +7,10 @@ use App\Http\Controllers\BarangMasukController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\HalamanSementaraController as Sementara;
 use App\Http\Controllers\JualController;
+use App\Http\Controllers\PesananController;
 use App\Http\Controllers\RekapController;
 use App\Http\Controllers\StokController;
+use App\Http\Controllers\TokoPublikController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -34,6 +36,21 @@ Route::middleware('guest')->group(function () {
 });
 
 /*
+| Halaman toko publik untuk pelanggan tanpa akun (docs/desain/layar/toko-online.md). Tanpa kerangka aplikasi.
+| Kirim pesanan dibatasi 5 pesanan per 10 menit per IP (pembatas "pesanan-online" di AppServiceProvider;
+| yang dihitung pesanan yang benar-benar dibuat, lihat KirimPesananRequest).
+*/
+Route::prefix('/toko/{toko:slug}')->name('toko.')->controller(TokoPublikController::class)->group(function () {
+    Route::get('/', 'katalog')->name('katalog');
+    Route::post('/keranjang', 'simpanKeranjang')->name('keranjang');
+    Route::get('/pesan', 'formPesan')->name('pesan');
+    Route::post('/pesan', 'kirim')->name('kirim');
+    Route::get('/cek', 'formCek')->name('cek');
+    Route::post('/cek', 'cek')->name('cek.kirim');
+    Route::get('/pesanan/{kode}', 'status')->where('kode', '[A-Za-z0-9-]{1,20}')->name('status');
+});
+
+/*
 | Aplikasi. Rute mengikuti docs/desain/layar/00-kerangka.md.
 | Isi sementara (HalamanSementaraController) diganti saat tiap layar dibangun.
 */
@@ -45,8 +62,13 @@ Route::middleware(['auth', 'aktif'])->group(function () {
     Route::post('/jual', [JualController::class, 'simpan'])->name('jual.simpan');
     Route::post('/penjualan/{penjualan}/batal', [JualController::class, 'batal'])
         ->whereNumber('penjualan')->name('penjualan.batal');
-    Route::get('/pesanan', Sementara::class)->name('pesanan.index');
-    Route::get('/pesanan/{pesanan}', Sementara::class)->name('pesanan.show');
+    Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
+    Route::get('/pesanan/cek', [PesananController::class, 'cek'])->name('pesanan.cek');
+    Route::get('/pesanan/{pesanan}', [PesananController::class, 'show'])->whereNumber('pesanan')->name('pesanan.show');
+    Route::post('/pesanan/{pesanan}/proses', [PesananController::class, 'proses'])->whereNumber('pesanan')->name('pesanan.proses');
+    Route::post('/pesanan/{pesanan}/siap', [PesananController::class, 'siap'])->whereNumber('pesanan')->name('pesanan.siap');
+    Route::post('/pesanan/{pesanan}/selesai', [PesananController::class, 'selesai'])->whereNumber('pesanan')->name('pesanan.selesai');
+    Route::post('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])->whereNumber('pesanan')->name('pesanan.batal');
     Route::get('/stok', [StokController::class, 'index'])->name('stok.index');
     Route::get('/stok/{barang}', [StokController::class, 'riwayat'])->name('stok.riwayat');
     Route::get('/catatan', Sementara::class)->name('catatan.index');

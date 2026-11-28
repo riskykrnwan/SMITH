@@ -84,6 +84,54 @@
     outline: 0;
   }
 
+  // Ikon dan angka di dalam pilihan (x-segmented ikon dan angka).
+  &__teks i {
+    margin-right: 6px;
+    font-size: 18px;
+  }
+
+  &__angka {
+    margin-left: 6px;
+    color: $teks-sekunder;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  &__item[aria-current='page'] &__angka,
+  &__input:checked + &__teks &__angka {
+    color: $hijau;
+  }
+
+  // Putih: wadah putih, pilihan aktif daun tanpa bayangan (sumber-canvas/baru/base.py .seg.w).
+  &--putih {
+    background: $kartu;
+
+    .s-segmen__teks {
+      font-weight: 600;
+      color: $teks-tengah;
+    }
+
+    .s-segmen__input:checked + .s-segmen__teks,
+    .s-segmen__item[aria-current='page'] .s-segmen__teks {
+      background: $ok-latar;
+      color: $hijau-tua;
+      font-weight: 700;
+      box-shadow: none;
+    }
+  }
+
+  // Penuh: pilihan membagi lebar wadah sama rata.
+  &--penuh {
+    display: flex;
+    width: 100%;
+
+    .s-segmen__item {
+      flex: 1 1 0;
+      flex-shrink: 1;
+      min-width: 0;
+    }
+  }
+
   // HP: tiga tab panjang tersusun vertikal dan selebar kolom (ReturHP.png).
   &--tumpuk {
     @include media-breakpoint-down(md) {

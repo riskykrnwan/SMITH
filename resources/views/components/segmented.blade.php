@@ -9,6 +9,10 @@
         <x-segmented label="Masuk atau daftar" :pilihan="['masuk' => 'Masuk', 'daftar' => 'Daftar toko baru']"
             :tautan="['masuk' => route('masuk'), 'daftar' => '#']" nilai="masuk" />
     tumpuk-hp: di HP pilihan tersusun vertikal selebar kolom (untuk tiga tab panjang).
+    angka: angka di belakang teks per pilihan, mis. ['baru' => 2] untuk "Baru 2" di Pesanan online.
+    ikon: ikon duotone di depan teks per pilihan, mis. ['ambil' => 'storefront', 'antar' => 'truck'].
+    putih: wadah putih dan pilihan aktif daun (Pesanan online, di atas latar halaman).
+    penuh: pilihan membagi lebar wadah sama rata (Cara terima di halaman toko publik).
 --}}
 @props([
     'label',
@@ -17,18 +21,22 @@
     'nilai' => null,
     'tautan' => null,
     'tumpukHp' => false,
+    'angka' => [],
+    'ikon' => [],
+    'putih' => false,
+    'penuh' => false,
 ])
 
 @php
     $nilai = $name ? old($name, $nilai) : $nilai;
-    $kelas = ['s-segmen', 's-segmen--tumpuk' => $tumpukHp];
+    $kelas = ['s-segmen', 's-segmen--tumpuk' => $tumpukHp, 's-segmen--putih' => $putih, 's-segmen--penuh' => $penuh];
 @endphp
 
 @if ($tautan)
     <nav aria-label="{{ $label }}" {{ $attributes->class($kelas) }}>
         @foreach ($pilihan as $kunci => $teks)
             <a href="{{ $tautan[$kunci] ?? '#' }}" class="s-segmen__item" @if ((string) $kunci === (string) $nilai) aria-current="page" @endif>
-                <span class="s-segmen__teks">{{ $teks }}</span>
+                <span class="s-segmen__teks">@if (isset($ikon[$kunci]))<i class="ph-duotone ph-{{ $ikon[$kunci] }}" aria-hidden="true"></i>@endif{{ $teks }}@if (! empty($angka[$kunci]))<em class="s-segmen__angka">{{ $angka[$kunci] }}</em>@endif</span>
             </a>
         @endforeach
     </nav>
@@ -37,7 +45,7 @@
         @foreach ($pilihan as $kunci => $teks)
             <label class="s-segmen__item">
                 <input type="radio" class="s-segmen__input" name="{{ $name }}" value="{{ $kunci }}" @checked((string) $kunci === (string) $nilai)>
-                <span class="s-segmen__teks">{{ $teks }}</span>
+                <span class="s-segmen__teks">@if (isset($ikon[$kunci]))<i class="ph-duotone ph-{{ $ikon[$kunci] }}" aria-hidden="true"></i>@endif{{ $teks }}@if (! empty($angka[$kunci]))<em class="s-segmen__angka">{{ $angka[$kunci] }}</em>@endif</span>
             </label>
         @endforeach
     </div>

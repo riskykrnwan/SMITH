@@ -19,6 +19,9 @@ use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
+    /** layar/toko-online.md "Perilaku dan validasi". */
+    public const PESAN_PESANAN_DIBATASI = 'Terlalu banyak pesanan dari perangkat ini. Coba lagi beberapa menit lagi.';
+
     public function register(): void
     {
         // Satu nilai per permintaan (dan per job antrean).
@@ -42,8 +45,9 @@ class AppServiceProvider extends ServiceProvider
         // Kata sandi minimal 8 karakter (keamanan.md).
         Password::defaults(fn () => Password::min(8));
 
-        // Kirim pesanan online: 5 per 10 menit per IP (keamanan.md "Pembatasan percobaan"). Dipasang di rute
-        // POST halaman toko publik (->middleware('throttle:pesanan-online')) saat layar itu dibangun.
+        // Kirim pesanan online: 5 pesanan per 10 menit per IP (keamanan.md "Pembatasan percobaan",
+        // toko-online.md). Dipakai KirimPesananRequest dan TokoPublikController::kirim: yang dihitung pesanan yang
+        // berhasil dibuat, jadi pelanggan yang salah ketik tidak ikut terkunci.
         RateLimiter::for('pesanan-online', fn (Request $request) => Limit::perMinutes(10, 5)->by($request->ip()));
     }
 }

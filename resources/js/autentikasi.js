@@ -46,7 +46,7 @@ if (tombolTunggu) {
 const lembarSesi = document.querySelector('[data-s-sesi]');
 const KUNCI_AKTIVITAS = 'smith.aktivitas';
 
-function catatAktivitas() {
+export function catatAktivitas() {
     try {
         localStorage.setItem(KUNCI_AKTIVITAS, String(Date.now()));
     } catch {

@@ -28,7 +28,7 @@ class BarangService
      *
      * @param  array{nama: string, kategori: int|string, pemasok: int|string|null, kode_barcode: string|null,
      *     satuan_beli: int|string, satuan_jual: int|string, isi_per_satuan_beli: string, harga_jual: int,
-     *     batas_pesan: string, tampil_di_kasir: bool}  $data
+     *     batas_pesan: string, tampil_di_kasir: bool, tampil_online?: bool}  $data
      */
     public function simpan(Pengguna $oleh, ?Barang $barang, array $data): Barang
     {
@@ -46,6 +46,8 @@ class BarangService
                 'harga_jual' => $data['harga_jual'],
                 'batas_pesan' => $data['batas_pesan'],
                 'tampil_di_kasir' => $data['tampil_di_kasir'],
+                // Halaman toko publik (toko-online.md): bawaan tidak tampil.
+                'tampil_online' => (bool) ($data['tampil_online'] ?? false),
             ];
 
             if ($barang === null) {
