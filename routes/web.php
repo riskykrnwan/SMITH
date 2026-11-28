@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\DaftarController;
 use App\Http\Controllers\Auth\MasukController;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\BarangMasukController;
@@ -28,6 +29,8 @@ if (app()->isLocal()) {
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [MasukController::class, 'create'])->name('masuk');
     Route::post('/masuk', [MasukController::class, 'store'])->name('masuk.kirim');
+    Route::get('/daftar', [DaftarController::class, 'create'])->name('daftar');
+    Route::post('/daftar', [DaftarController::class, 'store'])->name('daftar.kirim');
 });
 
 /*
@@ -75,3 +78,6 @@ Route::middleware(['auth', 'aktif'])->group(function () {
     Route::get('/catatan/{pengetahuan}', Sementara::class)
         ->whereNumber('pengetahuan')->name('catatan.show');
 });
+
+// Alamat yang tidak ada dijawab 404 lewat grup web, supaya halaman galat tampil di dalam kerangka bila sudah masuk.
+Route::fallback(fn () => abort(404));

@@ -580,6 +580,71 @@ window.addEventListener('pageshow', (event) => {
     }
 });
 
+// ---------------------------------------------------------------- Kolom kata sandi (x-field sandi)
+// "Tampilkan" mengubah kolom menjadi teks biasa dan tombol menjadi "Sembunyikan". Fokus tetap di tombol.
+document.addEventListener('click', (event) => {
+    const tombol = event.target.closest('[data-s-sandi]');
+    if (!tombol) {
+        return;
+    }
+    const kolom = document.getElementById(tombol.getAttribute('aria-controls'));
+    if (!kolom) {
+        return;
+    }
+    const tampil = kolom.type === 'password';
+    kolom.type = tampil ? 'text' : 'password';
+    tombol.querySelector('[data-s-sandi-teks]').textContent = tampil ? 'Sembunyikan' : 'Tampilkan';
+});
+
+// Sebelum form terkirim kata sandi selalu disembunyikan lagi, supaya peramban tidak menyimpannya sebagai teks biasa.
+document.addEventListener('submit', (event) => {
+    event.target.querySelectorAll('[data-s-sandi]').forEach((tombol) => {
+        const kolom = document.getElementById(tombol.getAttribute('aria-controls'));
+        if (kolom && kolom.type === 'text') {
+            kolom.type = 'password';
+            tombol.querySelector('[data-s-sandi-teks]').textContent = 'Tampilkan';
+        }
+    });
+}, true);
+
+// ---------------------------------------------------------------- Toast (x-toast)
+// Hilang sendiri setelah 5 detik (memudar, atau langsung bila gerak dikurangi), atau lewat tombol tutup.
+function tutupToast(toast) {
+    if (!toast.isConnected) {
+        return;
+    }
+    if (kurangiGerak()) {
+        toast.remove();
+        return;
+    }
+    toast.classList.add('is-tutup');
+    toast.addEventListener('transitionend', () => toast.remove(), { once: true });
+    window.setTimeout(() => toast.remove(), 400);
+}
+
+document.querySelectorAll('[data-s-toast]').forEach((toast) => {
+    toast.querySelector('[data-s-toast-tutup]')?.addEventListener('click', () => tutupToast(toast));
+    window.setTimeout(() => tutupToast(toast), 5000);
+});
+
+// ---------------------------------------------------------------- Fokus setelah dialog ditutup
+// Tombol penutup dialog dengan data-s-sesi-fokus="#id" memindahkan fokus ke kolom itu (mis. "Masuk lagi" di halaman Masuk).
+document.addEventListener('hidden.bs.modal', (event) => {
+    const sasaran = event.target.dataset.sFokusSetelah;
+    if (sasaran) {
+        document.querySelector(sasaran)?.focus();
+        delete event.target.dataset.sFokusSetelah;
+    }
+});
+
+document.addEventListener('click', (event) => {
+    const tombol = event.target.closest('[data-s-sesi-fokus]');
+    const dialog = tombol?.closest('.modal');
+    if (dialog) {
+        dialog.dataset.sFokusSetelah = tombol.dataset.sSesiFokus;
+    }
+});
+
 // ---------------------------------------------------------------- Pasang
 document.querySelectorAll('[data-s-combobox]').forEach(pasangCombobox);
 

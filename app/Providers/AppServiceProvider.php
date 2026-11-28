@@ -9,7 +9,10 @@ use App\Models\Pengetahuan;
 use App\Models\Penyesuaian;
 use App\Models\Pesanan;
 use App\Support\TokoSaatIni;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -38,5 +41,9 @@ class AppServiceProvider extends ServiceProvider
 
         // Kata sandi minimal 8 karakter (keamanan.md).
         Password::defaults(fn () => Password::min(8));
+
+        // Kirim pesanan online: 5 per 10 menit per IP (keamanan.md "Pembatasan percobaan"). Dipasang di rute
+        // POST halaman toko publik (->middleware('throttle:pesanan-online')) saat layar itu dibangun.
+        RateLimiter::for('pesanan-online', fn (Request $request) => Limit::perMinutes(10, 5)->by($request->ip()));
     }
 }

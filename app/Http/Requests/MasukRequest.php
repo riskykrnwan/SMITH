@@ -24,6 +24,9 @@ class MasukRequest extends FormRequest
 
     public const PESAN_GAGAL = 'Nama pengguna atau kata sandi tidak cocok.';
 
+    /** Kunci sesi (flash) berisi sisa detik penguncian, untuk keadaan terkunci di layar Masuk. */
+    public const SESI_TUNGGU = 'masuk_tunggu_detik';
+
     public function authorize(): bool
     {
         return true;
@@ -106,7 +109,15 @@ class MasukRequest extends FormRequest
 
         event(new Lockout($this));
 
-        $detik = RateLimiter::availableIn($this->kunciBatas());
+        $detik = max(1, RateLimiter::availableIn($this->kunciBatas()));
+
+        // Jejak penguncian (tanpa kata sandi). Lama tunggu dikirim ke layar untuk hitung mundur tombol Masuk.
+        Log::warning('Masuk terkunci', [
+            'nama_pengguna' => (string) $this->string('nama_pengguna')->trim()->limit(60),
+            'detik' => $detik,
+            'ip' => $this->ip(),
+        ]);
+        $this->session()->flash(self::SESI_TUNGGU, $detik);
 
         throw ValidationException::withMessages([
             'nama_pengguna' => "Terlalu banyak percobaan masuk. Coba lagi dalam {$detik} detik.",

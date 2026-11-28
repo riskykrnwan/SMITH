@@ -8,6 +8,7 @@ use App\Models\Kategori;
 use App\Models\Pemasok;
 use App\Models\Pengetahuan;
 use App\Models\Pengguna;
+use App\Models\Penjualan;
 use App\Models\Penyesuaian;
 use App\Models\Pesanan;
 use App\Models\Satuan;
@@ -15,6 +16,7 @@ use App\Models\Toko;
 use App\Services\PesananService;
 use App\Services\StokService;
 use App\Support\Jumlah;
+use App\Support\PilihanAwal;
 use Closure;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
@@ -128,19 +130,8 @@ class DataContohSeeder extends Seeder
         $this->kasir = $akun('kasir1', 'kasir1', Pengguna::PEKERJA, 'Kasir');
         $this->pelayan = $akun('pelayan1', 'pelayan1', Pengguna::PEKERJA, 'Pelayan');
 
-        $kategori = [];
-        foreach (['Sembako', 'Makanan', 'Minuman', 'Bumbu dan saus', 'Kemasan', 'Sabun dan kebersihan'] as $nama) {
-            $kategori[$nama] = Kategori::create(['toko_id' => $this->toko->id, 'nama' => $nama]);
-        }
-
-        $beli = ['karton', 'dus', 'bal', 'karung', 'sak', 'papan', 'renteng', 'pak', 'lusin', 'kodi', 'slop', 'ikat'];
-        $jual = ['botol', 'bungkus', 'sachet', 'butir', 'pcs', 'kg', 'gram', 'liter', 'papan', 'renteng', 'pak'];
-        foreach (array_unique([...$beli, ...$jual]) as $nama) {
-            $jenis = in_array($nama, $beli, true) && in_array($nama, $jual, true)
-                ? 'keduanya'
-                : (in_array($nama, $beli, true) ? 'beli' : 'jual');
-            $this->satuan[$nama] = Satuan::create(['toko_id' => $this->toko->id, 'nama' => $nama, 'jenis' => $jenis]);
-        }
+        // Kategori dan satuan awal sama dengan toko yang baru mendaftar (data-contoh.md "Daftar pilihan awal").
+        ['kategori' => $kategori, 'satuan' => $this->satuan] = PilihanAwal::isi($this->toko);
 
         // Nomor WhatsApp di desain disamarkan ("08xx xxxx xxxx"); disimpan apa adanya sebagai contoh.
         $this->pemasok['agen'] = Pemasok::create(['toko_id' => $this->toko->id, 'nama' => 'Agen Sembako Maju', 'no_whatsapp' => '08xx xxxx xxxx']);
@@ -340,7 +331,7 @@ class DataContohSeeder extends Seeder
         $this->rencanakanJual($jam('10:42'), $this->kasir, ['beras' => 2, 'minyak' => 1]);
     }
 
-    private ?\App\Models\Penjualan $penjualanSalah = null;
+    private ?Penjualan $penjualanSalah = null;
 
     /** Pesanan yang masih berjalan hari ini: Baru 2, Diproses 1, Siap 1. */
     private function rencanakanPesananTerbuka(): void
@@ -526,7 +517,7 @@ class DataContohSeeder extends Seeder
             }
         }
 
-        $hariIni = \App\Models\Penjualan::where('toko_id', $this->toko->id)
+        $hariIni = Penjualan::where('toko_id', $this->toko->id)
             ->where('status', 'tersimpan')
             ->whereBetween('waktu', [$this->hariIni, $this->hariIni->copy()->endOfDay()]);
 

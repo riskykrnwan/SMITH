@@ -37,4 +37,7 @@ import './masuk';
 // Layar Rekap harian dan halaman cetaknya.
 import './rekap';
 
+// Masuk (hitung mundur keadaan terkunci) dan lembar "Sesi berakhir".
+import './autentikasi';
+
 window.bootstrap = bootstrap;

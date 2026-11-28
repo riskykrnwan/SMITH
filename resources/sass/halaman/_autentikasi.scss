@@ -1,0 +1,215 @@
+// Masuk dan Daftar toko baru (layar/masuk-daftar.md). Nilai dari sumber-canvas/Auth.src.html.
+// Laptop dan tablet: panel krem di kiri, form di kanan. HP: tanpa panel krem, logo di baris atas.
+
+.s-badan-tamu {
+  background: $kartu;
+}
+
+.s-tamu {
+  display: flex;
+  gap: 16px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 16px;
+
+  @include media-breakpoint-down(md) {
+    padding: 0;
+  }
+
+  // ---------------------------------------------------------------- Panel krem
+  &__panel {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    padding: 36px 40px 0;
+    overflow: hidden;
+    border-radius: $radius-panel;
+    background: $krem;
+
+    @include media-breakpoint-down(lg) {
+      padding: 32px 28px 0;
+    }
+
+    @include media-breakpoint-down(md) {
+      display: none;
+    }
+  }
+
+  &__merek {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: $hijau-tua;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    line-height: 1;
+
+    img {
+      display: block;
+    }
+
+    // Logo di baris atas, hanya di HP (panel krem tersembunyi).
+    &--hp {
+      gap: 8px;
+      font-size: 19px;
+
+      @include media-breakpoint-up(md) {
+        display: none;
+      }
+    }
+  }
+
+  &__ajak {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 440px;
+    margin-top: 48px;
+  }
+
+  &__slogan {
+    margin: 0;
+    color: $hijau-tua;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -.03em;
+
+    @include media-breakpoint-down(lg) {
+      font-size: 30px;
+    }
+  }
+
+  &__lead {
+    margin: 0;
+    color: $teks-tengah;
+    font-size: 16px;
+  }
+
+  &__ilustrasi {
+    display: block;
+    align-self: center;
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    margin-top: auto;
+    padding-top: 32px;
+  }
+
+  // ---------------------------------------------------------------- Kolom form
+  &__utama {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    padding: 16px 24px 32px;
+  }
+
+  &__atas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 48px;
+  }
+
+  &__tengah {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 0;
+
+    // Daftar di HP mulai dari atas (DaftarHP.png).
+    &--atas {
+      @include media-breakpoint-down(md) {
+        align-items: flex-start;
+      }
+    }
+  }
+
+  &__isi {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  &__kepala {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__judul {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+  }
+
+  &__sub {
+    margin: 0;
+    color: $teks-sekunder;
+  }
+
+  // Tab segmen Masuk / Daftar toko baru: dua kolom sama lebar, 44px, radius 11px, wadah radius 14px.
+  &__tab.s-segmen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    border-radius: $radius-tombol-besar;
+
+    .s-segmen__item::after {
+      inset: -2px 0;
+    }
+
+    .s-segmen__teks {
+      height: 44px;
+      border-radius: 11px;
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    .s-isian {
+      height: 48px;
+    }
+  }
+
+  &__centang {
+    min-height: $target-sentuh;
+    margin: -6px 0;
+    font-weight: 500;
+
+    // Kotak 18px dengan jarak seperti kotak centang bawaan di desain (margin 3px 3px 3px 4px).
+    input[type='checkbox'] {
+      width: 18px;
+      height: 18px;
+      margin: 3px 3px 3px 4px;
+    }
+  }
+
+  &__kirim.s-btn {
+    height: 52px;
+    border-radius: $radius-tombol-besar;
+    font-size: 16px;
+  }
+
+  &__catatan {
+    margin: 0;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
+  &__galat strong {
+    font-weight: 700;
+  }
+}

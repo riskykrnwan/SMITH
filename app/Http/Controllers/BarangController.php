@@ -15,6 +15,7 @@ use App\Support\Jumlah;
 use App\Support\Rupiah;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -68,11 +69,14 @@ class BarangController extends Controller
 
     public function edit(Barang $barang): View
     {
+        Gate::authorize('kelola', $barang);
+
         return view('barang.form', $this->dataForm($barang));
     }
 
     public function update(SimpanBarangRequest $request, Barang $barang, BarangService $layanan): RedirectResponse
     {
+        Gate::authorize('kelola', $barang);
         $barang = $layanan->simpan($request->user(), $barang, $request->dataBarang());
 
         return redirect()->route('barang.index')->with('barang_kabar', "Perubahan {$barang->nama} disimpan.");
@@ -80,6 +84,8 @@ class BarangController extends Controller
 
     public function destroy(Request $request, Barang $barang, BarangService $layanan): RedirectResponse
     {
+        Gate::authorize('kelola', $barang);
+
         try {
             $layanan->hapus($request->user(), $barang);
         } catch (AturanStokException) {

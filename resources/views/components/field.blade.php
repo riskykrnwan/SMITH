@@ -9,6 +9,11 @@
         <x-field label="Rentang" name="rentang" tipe="select" :pilihan="['7' => '7 hari', '30' => '30 hari']" value="7" />
         <x-field label="Pesan ulang kalau sisa" name="batas_pesan" value="3" akhiran="dus" />
     akhiran: satuan di sisi kanan kolom (teks biasa, ikut dibaca lewat aria-describedby).
+    sandi: kolom kata sandi dengan tombol "Tampilkan"/"Sembunyikan" di dalam kolom (komponen.js). Nilai lama tidak diisi.
+    aksi-label (slot): tautan atau tombol di kanan label, mis. "Lupa kata sandi?".
+        <x-field label="Kata sandi" name="kata_sandi" sandi autocomplete="current-password">
+            <x-slot:aksi-label><button type="button" class="s-field__aksi">Lupa kata sandi?</button></x-slot:aksi-label>
+        </x-field>
     Atribut lain (required, autocomplete, inputmode, maxlength, disabled) diteruskan ke kolom.
     Atribut class diteruskan ke pembungkus.
 --}}
@@ -24,12 +29,15 @@
     'angka' => false,
     'pilihan' => [],
     'akhiran' => null,
+    'sandi' => false,
+    'aksiLabel' => null,
 ])
 
 @php
     $kunci = trim(str_replace(['[]', '[', ']'], ['', '.', ''], $name), '.');
     $id ??= 'isian-'.str_replace('.', '-', $kunci);
-    $nilai = old($kunci, $value);
+    $nilai = $sandi ? null : old($kunci, $value);
+    $tipe = $sandi ? 'password' : $tipe;
     $galat ??= isset($errors) ? ($errors->first($kunci) ?: null) : null;
     $idKet = $keterangan ? $id.'-ket' : null;
     $idGalat = $galat ? $id.'-galat' : null;
@@ -42,13 +50,20 @@
         'aria-describedby' => $terangkan,
         'aria-invalid' => $galat ? 'true' : null,
     ]);
-    $kelas = ['s-isian', 's-isian--angka' => $angka, 's-isian--berakhiran' => $akhiran !== null];
+    $kelas = ['s-isian', 's-isian--angka' => $angka, 's-isian--berakhiran' => $akhiran !== null, 's-isian--sandi' => $sandi];
 @endphp
 
 <div {{ $attributes->only('class')->class('s-field') }}>
-    <label for="{{ $id }}" class="s-field__label">
-        {{ $label }}@if ($opsional) <span class="s-field__opsional">(opsional)</span>@endif
-    </label>
+    @if ($aksiLabel && $aksiLabel->isNotEmpty())
+        <div class="s-field__kepala">
+            <label for="{{ $id }}" class="s-field__label">{{ $label }}@if ($opsional) <span class="s-field__opsional">(opsional)</span>@endif</label>
+            {{ $aksiLabel }}
+        </div>
+    @else
+        <label for="{{ $id }}" class="s-field__label">
+            {{ $label }}@if ($opsional) <span class="s-field__opsional">(opsional)</span>@endif
+        </label>
+    @endif
 
     <div class="s-field__kolom">
         @if ($tipe === 'textarea')
@@ -65,6 +80,11 @@
             <input {{ $kolom->merge(['type' => $tipe, 'value' => $nilai])->class($kelas) }}>
             @if ($akhiran !== null)
                 <span id="{{ $idAkhiran }}" class="s-field__akhiran" data-s-field-akhiran>{{ $akhiran }}</span>
+            @endif
+            @if ($sandi)
+                <button type="button" class="s-field__sandi" data-s-sandi aria-controls="{{ $id }}">
+                    <span data-s-sandi-teks>Tampilkan</span><span class="visually-hidden"> kata sandi</span>
+                </button>
             @endif
         @endif
     </div>

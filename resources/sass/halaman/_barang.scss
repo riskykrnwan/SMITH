@@ -220,27 +220,3 @@
   }
 }
 
-// Kotak centang 20px beraksen hijau, target sentuh 44px (sumber-canvas: "Tampilkan di halaman Catat jual").
-.s-centang {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: $target-sentuh;
-  margin: 0;
-  font-size: 15px;
-  cursor: pointer;
-
-  input[type='checkbox'] {
-    flex-shrink: 0;
-    width: 20px;
-    height: 20px;
-    margin: 0;
-    accent-color: $hijau;
-    cursor: pointer;
-
-    &:focus-visible {
-      outline: 2px solid $hijau;
-      outline-offset: 2px;
-    }
-  }
-}

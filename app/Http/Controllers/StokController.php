@@ -9,6 +9,7 @@ use App\Support\Jumlah;
 use App\Support\RiwayatBarang;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -52,6 +53,7 @@ class StokController extends Controller
      */
     public function riwayat(Request $request, Barang $barang): View
     {
+        Gate::authorize('view', $barang);
         $barang->load(['kategori', 'pemasok', 'satuanBeli', 'satuanJual']);
         $sebelum = (int) $request->query('sebelum');
 

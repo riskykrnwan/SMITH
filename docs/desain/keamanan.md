@@ -25,6 +25,46 @@ Aturan validasi utama (saran yang dipakai):
 
 Uji yang wajib ada (feature test): pekerja ditolak 403 di rute pemilik; pengguna toko A mendapat 404 untuk data toko B; tamu diarahkan ke /masuk; kata sandi tersimpan sebagai hash; percobaan masuk ke-6 dalam semenit ditolak; form dengan data tidak valid tidak menyimpan apa pun.
 
+### Status penerapan di kode (dicocokkan tahap 5b, 28 November 2026)
+
+"Ada" = sudah berjalan dan diuji. "Belum" = layarnya belum dibangun; kodenya ditulis bersama layar itu.
+
+| Kontrol | Status | Lokasi kode | Uji |
+|---|---|---|---|
+| 1. Rute masuk dan keluar, CSRF | Ada | `routes/web.php` (`masuk`, `masuk.kirim`, `keluar`); `Auth\MasukController`; `@csrf` di `auth/masuk.blade.php` dan form Keluar di `components/app-shell.blade.php` | `AutentikasiTest`, `KeamananTest` |
+| 1. Masuk dengan nama pengguna atau nomor HP | Ada | `MasukRequest::cariPengguna()` (nomor HP dinormalkan `Pengguna::normalkanNoHp()`) | `AutentikasiTest::test_masuk_dengan_nomor_hp_dalam_format_apa_pun` |
+| 1. Toast "Anda sudah keluar." | Ada | `MasukController::destroy()` (flash `status`), `components/toast.blade.php`, `komponen.js` | `KeamananTest` |
+| 2. Guard `web` dengan model `Pengguna` | Ada | `config/auth.php` (`providers.users.model`), `Pengguna::$authPasswordName` | `AutentikasiTest` |
+| 2. Middleware `auth` di semua rute aplikasi | Ada | `routes/web.php` grup `auth`, `aktif`; tamu ke `/masuk` lewat `redirectGuestsTo` di `bootstrap/app.php` | `AutentikasiTest::test_tamu_diarahkan_ke_halaman_masuk` |
+| 2. Akun nonaktif ditolak dan sesinya diakhiri | Ada | `MasukRequest::authenticate()` (`aktif()`), middleware `PastikanAkunAktif` | `AutentikasiTest` |
+| 2. Middleware `peran:pemilik` | Ada | `PastikanPeran`, grup rute pemilik di `routes/web.php` | `PeranTest`, `RekapTest`, `BerandaTest` |
+| 2. Policy per model | Ada | `BarangPolicy` (tahap 5b; dipakai di `BarangController` ubah/hapus dan `StokController::riwayat`), `PenjualanPolicy` (`JualController::batal`), `PesananPolicy`, `PengetahuanPolicy` (layarnya belum dibangun) | `KeamananTest`, `PembatalanPenjualanTest` |
+| 2. Global scope `toko_id`, data toko lain 404 | Ada | `Models\Scopes\TokoScope`, `Models\Concerns\MilikToko`, `Route::model` di `AppServiceProvider` | `TokoLainTest`, `KeamananTest` |
+| 2. Halaman 403 "Halaman ini khusus pemilik" | Ada | `errors/403.blade.php` lewat `components/galat.blade.php` | `KerangkaTest` |
+| 3. Hash bcrypt lewat cast `hashed` | Ada | `Pengguna::casts()`; `BCRYPT_ROUNDS` bawaan 12 | `AutentikasiTest::test_kata_sandi_tersimpan_sebagai_hash`, `KeamananTest` (daftar) |
+| 3. Kata sandi tidak disimpan atau dicatat asli | Ada | `$exceptions->dontFlash([...'kata_sandi'...])` di `bootstrap/app.php` (tahap 5b; sebelumnya kata sandi ikut tersimpan sebagai isian lama di sesi saat masuk gagal); log masuk tanpa kata sandi | `KeamananTest` |
+| 3. Minimal 8 karakter | Ada | `Password::defaults()` di `AppServiceProvider`, `DaftarRequest` | `KeamananTest` |
+| 3. Ganti kata sandi pekerja oleh pemilik | Belum | Layar Pengaturan | |
+| 4. `SESSION_DRIVER=database`, `SESSION_LIFETIME=120` | Ada | `.env`, `.env.example`, `config/session.php` | `KeamananTest` |
+| 4. `regenerate()` setelah masuk dan daftar | Ada | `MasukController::store()`, `DaftarController::store()` | `AutentikasiTest::test_id_sesi_diganti_saat_masuk` |
+| 4. `invalidate()` + `regenerateToken()` saat keluar | Ada | `MasukController::destroy()`, `PastikanAkunAktif` | `AutentikasiTest::test_keluar_menghapus_sesi` |
+| 4. Cookie `http_only`, `same_site=lax`, `secure` di HTTPS | Ada | `config/session.php` (`http_only` true, `same_site` lax, `secure` null = otomatis aman bila permintaan HTTPS) | `KeamananTest` |
+| 4. "Tetap masuk" = remember token | Ada | `Auth::login($pengguna, tetap_masuk)` di `MasukRequest::authenticate()` | `KeamananTest` |
+| 4. Lembar "Sesi berakhir" | Ada (tahap 5b) | `components/sesi-berakhir.blade.php`, `autentikasi.js`, `Support\PenandaSesi`, penanganan 419 di `bootstrap/app.php` | `KeamananTest` |
+| 5. Satu `FormRequest` per form | Ada | `app/Http/Requests` (Masuk, Daftar, SimpanPenjualan, SimpanBarangMasuk, SimpanBarang, Rekap) | per layar |
+| 5. Galat di bawah kolom | Ada | `components/field.blade.php` | per layar |
+| 5. `{{ }}`, tidak ada `{!! !!}` untuk data pengguna | Ada | Tidak ada `{!! !!}` di `resources/views` | `KeamananTest` |
+| 5. Query lewat Eloquent atau parameter binding | Ada | Seluruh `app/`; `selectRaw` hanya berisi teks tetap | |
+| + Batas masuk 5 per menit per nama pengguna + IP | Ada | `MasukRequest::pastikanTidakDibatasi()`, `kunciBatas()`; layar terkunci di `auth/masuk.blade.php` | `AutentikasiTest`, `KeamananTest` |
+| + Batas pendaftaran per IP | Ada (tahap 5b) | `DaftarRequest` (3 pendaftaran berhasil per jam per IP) | `KeamananTest` |
+| + Batas pesanan online 5 per 10 menit per IP | Sebagian | Pembatas `pesanan-online` di `AppServiceProvider`; dipasang di rute saat halaman toko publik dibangun | `KeamananTest` (aturan pembatas) |
+| + Jejak siapa melakukan apa | Ada | Kolom `dicatat_oleh`, `dibatalkan_oleh`, `pengguna_id` di `riwayat_stok`, dan seterusnya (`StokService`) | `KonsistensiStokTest`, `RiwayatBarangTest` |
+| + Log masuk berhasil, gagal, terkunci, keluar, akses ditolak | Ada (berhasil, terkunci, keluar: tahap 5b) | `MasukController` ("Masuk berhasil", "Keluar"), `MasukRequest` ("Masuk gagal", "Masuk terkunci"), `PastikanPeran` dan `bootstrap/app.php` ("Akses ditolak"), `DaftarController` ("Toko didaftarkan"). Tanpa kata sandi dan tanpa nomor HP. | `KeamananTest` |
+| + Header keamanan | Ada (tahap 5b) | Middleware global `HeaderKeamanan`: `X-Frame-Options: DENY`, `Content-Security-Policy: frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (kamera hanya `self`), HSTS bila HTTPS | `KeamananTest` |
+| + Halaman galat tanpa detail teknis | Ada (tahap 5b) | `errors/403, 404, 419, 429, 500` lewat `components/galat.blade.php`; `Route::fallback` supaya 404 tampil di dalam kerangka | `KeamananTest` |
+
+Catatan: `APP_DEBUG` harus `false` di server sungguhan. Selama `true` (lokal), galat 500 menampilkan halaman debug Laravel, bukan `errors/500`.
+
 ## Risiko keamanan
 
 | No | Risiko | Dampak | Kontrol |

@@ -155,4 +155,12 @@
             </form>
         </div>
     </div>
+
+    {{--
+        Lembar "Sesi berakhir" (layar/keamanan.md): dibuka kerangka.js setelah SESSION_LIFETIME tanpa aktivitas.
+        Tidak dipasang bila "Tetap masuk di perangkat ini" dipakai, karena remember token memperpanjang sesi.
+    --}}
+    @unless (request()->cookies->has(auth()->guard('web')->getRecallerName()))
+        <x-sesi-berakhir :detik="config('session.lifetime') * 60" />
+    @endunless
 </x-layouts.dasar>
