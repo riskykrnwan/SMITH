@@ -22,6 +22,9 @@ use Illuminate\Validation\Validator;
  */
 class SimpanBarangRequest extends FormRequest
 {
+    /** Ukuran foto barang paling besar, dalam KB (2 MB). */
+    public const FOTO_MAKS_KB = 2048;
+
     /** @var Collection<int, Satuan>|null */
     private ?Collection $satuanToko = null;
 
@@ -69,6 +72,7 @@ class SimpanBarangRequest extends FormRequest
                 : $this->input('harga_jual'),
             'tampil_di_kasir' => $this->boolean('tampil_di_kasir'),
             'tampil_online' => $this->boolean('tampil_online'),
+            'hapus_foto' => $this->boolean('hapus_foto'),
         ];
 
         // Satuan jual terkunci: nilai dari peramban diabaikan, yang dipakai satuan jual barang itu.
@@ -99,6 +103,14 @@ class SimpanBarangRequest extends FormRequest
             'batas_pesan' => ['required', 'decimal:0,3', 'gte:0', 'max:999999'],
             'tampil_di_kasir' => ['boolean'],
             'tampil_online' => ['boolean'],
+            // Foto barang (tahap 10): hanya JPG, PNG, WebP sampai 2 MB. SVG ditolak (bisa berisi skrip). Ekstensi dan
+            // isi berkas sama-sama diperiksa. Batas 5000 px per sisi menjaga memori saat GD menggambar ulang foto.
+            'foto' => [
+                'nullable', 'file', 'max:'.self::FOTO_MAKS_KB,
+                'mimes:jpg,jpeg,png,webp', 'mimetypes:image/jpeg,image/png,image/webp',
+                'dimensions:max_width=5000,max_height=5000',
+            ],
+            'hapus_foto' => ['boolean'],
         ];
     }
 
@@ -122,6 +134,10 @@ class SimpanBarangRequest extends FormRequest
             'harga_jual.regex' => 'Harga jual ditulis dalam rupiah tanpa sen, 0 atau lebih. Contoh 4000.',
             'batas_pesan.required' => 'Isi batas pesan ulang. Tulis 0 bila barang ini tidak perlu diingatkan.',
             'batas_pesan.*' => 'Batas pesan 0 atau lebih, paling banyak 3 angka desimal.',
+            'foto.uploaded' => 'Foto gagal diunggah. Pastikan ukurannya paling besar 2 MB, lalu coba lagi.',
+            'foto.max' => 'Ukuran foto paling besar 2 MB.',
+            'foto.dimensions' => 'Foto terlalu besar. Lebar dan tinggi paling besar 5000 piksel.',
+            'foto.*' => 'Foto harus berupa gambar JPG, PNG, atau WebP.',
         ];
     }
 
@@ -192,6 +208,9 @@ class SimpanBarangRequest extends FormRequest
             'batas_pesan' => Jumlah::normal($v['batas_pesan']),
             'tampil_di_kasir' => (bool) ($v['tampil_di_kasir'] ?? false),
             'tampil_online' => (bool) ($v['tampil_online'] ?? false),
+            'foto' => $this->file('foto'),
+            // Foto baru yang dipilih selalu menang atas "Hapus foto".
+            'hapus_foto' => (bool) ($v['hapus_foto'] ?? false),
         ];
     }
 }

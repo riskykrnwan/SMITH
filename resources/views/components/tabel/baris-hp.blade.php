@@ -13,7 +13,7 @@
     @if ($href)<a href="{{ $href }}" class="s-baris-hp__isi">@else<div class="s-baris-hp__isi">@endif
         <span class="s-barang">
             @if ($gambar)
-                <span class="s-ubin-barang"><img src="{{ $gambar }}" alt="" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="s-ubin-barang"><img src="{{ $gambar }}" alt="{{ $nama }}" width="28" height="28" loading="lazy" decoding="async"></span>
             @endif
             <span class="s-barang__teks">
                 <span class="s-barang__nama">{{ $nama }}</span>

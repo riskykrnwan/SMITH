@@ -172,4 +172,59 @@ class AutentikasiTest extends TestCase
         $this->actingAs(Pengguna::factory()->pemilik()->create())->get('/masuk')->assertRedirect('/beranda');
         $this->actingAs(Pengguna::factory()->pekerja()->create())->get('/masuk')->assertRedirect('/jual');
     }
+
+    // ---------------------------------------------------------------- Nama pengguna dari keyboard HP (tahap 10)
+
+    public function test_masuk_berhasil_walau_ada_spasi_dan_huruf_besar_dari_keyboard_hp(): void
+    {
+        $pekerja = Pengguna::factory()->pekerja()->create(['nama_pengguna' => 'kasir1.berkah-jaya']);
+
+        $this->post('/masuk', ['nama_pengguna' => ' Kasir1. berkah-jaya ', 'kata_sandi' => PenggunaFactory::KATA_SANDI])
+            ->assertRedirect('/jual');
+
+        $this->assertAuthenticatedAs($pekerja);
+    }
+
+    public function test_spasi_tak_terputus_dan_tab_di_nama_pengguna_juga_dibuang(): void
+    {
+        $pekerja = Pengguna::factory()->pekerja()->create(['nama_pengguna' => 'kasir1.berkah-jaya']);
+
+        $this->post('/masuk', ['nama_pengguna' => "KASIR1.\u{00A0}Berkah-\tJaya\u{200B}", 'kata_sandi' => PenggunaFactory::KATA_SANDI])
+            ->assertRedirect('/jual');
+
+        $this->assertAuthenticatedAs($pekerja);
+    }
+
+    public function test_kata_sandi_tidak_dinormalkan_spasi_tetap_dianggap_berbeda(): void
+    {
+        Pengguna::factory()->pekerja()->create(['nama_pengguna' => 'kasir1.berkah-jaya']);
+
+        foreach ([' '.PenggunaFactory::KATA_SANDI, PenggunaFactory::KATA_SANDI.' ', mb_strtoupper(PenggunaFactory::KATA_SANDI)] as $salah) {
+            $this->post('/masuk', ['nama_pengguna' => 'kasir1.berkah-jaya', 'kata_sandi' => $salah])
+                ->assertSessionHasErrors(['nama_pengguna' => MasukRequest::PESAN_GAGAL]);
+            $this->assertGuest();
+        }
+    }
+
+    public function test_batas_percobaan_memakai_nama_pengguna_yang_sudah_dinormalkan(): void
+    {
+        Pengguna::factory()->pekerja()->create(['nama_pengguna' => 'kasir1.berkah-jaya']);
+
+        // Lima variasi tulisan nama yang sama dihitung sebagai satu nama pengguna.
+        foreach (['kasir1.berkah-jaya', 'Kasir1.berkah-jaya', 'kasir1. berkah-jaya', ' KASIR1.BERKAH-JAYA', 'kasir1 .berkah - jaya'] as $i => $nama) {
+            $this->post('/masuk', ['nama_pengguna' => $nama, 'kata_sandi' => "salah-{$i}"])
+                ->assertSessionHasErrors(['nama_pengguna' => MasukRequest::PESAN_GAGAL]);
+        }
+
+        $this->post('/masuk', ['nama_pengguna' => 'Kasir1. Berkah-jaya', 'kata_sandi' => PenggunaFactory::KATA_SANDI])
+            ->assertSessionHasErrors('nama_pengguna');
+        $this->assertStringStartsWith('Terlalu banyak percobaan masuk.', session('errors')->first('nama_pengguna'));
+        $this->assertGuest();
+    }
+
+    public function test_kolom_nama_pengguna_mematikan_huruf_besar_dan_koreksi_otomatis(): void
+    {
+        $this->get('/masuk')->assertOk()
+            ->assertSee('autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"', false);
+    }
 }

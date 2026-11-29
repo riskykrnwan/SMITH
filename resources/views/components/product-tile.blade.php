@@ -29,7 +29,7 @@
     data-barcode="{{ $barcode }}">
     <span class="s-ubin-barang s-produk__ubin">
         @if ($gambar)
-            <img src="{{ $gambar }}" alt="" width="34" height="34" loading="lazy" decoding="async">
+            <img src="{{ $gambar }}" alt="{{ $nama }}" width="34" height="34" loading="lazy" decoding="async">
         @else
             <i class="ph-duotone ph-package" aria-hidden="true"></i>
         @endif

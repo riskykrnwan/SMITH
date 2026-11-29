@@ -25,6 +25,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'aktif' => PastikanAkunAktif::class,
         ]);
 
+        // Kata sandi tidak pernah diubah (tahap 10): TrimStrings bawaan hanya mengecualikan "password", jadi spasi di
+        // awal atau akhir kata_sandi dulu ikut dipotong. Spasi adalah bagian dari kata sandi.
+        $middleware->trimStrings(except: ['kata_sandi', 'kata_sandi_lama', 'kata_sandi_baru', 'kata_sandi_confirmation']);
+
         // Header keamanan di semua jawaban (keamanan.md, HeaderKeamanan).
         $middleware->append(HeaderKeamanan::class);
 

@@ -220,3 +220,72 @@
   }
 }
 
+
+// ---------------------------------------------------------------- Kartu Foto barang (tahap 10)
+// Ubin 72px berisi foto (dipotong rapi) atau ikon kategori, lalu status, tombol, dan keterangan.
+.s-barang-foto {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+
+  &__ubin.s-ubin-barang {
+    width: 72px;
+    height: 72px;
+    overflow: hidden;
+
+    img {
+      width: 56px;
+      height: 56px;
+    }
+
+    i {
+      color: $hijau-tua;
+      font-size: 32px;
+    }
+  }
+
+  &__isi {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  &__status {
+    margin: 0;
+    color: $teks;
+    font-weight: 600;
+  }
+
+  &__aksi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+
+  // Label tampil sebagai tombol; kolom berkas aslinya tersembunyi tetapi tetap bisa difokus keyboard.
+  &__pilih {
+    cursor: pointer;
+  }
+
+  &__berkas:focus-visible + &__pilih {
+    outline: 2px solid $hijau;
+    outline-offset: 2px;
+  }
+
+  @include media-breakpoint-down(md) {
+    gap: 12px;
+
+    &__ubin.s-ubin-barang {
+      width: 60px;
+      height: 60px;
+
+      img {
+        width: 46px;
+        height: 46px;
+      }
+    }
+  }
+}

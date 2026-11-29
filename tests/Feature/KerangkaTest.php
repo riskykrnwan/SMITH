@@ -28,8 +28,29 @@ class KerangkaTest extends TestCase
         $respons->assertSeeInOrder(['Harian', 'Beranda', 'Catat jual', 'Pesanan online', 'Sisa stok', 'Barang masuk',
             'Pesan ke pemasok', 'Rekap harian', 'Kelola toko', 'Data barang', 'Catatan toko', 'Retur dan penyesuaian',
             'Pemasok', 'Pengaturan']);
-        $respons->assertSee('Masa uji coba');
         $respons->assertSee('href="'.route('rekap').'"', false);
+    }
+
+    public function test_kartu_paket_tersembunyi_secara_bawaan(): void
+    {
+        $this->assertFalse(config('smith.tampil_paket'));
+
+        $this->actingAs($this->toko['pemilik'])->get('/beranda')->assertOk()
+            ->assertDontSee('Masa uji coba')
+            ->assertDontSee('class="s-promo"', false);
+    }
+
+    public function test_kartu_paket_tampil_bila_config_dinyalakan(): void
+    {
+        config(['smith.tampil_paket' => true]);
+
+        $this->actingAs($this->toko['pemilik'])->get('/beranda')->assertOk()
+            ->assertSee('class="s-promo"', false)
+            ->assertSee('Masa uji coba')
+            ->assertSee('href="'.route('pengaturan').'#paket"', false);
+
+        // Pekerja tetap tidak melihatnya.
+        $this->actingAs($this->toko['pekerja'])->get('/jual')->assertOk()->assertDontSee('Masa uji coba');
     }
 
     public function test_menu_pekerja_hanya_empat_item_tanpa_grup_dan_tanpa_kartu_uji_coba(): void

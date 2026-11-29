@@ -11,7 +11,6 @@ use App\Http\Requests\UbahStatusPesananRequest;
 use App\Models\Barang;
 use App\Models\Pesanan;
 use App\Services\PesananService;
-use App\Support\GambarBarang;
 use App\Support\Jumlah;
 use App\Support\Rupiah;
 use App\Support\TampilanPesanan;
@@ -176,7 +175,7 @@ class PesananController extends Controller
             'catatan' => $p->catatan,
             'barang' => $p->item->map(fn ($i) => [
                 'nama' => $i->barang?->nama ?? 'Barang dihapus',
-                'gambar' => $i->barang ? GambarBarang::url($i->barang) : null,
+                'gambar' => $i->barang?->gambar_url,
                 'rincian' => Jumlah::tampil($i->jumlah).' '.($i->barang?->satuanJual?->nama ?? '').' x '.Rupiah::tampil($i->harga_satuan),
                 'subtotal' => Rupiah::tampil($i->subtotal),
             ]),

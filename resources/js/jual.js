@@ -54,7 +54,7 @@ if (akar) {
         if (b.gambar) {
             const img = document.createElement('img');
             img.src = b.gambar;
-            img.alt = '';
+            img.alt = b.nama;
             img.width = 28;
             img.height = 28;
             ubin.append(img);

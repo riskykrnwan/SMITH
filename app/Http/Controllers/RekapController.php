@@ -6,7 +6,6 @@ use App\Enums\StatusStok;
 use App\Http\Requests\RekapRequest;
 use App\Models\Barang;
 use App\Services\RekapService;
-use App\Support\GambarBarang;
 use App\Support\Jumlah;
 use App\Support\Rupiah;
 use Illuminate\Support\Carbon;
@@ -59,7 +58,7 @@ class RekapController extends Controller
             'perMetode' => $rekap->perMetode(),
             'laku' => $rekap->palingSeringDibeli()->map(fn (array $l) => [
                 'nama' => $l['barang']->nama,
-                'gambar' => GambarBarang::url($l['barang']),
+                'gambar' => $l['barang']->gambar_url,
                 'transaksi' => $l['transaksi'],
                 'persen' => $l['persen'],
             ]),
@@ -68,7 +67,7 @@ class RekapController extends Controller
 
                 return [
                     'nama' => $b->nama,
-                    'gambar' => GambarBarang::url($b),
+                    'gambar' => $b->gambar_url,
                     'habis' => $habis,
                     'sisa' => $habis ? 'Habis' : 'Sisa '.$b->teksSisa(),
                     'batas' => Jumlah::tampil($b->batas_pesan).' '.$b->satuanBeli->nama,

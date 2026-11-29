@@ -116,7 +116,7 @@
                                 <li>
                                     <span class="s-ubin-barang">
                                         @if ($b['gambar'])
-                                            <img src="{{ $b['gambar'] }}" alt="" width="24" height="24" loading="lazy" decoding="async">
+                                            <img src="{{ $b['gambar'] }}" alt="{{ $b['nama'] }}" width="24" height="24" loading="lazy" decoding="async">
                                         @else
                                             <i class="ph-duotone ph-package" aria-hidden="true"></i>
                                         @endif

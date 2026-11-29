@@ -97,6 +97,122 @@ if (akar) {
         return combo.querySelector('[role="option"][data-terpilih] .s-combo__opsi-teks')?.textContent.trim() || '';
     }
 
+    // ------------------------------------------------------------ Foto barang (tahap 10)
+    // Foto aktif: foto tersimpan (selama tidak dihapus) atau berkas yang baru dipilih. Tanpa foto aktif,
+    // pratinjau memakai ikon dari aturan GambarBarang di atas. Server tetap memvalidasi (SimpanBarangRequest).
+    const foto = akar.querySelector('[data-s-barang-foto]');
+    const kartuFoto = foto && {
+        gambar: foto.querySelector('[data-s-foto-gambar]'),
+        ikon: foto.querySelector('[data-s-foto-ikon]'),
+        status: foto.querySelector('[data-s-foto-status]'),
+        berkas: foto.querySelector('[data-s-foto-berkas]'),
+        pilih: foto.querySelector('[data-s-foto-pilih]'),
+        hapus: foto.querySelector('[data-s-foto-hapus]'),
+        hapusIsian: foto.querySelector('[data-s-foto-hapus-isian]'),
+        galat: foto.querySelector('[data-s-foto-galat]'),
+        galatTeks: foto.querySelector('[data-s-foto-galat-teks]'),
+    };
+    const adaFotoTersimpan = foto?.dataset.adaFoto === '1';
+    const fotoTersimpan = adaFotoTersimpan ? kartuFoto.gambar.getAttribute('src') : null;
+    let fotoDipilih = null; // object URL berkas yang baru dipilih
+    const JENIS_FOTO = ['image/jpeg', 'image/png', 'image/webp'];
+    const FOTO_MAKS = 2 * 1024 * 1024;
+
+    function fotoAktif() {
+        if (fotoDipilih) {
+            return fotoDipilih;
+        }
+        return kartuFoto && kartuFoto.hapusIsian.value !== '1' ? fotoTersimpan : null;
+    }
+
+    function tampilGalatFoto(pesan) {
+        if (!kartuFoto) {
+            return;
+        }
+        kartuFoto.galat.hidden = !pesan;
+        kartuFoto.galatTeks.textContent = pesan || '';
+        if (pesan) {
+            kartuFoto.berkas.setAttribute('aria-invalid', 'true');
+        } else {
+            kartuFoto.berkas.removeAttribute('aria-invalid');
+        }
+    }
+
+    function pasangGambar(img, ikon, src, alt) {
+        img.hidden = !src;
+        ikon.hidden = Boolean(src);
+        img.alt = alt;
+        if (src && img.getAttribute('src') !== src) {
+            img.setAttribute('src', src);
+        }
+    }
+
+    function perbaruiFoto() {
+        if (!kartuFoto) {
+            return;
+        }
+        const dihapus = kartuFoto.hapusIsian.value === '1';
+        const ada = Boolean(fotoAktif());
+        let status = ada ? 'Memakai foto barang.' : 'Memakai gambar dari kategori.';
+        if (fotoDipilih) {
+            status = 'Foto baru dipakai setelah Anda menyimpan.';
+        } else if (dihapus) {
+            status = 'Foto dihapus setelah Anda menyimpan. Gambar kembali dari kategori.';
+        }
+        kartuFoto.hapus.hidden = !ada;
+        // Teks hanya diganti bila berubah, supaya status (aria-live) tidak dibacakan ulang setiap mengetik.
+        gantiTeks(kartuFoto.pilih, ada ? 'Ganti foto' : 'Pilih foto');
+        gantiTeks(kartuFoto.status, status);
+    }
+
+    function gantiTeks(el, teks) {
+        if (el.textContent.trim() !== teks) {
+            el.textContent = teks;
+        }
+    }
+
+    function lepasFotoDipilih() {
+        if (fotoDipilih) {
+            URL.revokeObjectURL(fotoDipilih);
+            fotoDipilih = null;
+        }
+    }
+
+    if (kartuFoto) {
+        kartuFoto.berkas.addEventListener('change', (event) => {
+            event.stopPropagation();
+            const berkas = kartuFoto.berkas.files[0];
+            lepasFotoDipilih();
+            tampilGalatFoto('');
+            if (berkas) {
+                if (!JENIS_FOTO.includes(berkas.type)) {
+                    kartuFoto.berkas.value = '';
+                    tampilGalatFoto('Foto harus berupa gambar JPG, PNG, atau WebP.');
+                } else if (berkas.size > FOTO_MAKS) {
+                    kartuFoto.berkas.value = '';
+                    tampilGalatFoto('Ukuran foto paling besar 2 MB.');
+                } else {
+                    fotoDipilih = URL.createObjectURL(berkas);
+                    kartuFoto.hapusIsian.value = '0';
+                }
+            }
+            perbarui();
+        });
+
+        // Dengan skrip, "Hapus foto" tidak mengirim form: foto dilepas dari pratinjau dan dihapus saat disimpan.
+        kartuFoto.hapus.addEventListener('click', (event) => {
+            event.preventDefault();
+            lepasFotoDipilih();
+            kartuFoto.berkas.value = '';
+            tampilGalatFoto('');
+            if (adaFotoTersimpan) {
+                kartuFoto.hapusIsian.value = '1';
+            }
+            perbarui();
+            kartuFoto.berkas.focus();
+        });
+    }
+
     function perbarui() {
         const beli = terpilih(isian.beli);
         const jual = terpilih(isian.jual);
@@ -112,11 +228,12 @@ if (akar) {
         pratinjau.nama.textContent = isian.nama.value.trim() || 'Nama barang';
         pratinjau.harga.textContent = rupiah(bacaHarga(isian.harga.value) ?? 0);
         pratinjau.satuan.textContent = jual || 'satuan';
-        const src = gambar(isian.nama.value, terpilih(isian.kategori));
-        pratinjau.gambar.hidden = !src;
-        pratinjau.ikon.hidden = Boolean(src);
-        if (src && pratinjau.gambar.getAttribute('src') !== src) {
-            pratinjau.gambar.setAttribute('src', src);
+        const src = fotoAktif() || gambar(isian.nama.value, terpilih(isian.kategori));
+        const alt = isian.nama.value.trim() || 'Gambar barang';
+        pasangGambar(pratinjau.gambar, pratinjau.ikon, src, alt);
+        if (kartuFoto) {
+            pasangGambar(kartuFoto.gambar, kartuFoto.ikon, src, alt);
+            perbaruiFoto();
         }
     }
 

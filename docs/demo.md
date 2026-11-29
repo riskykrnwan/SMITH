@@ -13,18 +13,23 @@ Demo memakai **data contoh** (Toko Berkah Jaya, Beras, Minyak goreng, dan seteru
    ```
    php artisan migrate:fresh --seed
    ```
-3. **Ubah `.env` untuk demo** (lalu jalankan `php artisan config:clear` bila konfigurasi pernah di-cache):
+3. **Hubungkan folder foto barang** (sekali per komputer). Foto barang yang diunggah disimpan di `storage/app/public/barang/`; perintah ini membuat tautan `public/storage` supaya fotonya bisa dibuka di peramban:
+   ```
+   php artisan storage:link
+   ```
+   Barang tanpa foto tetap memakai ikon kategori, jadi langkah ini hanya perlu bila Anda mengunggah foto.
+4. **Ubah `.env` untuk demo** (lalu jalankan `php artisan config:clear` bila konfigurasi pernah di-cache):
    ```
    APP_NAME=SMITH
    APP_DEBUG=false
    ```
    Biarkan `APP_ENV=local`. Dengan `APP_DEBUG=false` halaman galat tampil sebagai halaman SMITH tanpa detail teknis, dan halaman uji `/_ui` tidak terdaftar. Jangan menyetel `SESSION_SECURE_COOKIE=true` karena demo memakai `http`. Isi `SMITH_WHATSAPP_TIM=62...` bila ingin tombol "Minta dibantu" dan "Tanya lewat WhatsApp" tampil; kosong pun tidak apa-apa.
-4. **Jalankan server agar bisa dibuka dari HP di Wi-Fi yang sama:**
+5. **Jalankan server agar bisa dibuka dari HP di Wi-Fi yang sama:**
    ```
    php artisan serve --host=0.0.0.0 --port=8000
    ```
-5. **Cari IP laptop** (Windows: `ipconfig`, lihat "IPv4 Address" di adaptor Wi-Fi, mis. `192.168.1.10`; macOS/Linux: `ip addr` atau `ifconfig`). Dari HP buka `http://192.168.1.10:8000`. Bila tidak terbuka, izinkan PHP di Windows Firewall untuk jaringan privat.
-6. **Kamera pemindai barcode di HP Android** butuh asal yang dianggap aman. Di Chrome Android buka `chrome://flags`, cari **"Insecure origins treated as secure"**, isi `http://192.168.1.10:8000` (IP laptop Anda), pilih Enabled, lalu Relaunch. Di laptop sendiri (`http://localhost:8000`) kamera sudah boleh dipakai.
+6. **Cari IP laptop** (Windows: `ipconfig`, lihat "IPv4 Address" di adaptor Wi-Fi, mis. `192.168.1.10`; macOS/Linux: `ip addr` atau `ifconfig`). Dari HP buka `http://192.168.1.10:8000`. Bila tidak terbuka, izinkan PHP di Windows Firewall untuk jaringan privat.
+7. **Kamera pemindai barcode di HP Android** butuh asal yang dianggap aman. Di Chrome Android buka `chrome://flags`, cari **"Insecure origins treated as secure"**, isi `http://192.168.1.10:8000` (IP laptop Anda), pilih Enabled, lalu Relaunch. Di laptop sendiri (`http://localhost:8000`) kamera sudah boleh dipakai.
 
 ## b. Akun contoh
 
@@ -95,10 +100,11 @@ Kontrol keamanan utama (rincian di `docs/desain/keamanan.md`):
 | `Failed to listen on 0.0.0.0:8000` | Port 8000 dipakai program lain (mis. server lama) | Tutup server lama, atau pakai `--port=8001` |
 | HP tidak bisa membuka alamat | Beda Wi-Fi, IP salah, atau diblokir firewall | Pastikan satu jaringan, cek `ipconfig`, izinkan PHP di firewall |
 | Tampilan tanpa gaya di HP | `npm run dev` berjalan (ada `public/hot`) atau aset belum dibangun | Hentikan `npm run dev`, hapus `public/hot`, jalankan `npm run build` |
-| Kamera ditolak atau tidak muncul | Alamat `http://IP` tidak dianggap aman, atau izin kamera ditolak | Aktifkan flag "Insecure origins treated as secure" (bagian a.6), izinkan kamera di pengaturan situs Chrome |
+| Kamera ditolak atau tidak muncul | Alamat `http://IP` tidak dianggap aman, atau izin kamera ditolak | Aktifkan flag "Insecure origins treated as secure" (bagian a.7), izinkan kamera di pengaturan situs Chrome |
 | Barang tidak tampil di toko online | Stok 0 (mis. Air mineral di data contoh) atau "Tampilkan di toko online" mati | Catat Barang masuk atau hitung ulang; nyalakan "Tampilkan di toko online" di Ubah barang |
 | Toko online "belum menerima pesanan" | Pengaturan "Terima pesanan online" mati | Nyalakan di Pengaturan |
 | "Terlalu banyak..." saat mendaftar, masuk, atau memesan | Batas per IP (semua jendela di laptop yang sama memakai IP yang sama) | Tunggu sesuai hitung mundur, atau jalankan `php artisan cache:clear` sebelum demo |
+| Foto barang tidak tampil (gambar rusak) | Tautan `public/storage` belum dibuat | Jalankan `php artisan storage:link` (bagian a.3) |
 | "Halaman kedaluwarsa" (419) | Form terbuka terlalu lama atau sesi habis | Muat ulang halaman, masuk lagi |
 | Tombol Kirim lewat WhatsApp tidak ada | Pemasok belum punya nomor sah | Lengkapi nomor di Pemasok (data contoh sudah berisi nomor contoh) |
 

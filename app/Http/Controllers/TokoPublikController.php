@@ -11,7 +11,6 @@ use App\Models\Pesanan;
 use App\Models\Scopes\TokoScope;
 use App\Models\Toko;
 use App\Services\PesananService;
-use App\Support\GambarBarang;
 use App\Support\Jumlah;
 use App\Support\TampilanPesanan;
 use App\Support\TokoSaatIni;
@@ -52,7 +51,7 @@ class TokoPublikController extends Controller
                 'nama' => $b->nama,
                 'harga' => $b->harga_jual,
                 'satuan' => $b->satuanJual->nama,
-                'gambar' => GambarBarang::url($b),
+                'gambar' => $b->gambar_url,
                 'kategori' => $b->kategori_id,
                 // Stepper bilangan bulat: paling banyak stok utuh saat ini.
                 'maks' => (int) Jumlah::bulatBawah($b->stok_jual),

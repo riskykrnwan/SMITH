@@ -32,6 +32,24 @@ class MasukRequest extends FormRequest
         return true;
     }
 
+    /**
+     * Nama pengguna selalu huruf kecil tanpa spasi (<nama pendek>.<slug toko>, SimpanPekerjaRequest dan
+     * PendaftaranService), dan nomor HP disimpan hanya angka. Keyboard HP sering menambah spasi setelah titik
+     * ("kasir1. berkah-jaya") dan membuat huruf pertama besar, jadi semua spasi (termasuk spasi tak terputus dan
+     * spasi lebar nol) dibuang dan hurufnya dikecilkan sebelum dicek. Batas percobaan dan log ikut memakai nilai
+     * ini. Kata sandi tidak diubah sama sekali.
+     */
+    protected function prepareForValidation(): void
+    {
+        $nama = $this->input('nama_pengguna');
+
+        if (is_string($nama)) {
+            $this->merge([
+                'nama_pengguna' => mb_strtolower(preg_replace('/[\s\p{Z}\x{200B}-\x{200D}\x{2060}\x{FEFF}]+/u', '', $nama) ?? $nama),
+            ]);
+        }
+    }
+
     public function rules(): array
     {
         return [

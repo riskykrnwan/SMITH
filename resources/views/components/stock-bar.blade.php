@@ -16,7 +16,7 @@
 <div {{ $attributes->class(['s-bilah-stok', 's-bilah-stok--habis' => $habis]) }}>
     <span class="s-ubin-barang">
         @if ($gambar)
-            <img src="{{ $gambar }}" alt="" width="26" height="26" loading="lazy" decoding="async">
+            <img src="{{ $gambar }}" alt="{{ $nama }}" width="26" height="26" loading="lazy" decoding="async">
         @else
             <i class="ph-duotone ph-package" aria-hidden="true"></i>
         @endif

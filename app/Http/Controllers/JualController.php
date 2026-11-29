@@ -10,7 +10,6 @@ use App\Http\Requests\SimpanPenjualanRequest;
 use App\Models\Barang;
 use App\Models\Penjualan;
 use App\Services\StokService;
-use App\Support\GambarBarang;
 use App\Support\Jumlah;
 use App\Support\Rupiah;
 use Illuminate\Http\RedirectResponse;
@@ -116,7 +115,7 @@ class JualController extends Controller
             'nama' => $b->nama,
             'harga' => $b->harga_jual,
             'satuan' => $b->satuanJual->nama,
-            'gambar' => GambarBarang::url($b),
+            'gambar' => $b->gambar_url,
             'kategori_id' => $b->kategori_id,
             'barcode' => $b->kode_barcode,
             'status' => $status->value,

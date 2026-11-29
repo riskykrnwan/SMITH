@@ -76,7 +76,7 @@
                                 <li @class(['s-laku__baris', 's-laku__baris--utama' => $i === 0])>
                                     <span class="s-ubin-barang s-laku__ubin">
                                         @if ($r['gambar'])
-                                            <img src="{{ $r['gambar'] }}" alt="" width="22" height="22" loading="lazy" decoding="async">
+                                            <img src="{{ $r['gambar'] }}" alt="{{ $r['nama'] }}" width="22" height="22" loading="lazy" decoding="async">
                                         @else
                                             <i class="ph-duotone ph-package" aria-hidden="true"></i>
                                         @endif
@@ -129,7 +129,7 @@
                                     <span class="s-barang">
                                         <span class="s-ubin-barang s-ubin-barang--kecil">
                                             @if ($a['gambar'])
-                                                <img src="{{ $a['gambar'] }}" alt="" width="26" height="26" loading="lazy" decoding="async">
+                                                <img src="{{ $a['gambar'] }}" alt="{{ $a['nama'] }}" width="26" height="26" loading="lazy" decoding="async">
                                             @else
                                                 <i class="ph-duotone ph-package" aria-hidden="true"></i>
                                             @endif
@@ -159,7 +159,7 @@
                                 <li class="s-analisis-hp">
                                     <span class="s-ubin-barang">
                                         @if ($a['gambar'])
-                                            <img src="{{ $a['gambar'] }}" alt="" width="24" height="24" loading="lazy" decoding="async">
+                                            <img src="{{ $a['gambar'] }}" alt="{{ $a['nama'] }}" width="24" height="24" loading="lazy" decoding="async">
                                         @else
                                             <i class="ph-duotone ph-package" aria-hidden="true"></i>
                                         @endif

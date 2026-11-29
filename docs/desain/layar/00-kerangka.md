@@ -22,6 +22,8 @@ Pekerja: Catat jual, Pesanan online (dengan lencana), Sisa stok, Catatan toko (t
 
 Menu baru (Pesanan online, Catatan toko) ditambahkan untuk tugas MIS 10 dan 11; acuan: `screenshot/baru/MenuBaruHPBuka.png`, `MenuBaruPekerjaHPBuka.png`, dan sidebar di papan laptop baru. Dengan 12 item, sidebar laptop setinggi 800px tidak muat bersama kartu "Masa uji coba": daftar menu boleh digulir (overflow-y auto) dan kartu tetap di dasar.
 
+**Kartu "Masa uji coba" disembunyikan (tahap 10)** sampai fitur langganan dibuat. Kartu hanya tampil bila `config('smith.tampil_paket')` bernilai true (env `SMITH_TAMPIL_PAKET`, bawaan `false`), dan tetap hanya untuk pemilik toko berpaket uji coba. Kolom `toko.paket` tetap ada dan tetap diisi; bagian Paket di Pengaturan tidak berubah.
+
 Item aktif mengikuti halaman. Riwayat menandai "Sisa stok" aktif, Tambah barang menandai "Data barang" aktif. Laptop: item aktif punya garis hijau 4px (radius kanan 4px) di tepi kiri sidebar.
 
 ## Top bar

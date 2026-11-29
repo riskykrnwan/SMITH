@@ -64,7 +64,7 @@ if (katalog) {
                 if (el.dataset.gambar) {
                     const img = document.createElement('img');
                     img.src = el.dataset.gambar;
-                    img.alt = '';
+                    img.alt = el.dataset.nama;
                     img.width = 22;
                     img.height = 22;
                     ubin.append(img);

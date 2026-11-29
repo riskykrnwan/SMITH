@@ -4,7 +4,9 @@ namespace App\Models;
 
 use App\Enums\StatusStok;
 use App\Models\Concerns\MilikToko;
+use App\Support\GambarBarang;
 use App\Support\Jumlah;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -36,6 +38,15 @@ class Barang extends Model
             'tampil_di_kasir' => 'boolean',
             'tampil_online' => 'boolean',
         ];
+    }
+
+    /**
+     * URL gambar barang untuk semua tampilan: foto unggahan bila ada, kalau tidak ikon kategori
+     * (GambarBarang), atau null = ikon paket Phosphor. Muat relasi kategori lebih dulu di daftar.
+     */
+    protected function gambarUrl(): Attribute
+    {
+        return Attribute::get(fn (): ?string => GambarBarang::url($this));
     }
 
     public function kategori(): BelongsTo

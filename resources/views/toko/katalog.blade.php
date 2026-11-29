@@ -44,7 +44,7 @@
                             data-satuan="{{ $b['satuan'] }}" data-gambar="{{ $b['gambar'] }}" data-kategori="{{ $b['kategori'] }}">
                             <span class="s-ubin-barang s-toko-barang__ubin">
                                 @if ($b['gambar'])
-                                    <img src="{{ $b['gambar'] }}" alt="" width="30" height="30" loading="lazy" decoding="async">
+                                    <img src="{{ $b['gambar'] }}" alt="{{ $b['nama'] }}" width="30" height="30" loading="lazy" decoding="async">
                                 @else
                                     <i class="ph-duotone ph-package" aria-hidden="true"></i>
                                 @endif

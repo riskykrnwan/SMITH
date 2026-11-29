@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Services\BerandaService;
-use App\Support\GambarBarang;
 use App\Support\Jumlah;
 use App\Support\Rupiah;
 use App\Support\SaranPesan;
@@ -62,7 +61,7 @@ class BerandaController extends Controller
 
                 return [
                     'nama' => $b->nama,
-                    'gambar' => GambarBarang::url($b),
+                    'gambar' => $b->gambar_url,
                     'habis' => $habis,
                     'sisa' => $habis ? 'Habis' : $b->teksSisa(),
                     'persen' => max(0, min(100, $persen)),
@@ -72,7 +71,7 @@ class BerandaController extends Controller
             'jumlahPerluDipesan' => $perlu['jumlah'],
             'laku' => $laku->map(fn (array $r) => [
                 'nama' => $r['barang']->nama,
-                'gambar' => GambarBarang::url($r['barang']),
+                'gambar' => $r['barang']->gambar_url,
                 'transaksi' => $r['transaksi'],
                 'persen' => (int) round($r['transaksi'] / $puncakLaku * 100),
             ]),

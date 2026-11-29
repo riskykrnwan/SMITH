@@ -185,11 +185,20 @@ button.s-tombol-tanggal {
     height: 42px;
   }
 
+  // Foto unggahan (tahap 10) memakai ukuran yang sama dengan ikon kategori, dipotong rapi ke kotak.
   img {
     display: block;
     width: 28px;
     height: 28px;
+    object-fit: cover;
+    border-radius: $radius-ubin * 0.5;
   }
+}
+
+// Bulatan gambar barang di kartu Kondisi stok: foto juga dipotong rapi.
+.s-kondisi__bulat img {
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 // Ringkasan barang: ubin + nama tebal + detail kecil abu. Dipakai di sel tabel dan daftar baris HP.

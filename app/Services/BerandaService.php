@@ -7,7 +7,6 @@ use App\Models\Barang;
 use App\Models\NotaMasuk;
 use App\Models\Penjualan;
 use App\Models\Pesanan;
-use App\Support\GambarBarang;
 use App\Support\Jumlah;
 use App\Support\SaranPesan;
 use Illuminate\Support\Carbon;
@@ -301,7 +300,7 @@ class BerandaService
                     'barang' => $b,
                     'nama' => $b->nama,
                     'kategori' => $b->kategori?->nama,
-                    'gambar' => GambarBarang::url($b),
+                    'gambar' => $b->gambar_url,
                     'satuan' => $satuan,
                     'terjual' => Jumlah::tampil($jumlah).' '.$satuan,
                     'rata' => self::tampilRata($hasil['rata']).' '.$satuan,

@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Enums\StatusStok;
 use App\Models\Barang;
-use App\Support\GambarBarang;
 use App\Support\Jumlah;
 use App\Support\PesanPemasok;
 use Illuminate\Http\Request;
@@ -90,7 +89,7 @@ class PesanPemasokController extends Controller
         return [
             'id' => $b->id,
             'nama' => $b->nama,
-            'gambar' => GambarBarang::url($b),
+            'gambar' => $b->gambar_url,
             'keterangan' => $keterangan,
             'habis' => $habis,
             'jumlah' => $jumlah,

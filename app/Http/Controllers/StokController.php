@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Barang;
 use App\Models\RiwayatStok;
-use App\Support\GambarBarang;
 use App\Support\Jumlah;
 use App\Support\RiwayatBarang;
 use Illuminate\Http\Request;
@@ -88,7 +87,7 @@ class StokController extends Controller
 
         return view('stok.riwayat', [
             'barang' => $barang,
-            'gambar' => GambarBarang::url($barang),
+            'gambar' => $barang->gambar_url,
             'asal' => collect([$barang->kategori?->nama, $barang->pemasok ? 'dari '.$barang->pemasok->nama : null])->filter()->implode(', '),
             'sisa' => $barang->teksSisa(),
             'setara' => $barang->teksSetara(),
@@ -111,7 +110,7 @@ class StokController extends Controller
             'barang' => $b,
             'nama' => $b->nama,
             'kategori' => $b->kategori?->nama,
-            'gambar' => GambarBarang::url($b),
+            'gambar' => $b->gambar_url,
             'sisa' => $b->teksSisa(),
             'setara' => $b->teksSetara(),
             'batas' => Jumlah::tampil($b->batas_pesan).' '.$beli,

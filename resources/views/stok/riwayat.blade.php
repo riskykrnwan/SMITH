@@ -19,7 +19,7 @@
             <div class="s-riwayat__barang">
                 <span class="s-ubin-barang s-riwayat__ubin">
                     @if ($gambar)
-                        <img src="{{ $gambar }}" alt="" width="42" height="42">
+                        <img src="{{ $gambar }}" alt="{{ $barang->nama }}" width="42" height="42">
                     @else
                         <i class="ph-duotone ph-package" aria-hidden="true"></i>
                     @endif

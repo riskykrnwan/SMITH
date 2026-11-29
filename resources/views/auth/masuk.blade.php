@@ -72,7 +72,7 @@
                         <form method="POST" action="{{ route('masuk.kirim') }}" class="s-tamu__form" novalidate data-s-masuk-akun>
                             @csrf
                             <x-field label="Nama pengguna atau nomor HP" name="nama_pengguna" placeholder="contoh: kasir1"
-                                autocomplete="username" autocapitalize="none" spellcheck="false" aria-required="true"
+                                autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" aria-required="true"
                                 :galat="$galatNama" />
 
                             <x-field label="Kata sandi" name="kata_sandi" sandi autocomplete="current-password" aria-required="true">

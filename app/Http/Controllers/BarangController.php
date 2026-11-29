@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Exceptions\AturanStokException;
+use App\Exceptions\FotoBarangException;
 use App\Http\Requests\SimpanBarangRequest;
 use App\Models\Barang;
 use App\Models\Kategori;
@@ -17,6 +18,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 /**
@@ -39,7 +41,7 @@ class BarangController extends Controller
                 'barang' => $b,
                 'nama' => $b->nama,
                 'kategori' => $b->kategori?->nama,
-                'gambar' => GambarBarang::url($b),
+                'gambar' => $b->gambar_url,
                 'dibeli' => $b->satuanBeli->nama.', isi '.Jumlah::tampil($b->isi_per_satuan_beli).' '.$b->satuanJual->nama,
                 'harga' => Rupiah::tampil($b->harga_jual).' / '.$b->satuanJual->nama,
                 'batas' => Jumlah::tampil($b->batas_pesan).' '.$b->satuanBeli->nama,
@@ -61,7 +63,7 @@ class BarangController extends Controller
 
     public function store(SimpanBarangRequest $request, BarangService $layanan): RedirectResponse
     {
-        $barang = $layanan->simpan($request->user(), null, $request->dataBarang());
+        $barang = $this->simpan($layanan, $request, null);
 
         return redirect()->route('barang.index')
             ->with('barang_kabar', "{$barang->nama} disimpan. Barang ini sudah ada di Catat jual, Sisa stok, dan Barang masuk.");
@@ -77,7 +79,7 @@ class BarangController extends Controller
     public function update(SimpanBarangRequest $request, Barang $barang, BarangService $layanan): RedirectResponse
     {
         Gate::authorize('kelola', $barang);
-        $barang = $layanan->simpan($request->user(), $barang, $request->dataBarang());
+        $barang = $this->simpan($layanan, $request, $barang);
 
         return redirect()->route('barang.index')->with('barang_kabar', "Perubahan {$barang->nama} disimpan.");
     }
@@ -97,6 +99,16 @@ class BarangController extends Controller
 
         return redirect()->route('barang.index')
             ->with('barang_kabar', "{$barang->nama} dihapus. Riwayat stok dan penjualannya tetap tersimpan.");
+    }
+
+    /** Foto yang lolos validasi tetapi tidak bisa dibaca GD (berkas rusak) kembali ke form sebagai galat kolom foto. */
+    private function simpan(BarangService $layanan, SimpanBarangRequest $request, ?Barang $barang): Barang
+    {
+        try {
+            return $layanan->simpan($request->user(), $barang, $request->dataBarang());
+        } catch (FotoBarangException $e) {
+            throw ValidationException::withMessages(['foto' => $e->getMessage()]);
+        }
     }
 
     /** Data form tambah dan ubah. Nilai lama (old) diambil x-field dan x-combobox sendiri. */
@@ -133,7 +145,8 @@ class BarangController extends Controller
                 'tampil_online' => $barang?->tampil_online ?? false,
             ],
             'satuanJualTerkunci' => $terkunci,
-            'gambar' => $barang ? GambarBarang::url($barang) : null,
+            'gambar' => $barang?->gambar_url,
+            'adaFoto' => (bool) $barang?->foto_path,
             'petaGambar' => GambarBarang::peta(),
             'galatHapus' => session('barang_galat'),
         ];

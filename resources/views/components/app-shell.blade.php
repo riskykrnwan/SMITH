@@ -13,7 +13,8 @@
     $pemberitahuan = $menu->pemberitahuan();
     $peran = $pengguna->adalahPemilik() ? 'Pemilik' : 'Pekerja';
     $inisial = mb_strtoupper(mb_substr($pengguna->nama, 0, 1));
-    $ujiCoba = $pengguna->adalahPemilik() && $pengguna->toko?->paket === 'uji_coba';
+    // Kartu paket disembunyikan sampai fitur langganan dibuat (config smith.tampil_paket, 00-kerangka.md).
+    $ujiCoba = config('smith.tampil_paket') && $pengguna->adalahPemilik() && $pengguna->toko?->paket === 'uji_coba';
 @endphp
 
 <x-layouts.dasar :judul="$judul" class="s-badan-aplikasi">

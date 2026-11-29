@@ -36,7 +36,7 @@
                     @foreach ($perlu->take(3) as $b)
                         <span class="s-kondisi__bulat">
                             @if ($b['gambar'])
-                                <img src="{{ $b['gambar'] }}" alt="" width="24" height="24" loading="lazy" decoding="async">
+                                <img src="{{ $b['gambar'] }}" alt="{{ $b['nama'] }}" width="24" height="24" loading="lazy" decoding="async">
                             @else
                                 <i class="ph-duotone ph-package"></i>
                             @endif

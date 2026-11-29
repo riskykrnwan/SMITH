@@ -44,7 +44,7 @@
                                 <li class="s-laku__baris">
                                     <span class="s-ubin-barang s-ubin-barang--kecil">
                                         @if ($r['gambar'])
-                                            <img src="{{ $r['gambar'] }}" alt="" width="28" height="28" loading="lazy" decoding="async">
+                                            <img src="{{ $r['gambar'] }}" alt="{{ $r['nama'] }}" width="28" height="28" loading="lazy" decoding="async">
                                         @else
                                             <i class="ph-duotone ph-package" aria-hidden="true"></i>
                                         @endif
@@ -80,7 +80,7 @@
                                 <li class="s-rekap-perlu__baris">
                                     <span class="s-ubin-barang s-ubin-barang--kecil">
                                         @if ($b['gambar'])
-                                            <img src="{{ $b['gambar'] }}" alt="" width="28" height="28" loading="lazy" decoding="async">
+                                            <img src="{{ $b['gambar'] }}" alt="{{ $b['nama'] }}" width="28" height="28" loading="lazy" decoding="async">
                                         @else
                                             <i class="ph-duotone ph-package" aria-hidden="true"></i>
                                         @endif
