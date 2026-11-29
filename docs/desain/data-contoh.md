@@ -28,6 +28,8 @@ Tanggal contoh: **Senin, 7 Des 2026**. Jam contoh penjualan terakhir: 10.42.
 | Agen Sembako Maju | 08xx xxxx xxxx | Beras, minyak goreng, gula pasir, mi instan |
 | Distributor Minuman | 08xx xxxx xxxx | Air mineral |
 
+Desain menyamarkan nomor. Seeder memakai nomor contoh berformat sah yang jelas bukan nomor nyata (tahap 9): Agen Sembako Maju `081200000001`, Distributor Minuman `081200000002`, supaya tombol "Kirim lewat WhatsApp" tampil saat demo.
+
 ## Barang
 
 | Barang | Kategori | Dibeli per | Isi | Dijual per | Harga jual | Batas pesan | Sisa (satuan beli) | Setara (satuan jual) | Status |
@@ -46,7 +48,7 @@ Harga beli yang muncul di desain (hanya di layar Barang masuk): minyak goreng Rp
 
 - **Satuan beli:** karton, dus, bal, karung, sak, papan, renteng, pak, lusin, kodi, slop, ikat
 - **Satuan jual:** botol, bungkus, sachet, butir, pcs, kg, gram, liter, papan, renteng, pak
-- **Kategori:** Sembako, Makanan, Minuman, Bumbu dan saus, Kemasan, Sabun dan kebersihan
+- **Kategori (18, tahap 9):** Sembako, Telur dan bahan segar, Makanan, Makanan ringan, Permen dan cokelat, Roti dan kue, Makanan beku, Minuman, Kopi dan teh, Susu, Bumbu dan saus, Sabun dan kebersihan, Kebersihan rumah, Bayi dan kewanitaan, Obat dan kesehatan, Rumah tangga, Gas dan galon, Kemasan. Setiap kategori punya ikon otomatis (`App\Support\GambarBarang`: nama barang, lalu kategori, lalu kata kunci sinonim, lalu ikon paket; ikon baru di `public/aset/kategori-*.svg`). Toko yang sudah ada tidak diubah; kategori lama tetap dipakai dan tetap mendapat ikon lewat nama atau sinonim.
 - **Jenis toko (panduan awal):** Kebutuhan harian, Kelontong, Sembako, Grosir kecil, Minimarket, dan "Jenis lain" yang diketik pengguna
 
 Daftar ini adalah isi awal. Pengguna dapat menambah lewat combobox, dan tambahan disimpan per toko.

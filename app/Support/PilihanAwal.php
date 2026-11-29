@@ -12,7 +12,12 @@ use App\Models\Toko;
  */
 final class PilihanAwal
 {
-    public const KATEGORI = ['Sembako', 'Makanan', 'Minuman', 'Bumbu dan saus', 'Kemasan', 'Sabun dan kebersihan'];
+    /** 18 kategori awal (tahap 9), masing-masing punya ikon di GambarBarang. Toko lama tidak diubah. */
+    public const KATEGORI = [
+        'Sembako', 'Telur dan bahan segar', 'Makanan', 'Makanan ringan', 'Permen dan cokelat', 'Roti dan kue',
+        'Makanan beku', 'Minuman', 'Kopi dan teh', 'Susu', 'Bumbu dan saus', 'Sabun dan kebersihan',
+        'Kebersihan rumah', 'Bayi dan kewanitaan', 'Obat dan kesehatan', 'Rumah tangga', 'Gas dan galon', 'Kemasan',
+    ];
 
     public const SATUAN_BELI = ['karton', 'dus', 'bal', 'karung', 'sak', 'papan', 'renteng', 'pak', 'lusin', 'kodi', 'slop', 'ikat'];
 

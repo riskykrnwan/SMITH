@@ -77,11 +77,15 @@ if (akar) {
         return `1 ${beli} berisi ${isi || '...'} ${jual}. Barang masuk dicatat per ${beli}, penjualan per ${jual}, dan stok tampil dalam keduanya.`;
     }
 
-    // Aturan GambarBarang: kata di nama barang dulu, lalu kategori.
+    // Aturan GambarBarang (tahap 9): kata di nama barang dulu, lalu nama kategori, lalu kata kunci sinonim di nama
+    // barang atau nama kategori; tanpa kecocokan = ikon paket.
+    const kataDari = (teks) => kecil(teks).split(/[^a-z0-9]+/).filter(Boolean);
     function gambar(nama, kategori) {
-        const kata = kecil(nama).split(/[^a-z0-9]+/).filter(Boolean);
+        const kata = kataDari(nama);
         const dariNama = kata.map((k) => peta.nama?.[k]).find(Boolean);
-        return dariNama || peta.kategori?.[kecil(kategori)] || null;
+        const dariKategori = peta.kategori?.[kecil(kategori).replace(/\s+/g, ' ')];
+        const dariSinonim = [...kata, ...kataDari(kategori)].map((k) => peta.sinonim?.[k]).find(Boolean);
+        return dariNama || dariKategori || dariSinonim || null;
     }
 
     // Teks pilihan yang terpilih di combobox (bukan yang sedang diketik), atau nilai kolom biasa.

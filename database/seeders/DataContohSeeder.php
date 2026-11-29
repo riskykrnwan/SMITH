@@ -137,9 +137,10 @@ class DataContohSeeder extends Seeder
         // Kategori dan satuan awal sama dengan toko yang baru mendaftar (data-contoh.md "Daftar pilihan awal").
         ['kategori' => $kategori, 'satuan' => $this->satuan] = PilihanAwal::isi($this->toko);
 
-        // Nomor WhatsApp di desain disamarkan ("08xx xxxx xxxx"); disimpan apa adanya sebagai contoh.
-        $this->pemasok['agen'] = Pemasok::create(['toko_id' => $this->toko->id, 'nama' => 'Agen Sembako Maju', 'no_whatsapp' => '08xx xxxx xxxx']);
-        $this->pemasok['minuman'] = Pemasok::create(['toko_id' => $this->toko->id, 'nama' => 'Distributor Minuman', 'no_whatsapp' => '08xx xxxx xxxx']);
+        // Nomor contoh berformat sah (tahap 9) supaya tombol "Kirim lewat WhatsApp" di Pesan ke pemasok tampil saat demo.
+        // Jelas bukan nomor nyata: 0812 0000 0001 dan 0812 0000 0002. Desain menyamarkannya sebagai "08xx xxxx xxxx".
+        $this->pemasok['agen'] = Pemasok::create(['toko_id' => $this->toko->id, 'nama' => 'Agen Sembako Maju', 'no_whatsapp' => '081200000001']);
+        $this->pemasok['minuman'] = Pemasok::create(['toko_id' => $this->toko->id, 'nama' => 'Distributor Minuman', 'no_whatsapp' => '081200000002']);
 
         $data = [
             'beras' => ['Beras', 'Sembako', 'karung', 25, 'kg', 14_000, 2, 'agen'],

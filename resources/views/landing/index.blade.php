@@ -15,7 +15,8 @@
     ];
 
     $peran = [
-        ['Catat jual', true], ['Sisa stok', true], ['Beranda', false], ['Barang masuk', false], ['Pesan ke pemasok', false],
+        // Keputusan 11: pekerja membuka Catat jual, Pesanan online, Sisa stok, dan Catatan toko (baca saja).
+        ['Catat jual', true], ['Pesanan online', true], ['Sisa stok', true], ['Catatan toko', true], ['Beranda', false], ['Barang masuk', false], ['Pesan ke pemasok', false],
         ['Rekap harian', false], ['Data barang dan harga', false], ['Akun pekerja dan paket', false],
     ];
 
@@ -28,8 +29,8 @@
     $tanya = [
         ['Apakah SMITH bisa dipakai di HP?', 'Bisa. SMITH dibuka lewat browser dan tampilannya menyesuaikan HP, tablet, maupun laptop. Tidak perlu memasang aplikasi dari Play Store.'],
         ['Bagaimana kalau barang dibeli per karton tapi dijual per botol?', 'Atur isi satu karton di data barang. Setelah itu barang masuk dicatat per karton, penjualan per botol, dan sisa stok dihitung otomatis.'],
-        ['Siapa yang membuat akun pekerja?', 'Pemilik, dari halaman Pengaturan. Pekerja hanya melihat Catat jual dan Sisa stok.'],
-        ['Data barang saya banyak. Harus diketik satu per satu?', 'Tidak harus. Data bisa diimpor dari file Excel, atau pilih paket Pendampingan supaya tim kami yang mengisinya.'],
+        ['Siapa yang membuat akun pekerja?', 'Pemilik, dari halaman Pengaturan. Pekerja hanya melihat Catat jual, Pesanan online, Sisa stok, dan Catatan toko.'],
+        ['Data barang saya banyak. Harus diketik satu per satu?', 'Impor dari Excel sedang dikembangkan; untuk sekarang barang ditambah lewat Data barang.'],
         ['Berapa harganya?', 'Selama masa uji coba tidak dipungut biaya. Harga setiap paket diumumkan setelah uji coba selesai.'],
     ];
 @endphp
@@ -243,7 +244,7 @@ Terima kasih.</span>
             <div class="s-landing__wadah s-landing-peran__isi">
                 <div class="s-landing-peran__teks">
                     <h2 id="judul-peran" class="s-landing__h2">Pemilik dan pekerja melihat menu yang berbeda</h2>
-                    <p class="s-landing__sub">Pekerja cukup dua halaman untuk bekerja. Harga, data barang, dan rekap uang tetap di tangan pemilik.</p>
+                    <p class="s-landing__sub">Pekerja cukup membuka Catat jual, Pesanan online, Sisa stok, dan Catatan toko. Harga, data barang, dan rekap uang tetap di tangan pemilik.</p>
                     <span class="s-landing-peran__ilustrasi">
                         <img src="{{ asset('aset/ilustrasi-peran-dua-hp.svg') }}" alt="" width="200" height="165" loading="lazy" decoding="async">
                     </span>

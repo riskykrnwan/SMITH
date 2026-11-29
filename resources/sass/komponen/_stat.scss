@@ -68,7 +68,9 @@
     grid-template-areas:
       'ubin label catatan'
       'ubin nilai catatan';
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    // Kolom angka paling sempit selebar angkanya (tahap 9: "Rp1.200.000" sempat melewati kolomnya dan merapat ke
+    // catatan); catatan di kanan yang membungkus.
+    grid-template-columns: auto minmax(min-content, 1fr) minmax(0, auto);
     gap: 0 12px;
     padding: 12px 0;
     border-radius: 0;
@@ -87,6 +89,7 @@
 
     .s-stat__nilai {
       align-self: start;
+      white-space: nowrap;
       font-size: 20px;
       line-height: 1.35;
       letter-spacing: -.01em;

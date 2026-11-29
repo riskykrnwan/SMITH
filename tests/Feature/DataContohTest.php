@@ -122,6 +122,20 @@ class DataContohTest extends TestCase
             ->assertDontSeeText('Air mineral');
     }
 
+    public function test_pemasok_contoh_punya_nomor_sah_dan_tombol_whatsapp_tampil(): void
+    {
+        $this->assertSame(['081200000001', '081200000002'],
+            \App\Models\Pemasok::withoutGlobalScopes()->orderBy('nama')->pluck('no_whatsapp')->all());
+
+        $pemilik = Pengguna::where('nama_pengguna', 'pemilik.berkah-jaya')->sole();
+        $html = $this->actingAs($pemilik)->get('/pesan-pemasok')->assertOk()
+            ->assertSeeText('WhatsApp 0812 0000 0001')
+            ->assertDontSeeText('Lengkapi nomor di Pemasok')
+            ->getContent();
+        $this->assertStringContainsString('https://wa.me/6281200000001?text=', $html);
+        $this->assertStringContainsString('https://wa.me/6281200000002?text=', $html);
+    }
+
     public function test_catatan_toko_contoh_sesuai_data_contoh(): void
     {
         $catatan = Pengetahuan::orderBy('id')->get(['jenis', 'kategori', 'judul', 'terkait_layar'])

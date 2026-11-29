@@ -8,6 +8,8 @@ Aturan baca: bagian **"saran"** dan **"keputusan terbuka"** tidak digambar di de
 
 ![ERD SMITH](database/erd.png)
 
+`erd.svg` dan `erd.png` diperbarui tahap 9 untuk kolom `toko.panduan_selesai_pada` (SVG disunting langsung, PNG dirender dengan Playwright dan font Plus Jakarta Sans lokal).
+
 Sebelas tabel memiliki `toko_id` (multi-toko): semua kecuali `toko`, `item_nota_masuk`, `item_penjualan`, dan `item_pesanan`. Tabel item mengikuti induknya. `dicatat_oleh`, `dibatalkan_oleh`, `ditangani_oleh`, `dibuat_oleh`, `diubah_oleh`, dan `pengguna_id` menunjuk ke `pengguna.id`. `riwayat_stok.sumber_tipe` dan `sumber_id` menunjuk polimorfik ke `item_penjualan`, `item_nota_masuk`, atau `penyesuaian`.
 
 ## Ringkasan tabel

@@ -27,8 +27,8 @@ Route::get('/', fn (Request $request) => $request->user()
     : view('landing.index', ['whatsappTim' => PanduanController::urlTim('Halo tim SMITH, saya ingin bertanya tentang paket Pendampingan.')]))
     ->name('awal');
 
-// Halaman uji tampilan (token dan komponen). Hanya di lingkungan lokal.
-if (app()->isLocal()) {
+// Halaman uji tampilan (token dan komponen). Hanya bila APP_ENV=local dan APP_DEBUG=true (tidak terdaftar saat demo).
+if (app()->isLocal() && config('app.debug')) {
     Route::view('/_ui', 'dev.ui')->name('dev.ui');
 }
 
@@ -59,7 +59,7 @@ Route::prefix('/toko/{toko:slug}')->name('toko.')->controller(TokoPublikControll
 
 /*
 | Aplikasi. Rute mengikuti docs/desain/layar/00-kerangka.md.
-| Semua layar sudah punya controller sendiri (HalamanSementaraController tidak dipakai rute lagi).
+| Setiap layar punya controller sendiri.
 */
 // auth.session (AuthenticateSession): sesi dan cookie "tetap masuk" dengan hash kata sandi lama ditolak setelah
 // kata sandi diganti, jadi ganti kata sandi mengeluarkan akun itu dari perangkat lain (Pengaturan).

@@ -51,7 +51,7 @@
 <line x1="703.0" y1="729.0" x2="717.0" y2="729.0"/><line x1="703.0" y1="734.0" x2="717.0" y2="734.0"/>
 <line x1="620.0" y1="834.0" x2="628.0" y2="850.0"/><line x1="620.0" y1="834.0" x2="620.0" y2="850.0"/><line x1="620.0" y1="834.0" x2="612.0" y2="850.0"/>
 </g>
-<rect x="20" y="40" width="290" height="284" rx="10" fill="#fff" stroke="#8C968F" stroke-width="1.2"/>
+<rect x="20" y="40" width="290" height="305" rx="10" fill="#fff" stroke="#8C968F" stroke-width="1.2"/>
 <path d="M20 50 a10 10 0 0 1 10 -10 h270 a10 10 0 0 1 10 10 v22 h-290 z" fill="#23472F"/>
 <text x="32" y="61" font-size="14" font-weight="800" fill="#fff" letter-spacing=".3">toko</text>
 <rect x="28" y="76" width="22" height="13" rx="4" fill="#FDF1DC"/>
@@ -84,7 +84,9 @@
 <text x="58" y="297" font-size="12.5" font-weight="600" fill="#18241C">terima_pesanan_online</text>
 <text x="300" y="297" font-size="10.5" fill="#5C6760" text-anchor="end">boolean</text>
 <rect x="21" y="303" width="288" height="21" fill="#F7F8F5"/>
-<text x="58" y="318" font-size="12.5" font-weight="600" fill="#18241C">timestamps</text>
+<text x="58" y="318" font-size="12.5" font-weight="600" fill="#18241C">panduan_selesai_pada</text>
+<text x="300" y="318" font-size="10.5" fill="#5C6760" text-anchor="end">timestamp null</text>
+<text x="58" y="339" font-size="12.5" font-weight="600" fill="#18241C">timestamps</text>
 <rect x="20" y="360" width="290" height="263" rx="10" fill="#fff" stroke="#8C968F" stroke-width="1.2"/>
 <path d="M20 370 a10 10 0 0 1 10 -10 h270 a10 10 0 0 1 10 10 v22 h-290 z" fill="#23472F"/>
 <text x="32" y="381" font-size="14" font-weight="800" fill="#fff" letter-spacing=".3">pengguna</text>

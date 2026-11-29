@@ -36,7 +36,7 @@ Keterangan "Bagikan nama pengguna ke pekerja, lalu mulai mencatat penjualan." An
 
 Kartu hampir penuh lebar (margin 16px). Judul dan ilustrasi berdampingan di kepala kartu. Chip membungkus. Tombol "Lanjut" di dasar kartu, rata kanan.
 
-## Catatan penerapan (tahap 8, saran Claude, perlu dikonfirmasi pengguna)
+## Catatan penerapan (tahap 8, DIPUTUSKAN, saran Claude, disetujui pengguna tahap 9)
 
 1. **Alamat per langkah**: `/panduan/toko`, `/panduan/barang`, `/panduan/pekerja`, `/panduan/selesai`. Setelah mendaftar pemilik masuk ke langkah 1. Selama panduan belum selesai, halaman awal pemilik setelah masuk adalah Panduan awal; Beranda dan menu lain tetap bisa dibuka.
 2. **Penanda selesai**: satu kolom `toko.panduan_selesai_pada` (migrasi `2026_11_30_000100`, database.md). Terisi saat pemilik menekan "Buka beranda toko" atau "Catat penjualan pertama" di langkah 4. Setelah itu semua alamat panduan menuju Beranda. Toko lama yang jenisnya sudah terisi dianggap sudah lewat panduan.

@@ -251,7 +251,14 @@ class PembayaranTest extends TestCase
 
         $respons = $this->actingAs($this->toko['pemilik'])->get(route('beranda'))->assertOk();
         $this->assertSame([46_000, 36_000, 14_000, 42_000], array_column($respons->viewData('perMetode'), 'total'));
-        $respons->assertSeeInOrder(['Penjualan hari ini', 'Pembayaran hari ini', 'Tunai', 'Rp46.000', 'Penjualan 7 hari terakhir']);
+        $this->assertSame(['Tunai', 'QRIS', 'Transfer', 'Belum tercatat'], array_column($respons->viewData('perMetode'), 'label'));
+        $respons->assertSeeInOrder(['Penjualan hari ini', 'Pembayaran hari ini', 'Tunai', 'Rp46.000', 'QRIS', 'Rp36.000',
+            'Transfer', 'Rp14.000', 'Belum tercatat', 'Rp42.000', 'Penjualan 7 hari terakhir']);
+
+        // Tahap 9: jumlah semua metode = kartu "Penjualan hari ini" (penjualan dibatalkan, kemarin, dan toko lain tidak ikut).
+        $jumlah = array_sum(array_column($respons->viewData('perMetode'), 'total'));
+        $this->assertSame(138_000, $jumlah);
+        $this->assertSame(\App\Support\Rupiah::tampil($jumlah), $respons->viewData('stat')['penjualan']['nilai']);
     }
 
     // ---------------------------------------------------------------- Pesanan online selesai
