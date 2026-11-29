@@ -6,10 +6,12 @@ use App\Http\Controllers\BarangController;
 use App\Http\Controllers\BarangMasukController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\CatatanController;
-use App\Http\Controllers\HalamanSementaraController as Sementara;
 use App\Http\Controllers\JualController;
+use App\Http\Controllers\PemasokController;
+use App\Http\Controllers\PenyesuaianController;
 use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\PesananController;
+use App\Http\Controllers\PesanPemasokController;
 use App\Http\Controllers\RekapController;
 use App\Http\Controllers\StokController;
 use App\Http\Controllers\StrukController;
@@ -55,7 +57,7 @@ Route::prefix('/toko/{toko:slug}')->name('toko.')->controller(TokoPublikControll
 
 /*
 | Aplikasi. Rute mengikuti docs/desain/layar/00-kerangka.md.
-| Isi sementara (HalamanSementaraController) diganti saat tiap layar dibangun.
+| Semua layar sudah punya controller sendiri (HalamanSementaraController tidak dipakai rute lagi).
 */
 // auth.session (AuthenticateSession): sesi dan cookie "tetap masuk" dengan hash kata sandi lama ditolak setelah
 // kata sandi diganti, jadi ganti kata sandi mengeluarkan akun itu dari perangkat lain (Pengaturan).
@@ -86,7 +88,7 @@ Route::middleware(['auth', 'auth.session', 'aktif'])->group(function () {
         Route::get('/beranda/analisis.csv', [BerandaController::class, 'unduhAnalisis'])->name('beranda.analisis');
         Route::get('/barang-masuk', [BarangMasukController::class, 'index'])->name('barang-masuk');
         Route::post('/barang-masuk', [BarangMasukController::class, 'simpan'])->name('barang-masuk.simpan');
-        Route::get('/pesan-pemasok', Sementara::class)->name('pesan-pemasok');
+        Route::get('/pesan-pemasok', [PesanPemasokController::class, 'index'])->name('pesan-pemasok');
         Route::get('/rekap', [RekapController::class, 'index'])->name('rekap');
         Route::get('/rekap/cetak', [RekapController::class, 'cetak'])->name('rekap.cetak');
         Route::get('/barang', [BarangController::class, 'index'])->name('barang.index');
@@ -95,8 +97,14 @@ Route::middleware(['auth', 'auth.session', 'aktif'])->group(function () {
         Route::get('/barang/{barang}/ubah', [BarangController::class, 'edit'])->whereNumber('barang')->name('barang.edit');
         Route::put('/barang/{barang}', [BarangController::class, 'update'])->whereNumber('barang')->name('barang.update');
         Route::delete('/barang/{barang}', [BarangController::class, 'destroy'])->whereNumber('barang')->name('barang.destroy');
-        Route::get('/penyesuaian', Sementara::class)->name('penyesuaian');
-        Route::get('/pemasok', Sementara::class)->name('pemasok');
+        Route::get('/penyesuaian', [PenyesuaianController::class, 'index'])->name('penyesuaian');
+        Route::post('/penyesuaian', [PenyesuaianController::class, 'simpan'])->name('penyesuaian.simpan');
+        Route::get('/pemasok', [PemasokController::class, 'index'])->name('pemasok');
+        Route::get('/pemasok/tambah', [PemasokController::class, 'create'])->name('pemasok.create');
+        Route::post('/pemasok', [PemasokController::class, 'store'])->name('pemasok.store');
+        Route::get('/pemasok/{pemasok}/ubah', [PemasokController::class, 'edit'])->whereNumber('pemasok')->name('pemasok.edit');
+        Route::put('/pemasok/{pemasok}', [PemasokController::class, 'update'])->whereNumber('pemasok')->name('pemasok.update');
+        Route::delete('/pemasok/{pemasok}', [PemasokController::class, 'destroy'])->whereNumber('pemasok')->name('pemasok.destroy');
         Route::get('/pengaturan', [PengaturanController::class, 'index'])->name('pengaturan');
         Route::get('/pengaturan/profil', [PengaturanController::class, 'editProfil'])->name('pengaturan.profil');
         Route::put('/pengaturan/profil', [PengaturanController::class, 'updateProfil'])->name('pengaturan.profil.simpan');

@@ -22,3 +22,11 @@ Isi kartu:
 - Isi pesan: `Halo {pemasok}, pesanan {toko}:` lalu satu baris `- {barang} {jumlah} {satuan}` per barang, lalu `Terima kasih.`
 - "Kirim lewat WhatsApp" membuka tautan `https://wa.me/{nomor}?text={pesan}` (URL-encode) di tab baru. Aplikasi tidak mengirim pesan sendiri.
 - Keadaan kosong bila tidak ada barang yang menipis tidak digambar. Saran kalimat: "Semua barang masih di atas batas pesan."
+
+## Catatan penerapan (tahap 7, saran Claude, perlu dikonfirmasi pengguna)
+
+1. **Jumlah awal** = batas pesan barang dalam satuan beli (bila batas 0: 1). Penghitung boleh sampai 0; barang berjumlah 0 tidak ditulis di pesan, dan bila semuanya 0 tombol kirim nonaktif.
+2. **Urutan barang** di kartu: habis dulu, lalu nama. Kartu urut nama pemasok; kartu "Belum ada pemasok" paling akhir, dengan tautan "Pilih pemasok" per barang (ke Ubah barang) dan "Buka Data barang".
+3. **Keterangan sisa**: "Sisa 1, batas 2 karung" bila utuh; "Sisa 3 karton 4 botol, ..." bila tidak habis dibagi (Keputusan 2); "Sisa 5 kg, ..." bila kurang dari satu satuan beli.
+4. **Tanpa nomor atau nomor tidak sah**: tombol diganti kotak kuning "Pemasok ini belum punya nomor WhatsApp." dengan tautan "Lengkapi nomor di Pemasok".
+5. Tautan `wa.me` memakai nomor format 62, dibuka di tab baru (`target="_blank" rel="noopener noreferrer"`).

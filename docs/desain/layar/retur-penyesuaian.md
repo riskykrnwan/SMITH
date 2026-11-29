@@ -23,3 +23,10 @@ Kartu Terakhir dicatat: dua baris. "Retur minyak goreng / Kemarin, botol bocor" 
 - Setiap penyesuaian menambah satu kejadian di Riwayat barang (Retur, Rusak atau kedaluwarsa, Hitung ulang) atas nama pemilik, dan mengubah sisa stok.
 - Retur dan Rusak mengurangi stok. Hitung ulang mengganti stok dengan angka yang dihitung dan mencatat selisihnya (contoh di desain: "+5 bungkus").
 - Stok tidak boleh menjadi negatif.
+
+## Catatan penerapan (tahap 7, saran Claude, perlu dikonfirmasi pengguna)
+
+1. **Label jumlah**: "Jumlah dikembalikan", "Jumlah rusak", "Jumlah hasil hitung", ditambah satuan jual barang terpilih. Contoh keterangan per tab: "Contoh: botol bocor", "Contoh: sudah lewat tanggal", "Contoh: hitung gudang mingguan" (dua terakhir dari sumber canvas).
+2. **Jumlah**: koma atau titik, paling banyak 3 angka desimal (diminta pengguna tahap 7). Retur dan rusak harus lebih dari 0 dan ditolak bila melebihi stok; hasil hitung boleh 0.
+3. **Kotak info** dihitung di peramban: "Stok X berubah dari A menjadi B." (hitung ulang ditambah "(selisih +N)"), atau peringatan merah bila retur atau rusak melebihi stok. Server tetap memeriksa ulang.
+4. **Terakhir dicatat**: 5 penyesuaian terbaru (termasuk stok awal data contoh yang dicatat sebagai hitung ulang). Waktu: "Hari ini 10.42", "Kemarin", nama hari dalam enam hari terakhir, selain itu tanggal. Pil merah untuk minus, hijau untuk plus (diminta pengguna tahap 7; Riwayat tetap memakai pil abu untuk minus). Judul baris menaut ke Riwayat barang.

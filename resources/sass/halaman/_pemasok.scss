@@ -1,0 +1,128 @@
+// Pemasok, Tambah pemasok, Ubah pemasok (layar/pemasok.md).
+// Nilai dari screenshot Pemasok*.png dan sumber-canvas/App.src.html (onPemasok).
+
+.s-pemasok {
+  &__kabar {
+    margin-bottom: 20px;
+  }
+
+  &__kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__kepala {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  // Avatar 40px + nama tebal.
+  &__nama {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__nomor {
+    white-space: nowrap;
+  }
+
+  &__lengkapi {
+    color: $warn-teks;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  // HP: avatar, nama + nomor + barang (membungkus), Ubah di kanan.
+  &__baris {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid $garis-sangat-halus;
+
+    .s-btn--text {
+      flex-shrink: 0;
+      margin-right: -10px;
+    }
+  }
+
+  &__teks {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.35;
+
+    > span {
+      color: $teks-sekunder;
+      font-size: 14px;
+    }
+
+    .s-pemasok__lengkapi {
+      align-self: flex-start;
+      font-size: 14px;
+    }
+  }
+
+  &__kosong {
+    padding: 8px 0 4px;
+    color: $teks-sekunder;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__kosong-judul {
+    margin-bottom: 4px !important;
+    color: $teks;
+    font-weight: 700;
+  }
+}
+
+// ---------------------------------------------------------------- Form tambah dan ubah
+.s-pemasok-form {
+  max-width: 640px;
+
+  &__kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__barang {
+    margin: 0;
+  }
+
+  .s-field__ket a {
+    color: $hijau;
+    font-weight: 700;
+  }
+
+  &__aksi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  &__hapus {
+    margin-right: auto;
+  }
+
+  @include media-breakpoint-down(md) {
+    &__aksi .s-btn {
+      flex: 1 1 auto;
+    }
+
+    &__hapus {
+      flex-basis: 100% !important;
+      order: 3;
+    }
+  }
+}

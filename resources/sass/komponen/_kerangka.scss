@@ -475,6 +475,11 @@
     width: 40px;
     height: 40px;
   }
+
+  // Avatar pemasok (layar/pemasok.md): hijau muda dan kuning muda bergantian.
+  &--hijau {
+    background: $ok-latar;
+  }
 }
 
 .s-akun {

@@ -54,6 +54,9 @@ class TokoLainTest extends TestCase
         $this->actingAs($this->a['pemilik']);
         $this->get("/barang/{$this->barangB->id}/ubah")->assertNotFound();
         $this->get("/catatan/{$this->catatanB->id}/ubah")->assertNotFound();
+        $this->get("/pemasok/{$this->b['pemasok']->id}/ubah")->assertNotFound();
+        $this->put("/pemasok/{$this->b['pemasok']->id}", ['nama' => 'Diambil alih'])->assertNotFound();
+        $this->delete("/pemasok/{$this->b['pemasok']->id}")->assertNotFound();
     }
 
     public function test_pemilik_toko_lain_tetap_bisa_membuka_datanya_sendiri(): void

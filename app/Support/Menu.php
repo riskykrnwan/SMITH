@@ -28,8 +28,8 @@ class Menu
         'rekap' => ['Rekap harian', 'rekap', 'chart-bar', ['rekap']],
         'barang' => ['Data barang', 'barang.index', 'tag', ['barang.*']],
         'catatan' => ['Catatan toko', 'catatan.index', 'book-open-text', ['catatan.*']],
-        'penyesuaian' => ['Retur dan penyesuaian', 'penyesuaian', 'arrow-counter-clockwise', ['penyesuaian']],
-        'pemasok' => ['Pemasok', 'pemasok', 'truck', ['pemasok']],
+        'penyesuaian' => ['Retur dan penyesuaian', 'penyesuaian', 'arrow-counter-clockwise', ['penyesuaian', 'penyesuaian.*']],
+        'pemasok' => ['Pemasok', 'pemasok', 'truck', ['pemasok', 'pemasok.*']],
         'pengaturan' => ['Pengaturan', 'pengaturan', 'gear-six', ['pengaturan']],
     ];
 
@@ -42,6 +42,8 @@ class Menu
         'catatan.create' => 'Tulis catatan',
         'catatan.edit' => 'Ubah catatan',
         'catatan.show' => 'Catatan toko',
+        'pemasok.create' => 'Tambah pemasok',
+        'pemasok.edit' => 'Ubah pemasok',
     ];
 
     private ?array $lencana = null;

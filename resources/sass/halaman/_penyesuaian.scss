@@ -1,0 +1,117 @@
+// Retur dan penyesuaian (layar/retur-penyesuaian.md).
+// Nilai dari screenshot Retur*.png dan sumber-canvas/App.src.html (onAdj): dua kartu berdampingan
+// (flex 999 1 440px dan 1 1 300px), HP satu kolom dengan tab segmen bertumpuk.
+
+.s-sesuai {
+  &__kabar {
+    margin-bottom: 20px;
+  }
+
+  &__tautan {
+    color: $hijau-tua;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &__isi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  &__form {
+    display: flex;
+    flex: 999 1 440px;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  &__kolom {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__jenis {
+    align-self: flex-start;
+  }
+
+  &__dua {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  &__terakhir {
+    display: flex;
+    flex: 1 1 300px;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+
+    .s-kartu__judul {
+      margin-bottom: 8px;
+    }
+  }
+
+  &__daftar {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__baris {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid $garis-sangat-halus;
+  }
+
+  &__teks {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.4;
+
+    > span {
+      color: $teks-sekunder;
+      font-size: 14px;
+    }
+  }
+
+  &__judul {
+    color: $teks;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  a.s-sesuai__judul:hover {
+    color: $hijau;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  // Pil perubahan: selebar teks, tidak ikut meregang setinggi baris (cacat kecil di screenshot).
+  &__pil {
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  &__kosong {
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid $garis-sangat-halus;
+    color: $teks-sekunder;
+  }
+
+  @include media-breakpoint-down(md) {
+    &__jenis {
+      align-self: stretch;
+    }
+  }
+}

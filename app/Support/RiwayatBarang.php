@@ -112,7 +112,7 @@ final class RiwayatBarang
     }
 
     /** "+5 karton", "−1 botol" (tanda minus U+2212 seperti desain). */
-    private static function teksPerubahan(string $jumlah, string $satuan): string
+    public static function teksPerubahan(string $jumlah, string $satuan): string
     {
         $tanda = match (Jumlah::banding($jumlah, '0')) {
             1 => '+',

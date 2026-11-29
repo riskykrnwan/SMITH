@@ -37,6 +37,10 @@ import './barang';
 // Layar Barang masuk.
 import './masuk';
 
+// Layar Pesan ke pemasok (isi pesan dan tautan WhatsApp) dan Retur dan penyesuaian (pratinjau stok).
+import './pesan-pemasok';
+import './penyesuaian';
+
 // Layar Rekap harian dan halaman cetaknya.
 import './rekap';
 

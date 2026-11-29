@@ -1,0 +1,196 @@
+// Pesan ke pemasok (layar/pesan-pemasok.md).
+// Nilai dari screenshot Pesan*.png dan sumber-canvas/App.src.html (onPesan): kisi auto-fill minmax 360px
+// (HP 260px), kartu padding 20px gap 12px, baris barang bergaris atas, gelembung pesan #E7F0E8.
+
+.s-pesan {
+  &__kisi {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    align-items: start;
+    gap: 20px;
+
+    @include media-breakpoint-down(md) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  &__kepala {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 2px;
+
+    .s-avatar {
+      width: 44px;
+      height: 44px;
+    }
+
+    .s-badge {
+      flex-shrink: 0;
+    }
+  }
+
+  &__pemasok {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.35;
+
+    > span {
+      color: $teks-sekunder;
+      font-size: 14px;
+    }
+  }
+
+  // Nomor tidak dipotong di tengah; bila sempit, pindah baris utuh setelah "WhatsApp".
+  &__nomor {
+    white-space: nowrap;
+  }
+
+  &__daftar {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__baris {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid $garis-sangat-halus;
+
+    > .s-btn--text {
+      flex-shrink: 0;
+      margin-right: -10px;
+    }
+  }
+
+  &__ubin {
+    width: 42px;
+    height: 42px;
+  }
+
+  &__barang {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.35;
+  }
+
+  &__ket {
+    color: $warn-teks;
+    font-size: 14px;
+    font-weight: 600;
+
+    &--habis {
+      color: $bad-teks;
+    }
+  }
+
+  &__stepper {
+    flex-shrink: 0;
+
+    .s-stepper__angka {
+      min-width: 70px;
+    }
+  }
+
+  &__isi {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  &__label {
+    color: $teks-sekunder;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &__gelembung {
+    align-self: flex-start;
+    max-width: 100%; // selebar teks; screenshot: 403px di kartu 458px (canvas menulis 92%, membungkus lebih awal)
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 16px 16px 16px 4px;
+    background: $ok-latar;
+    color: $teks;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  // Canvas: tombol utama biasa dengan tinggi 48px.
+  &__kirim {
+    height: 48px;
+    margin-top: 6px;
+
+    &[aria-disabled='true'] {
+      opacity: .5;
+      pointer-events: none;
+    }
+  }
+
+  &__tanpa-nomor {
+    margin: 6px 0 0;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: $warn-latar;
+    color: $warn-teks;
+    font-weight: 600;
+
+    a {
+      display: inline-block;
+      color: $hijau-tua;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__catatan {
+    margin: 16px 0 0;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
+  &__kosong {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 560px;
+
+    p {
+      margin: 0;
+      color: $teks-sekunder;
+    }
+
+    .s-btn {
+      margin-top: 4px;
+    }
+  }
+
+  &__kosong-judul {
+    color: $teks !important;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  // HP: barang dan penghitung tetap satu baris, nama barang membungkus.
+  @include media-breakpoint-down(md) {
+    &__stepper .s-stepper__angka {
+      min-width: 64px;
+    }
+  }
+}
