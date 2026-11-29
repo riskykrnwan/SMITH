@@ -6,6 +6,7 @@
         <x-product-tile :id="3" nama="Beras" :harga="14000" satuan="kg" gambar="/aset/barang-beras.svg"
             stok="Sisa 25 kg" status="menipis" :kategori="1" />
     status: aman (abu), menipis (cokelat), habis (merah). Gambar kosong = ikon Phosphor "package".
+    foto: true bila gambar adalah foto unggahan (Barang::ada_foto); foto memenuhi ubin, ikon tetap di tengah.
 --}}
 @props([
     'id',
@@ -13,6 +14,7 @@
     'harga',
     'satuan',
     'gambar' => null,
+    'foto' => false,
     'stok',
     'status' => 'aman',
     'kategori' => null,
@@ -27,9 +29,10 @@
     data-gambar="{{ $gambar }}"
     data-kategori="{{ $kategori }}"
     data-barcode="{{ $barcode }}">
-    <span class="s-ubin-barang s-produk__ubin">
+    <span @class(['s-ubin-barang', 's-produk__ubin', 'is-foto' => $foto && $gambar])>
         @if ($gambar)
-            <img src="{{ $gambar }}" alt="{{ $nama }}" width="34" height="34" loading="lazy" decoding="async">
+            <img src="{{ $gambar }}" alt="{{ $nama }}" width="{{ $foto ? 68 : 40 }}" height="{{ $foto ? 68 : 40 }}"
+                loading="lazy" decoding="async">
         @else
             <i class="ph-duotone ph-package" aria-hidden="true"></i>
         @endif

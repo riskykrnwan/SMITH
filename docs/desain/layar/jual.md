@@ -13,6 +13,8 @@ Judul "Catat penjualan", subjudul "Pilih barang yang dibeli, atur jumlahnya, lal
 
 Lihat `komponen.md`. Menampilkan ikon, nama, harga per satuan jual, dan sisa stok dengan titik warna. Mengetuk kartu menambah 1 ke pesanan, kartu berubah jadi terpilih dengan lingkaran kuning berisi jumlah.
 
+Ubin gambar 68px (tahap 10b, permintaan pengguna; desain awal 52px). Foto unggahan memenuhi ubin dan dipotong rapi; barang tanpa foto memakai ikon kategori 40px di tengah ubin krem. Jumlah kolom grid tidak berubah. Daftar di panel Pesanan tetap memakai ubin kecil.
+
 ## Panel pesanan
 
 Kepala: ikon, "Pesanan", "3 barang" (jumlah semua satuan), "Kosongkan". Baris: ikon barang, nama, `Rp14.000 / kg`, penghitung, subtotal (`Rp28.000`). Garis putus, "Total" dan `Rp46.000` 26px/800, tombol hijau "Simpan penjualan". Kosong: ilustrasi `aset/ilustrasi-tas-belanja.svg` (170x132px), "Belum ada barang" 16px/700, "Ketuk barang di sebelah kiri untuk menambah." (HP: "di atas"), tombol simpan nonaktif (latar abu).

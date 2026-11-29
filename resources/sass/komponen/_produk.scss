@@ -38,15 +38,26 @@
     display: none;
   }
 
+  // Ubin 68px (tahap 10b, jual.md): foto unggahan memenuhi ubin dan dipotong rapi, ikon kategori 40px di tengah.
   &__ubin {
-    width: 52px;
-    height: 52px;
+    width: 68px;
+    height: 68px;
     color: $hijau;
-    font-size: 30px;
+    font-size: 38px;
 
     img {
-      width: 34px;
-      height: 34px;
+      width: 40px;
+      height: 40px;
+    }
+
+    &.is-foto {
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+      }
     }
   }
 

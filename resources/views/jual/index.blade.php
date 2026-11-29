@@ -48,7 +48,7 @@
                     <div class="s-jual__grid">
                         @foreach ($barang as $b)
                             <x-product-tile :id="$b['id']" :nama="$b['nama']" :harga="$b['harga']" :satuan="$b['satuan']"
-                                :gambar="$b['gambar']" :stok="$b['stok']" :status="$b['status']"
+                                :gambar="$b['gambar']" :foto="$b['foto']" :stok="$b['stok']" :status="$b['status']"
                                 :kategori="$b['kategori_id']" :barcode="$b['barcode']" />
                         @endforeach
                     </div>

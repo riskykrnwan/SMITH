@@ -116,6 +116,7 @@ class JualController extends Controller
             'harga' => $b->harga_jual,
             'satuan' => $b->satuanJual->nama,
             'gambar' => $b->gambar_url,
+            'foto' => $b->ada_foto,
             'kategori_id' => $b->kategori_id,
             'barcode' => $b->kode_barcode,
             'status' => $status->value,

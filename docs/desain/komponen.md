@@ -81,7 +81,7 @@ Tombol bertepi tinggi 40px, radius 12px, padding 0 16px, teks 15px/600. Aktif: l
 
 ## Kartu barang (`x-product-tile`) di Catat jual
 
-Kartu radius 16px, padding 14px, jarak isi 12px, ubin krem berisi ikon barang, nama 15px/700, harga `Rp14.000 / kg` (harga tebal, satuan biasa), baris stok dengan titik berwarna: teks `#8A5300` = menipis, `#5C6760` = aman, `#B3261E` = habis. Biasa: latar putih, tepi 1px `#E6E9E4`. Terpilih: latar `#F6FAF6`, tepi 2px `#2F6B45` (padding 13px supaya ukuran tetap), lingkaran kuning di pojok kanan atas berisi jumlah. Mengetuk kartu menambah 1.
+Kartu radius 16px, padding 14px, jarak isi 12px, ubin krem 68px berisi ikon barang 40px atau foto barang yang memenuhi ubin (prop `foto`, tahap 10b), nama 15px/700, harga `Rp14.000 / kg` (harga tebal, satuan biasa), baris stok dengan titik berwarna: teks `#8A5300` = menipis, `#5C6760` = aman, `#B3261E` = habis. Biasa: latar putih, tepi 1px `#E6E9E4`. Terpilih: latar `#F6FAF6`, tepi 2px `#2F6B45` (padding 13px supaya ukuran tetap), lingkaran kuning di pojok kanan atas berisi jumlah. Mengetuk kartu menambah 1.
 
 ## Penghitung jumlah (`x-stepper`)
 

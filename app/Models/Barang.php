@@ -49,6 +49,15 @@ class Barang extends Model
         return Attribute::get(fn (): ?string => GambarBarang::url($this));
     }
 
+    /**
+     * True bila gambar_url berasal dari foto unggahan, bukan ikon kategori (tahap 10b). Katalog pelanggan dan
+     * Catat jual menampilkan foto lebih besar (dipotong memenuhi area), ikon tetap di tengah area yang sama.
+     */
+    protected function adaFoto(): Attribute
+    {
+        return Attribute::get(fn (): bool => (bool) $this->foto_path);
+    }
+
     public function kategori(): BelongsTo
     {
         return $this->belongsTo(Kategori::class, 'kategori_id');

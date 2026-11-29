@@ -42,9 +42,11 @@
                         <li @class(['s-toko-barang', 'is-dipilih' => $b['jumlah'] > 0])
                             data-s-toko-barang="{{ $b['id'] }}" data-nama="{{ $b['nama'] }}" data-harga="{{ $b['harga'] }}"
                             data-satuan="{{ $b['satuan'] }}" data-gambar="{{ $b['gambar'] }}" data-kategori="{{ $b['kategori'] }}">
-                            <span class="s-ubin-barang s-toko-barang__ubin">
+                            {{-- Area gambar 1:1 selebar kartu (tahap 10b): foto memenuhi area, ikon kategori di tengah latar krem. --}}
+                            <span @class(['s-toko-barang__gambar', 'is-foto' => $b['foto']])>
                                 @if ($b['gambar'])
-                                    <img src="{{ $b['gambar'] }}" alt="{{ $b['nama'] }}" width="30" height="30" loading="lazy" decoding="async">
+                                    <img src="{{ $b['gambar'] }}" alt="{{ $b['nama'] }}" width="{{ $b['foto'] ? 400 : 40 }}" height="{{ $b['foto'] ? 400 : 40 }}"
+                                        loading="lazy" decoding="async">
                                 @else
                                     <i class="ph-duotone ph-package" aria-hidden="true"></i>
                                 @endif

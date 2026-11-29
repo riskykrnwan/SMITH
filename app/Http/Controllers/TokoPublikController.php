@@ -52,6 +52,7 @@ class TokoPublikController extends Controller
                 'harga' => $b->harga_jual,
                 'satuan' => $b->satuanJual->nama,
                 'gambar' => $b->gambar_url,
+                'foto' => $b->ada_foto,
                 'kategori' => $b->kategori_id,
                 // Stepper bilangan bulat: paling banyak stok utuh saat ini.
                 'maks' => (int) Jumlah::bulatBawah($b->stok_jual),

@@ -328,6 +328,44 @@ class FotoBarangTest extends TestCase
         $this->actingAs($this->toko['pekerja'])->get(route('stok.index'))->assertOk()->assertSee($url, false);
     }
 
+    // ---------------------------------------------------------------- Foto besar di katalog dan Catat jual (tahap 10b)
+
+    public function test_ada_foto_hanya_untuk_foto_unggahan(): void
+    {
+        $this->assertTrue($this->barangBerfoto()->ada_foto);
+        $this->assertFalse($this->buatBarang($this->toko, ['nama' => 'Gula pasir'])->ada_foto);
+    }
+
+    public function test_katalog_pelanggan_foto_memenuhi_area_dan_ikon_di_area_yang_sama(): void
+    {
+        $this->toko['toko']->update(['slug' => 'berkah-jaya', 'terima_pesanan_online' => true]);
+        $berfoto = $this->buatBarang($this->toko, ['tampil_online' => true], 24);
+        $this->ubah($berfoto, $this->isianUbah($berfoto, ['tampil_online' => '1', 'foto' => UploadedFile::fake()->image('a.jpg', 600, 600)]))
+            ->assertRedirect(route('barang.index'));
+        $berfoto->refresh();
+        $ikon = $this->buatBarang($this->toko, ['nama' => 'Gula pasir', 'tampil_online' => true], 10);
+
+        $this->get(route('toko.katalog', $this->toko['toko']))->assertOk()
+            // Foto: area 1:1 bertanda is-foto, ukuran tetap diisi supaya tata letak tidak melompat.
+            ->assertSee('<span class="s-toko-barang__gambar is-foto">', false)
+            ->assertSee('<img src="'.$berfoto->gambar_url.'" alt="Minyak goreng uji" width="400" height="400"', false)
+            // Tanpa foto: area yang sama tanpa is-foto, ikon kategori di tengah.
+            ->assertSee('<span class="s-toko-barang__gambar">', false)
+            ->assertSee('<img src="'.$ikon->gambar_url.'" alt="Gula pasir" width="40" height="40"', false)
+            ->assertDontSee('s-toko-barang__ubin', false);
+    }
+
+    public function test_catat_jual_ubin_foto_bertanda_is_foto_dan_ikon_tidak(): void
+    {
+        $berfoto = $this->barangBerfoto();
+        $ikon = $this->buatBarang($this->toko, ['nama' => 'Gula pasir'], 10);
+
+        $isi = $this->actingAs($this->toko['pekerja'])->get(route('jual'))->assertOk()->getContent();
+
+        $this->assertMatchesRegularExpression('#<span class="s-ubin-barang s-produk__ubin is-foto">\s*<img src="'.preg_quote($berfoto->gambar_url, '#').'" alt="Minyak goreng uji" width="68" height="68"#', $isi);
+        $this->assertMatchesRegularExpression('#<span class="s-ubin-barang s-produk__ubin">\s*<img src="'.preg_quote($ikon->gambar_url, '#').'" alt="Gula pasir" width="40" height="40"#', $isi);
+    }
+
     public function test_layanan_hapus_mengabaikan_path_kosong(): void
     {
         $layanan = app(FotoBarangService::class);

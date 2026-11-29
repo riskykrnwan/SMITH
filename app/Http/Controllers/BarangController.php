@@ -146,7 +146,7 @@ class BarangController extends Controller
             ],
             'satuanJualTerkunci' => $terkunci,
             'gambar' => $barang?->gambar_url,
-            'adaFoto' => (bool) $barang?->foto_path,
+            'adaFoto' => (bool) $barang?->ada_foto,
             'petaGambar' => GambarBarang::peta(),
             'galatHapus' => session('barang_galat'),
         ];

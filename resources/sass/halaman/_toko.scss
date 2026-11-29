@@ -210,14 +210,41 @@
     background: $hijau-pucat;
   }
 
-  &__ubin.s-ubin-barang {
-    width: 52px;
-    height: 52px;
+  // Area gambar 1:1 selebar kartu (tahap 10b, toko-online.md). Margin negatif menutup padding kartu sehingga
+  // gambar menyentuh tepi; sudut atas mengikuti sudut kartu (dikurangi tebal tepi). Barang tanpa foto memakai
+  // area yang sama berlatar krem dengan ikon kategori di tengah, jadi semua kartu dalam satu baris sama tinggi.
+  &__gambar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    margin: -14px -14px 4px;
+    overflow: hidden;
+    border-radius: ($radius-kartu-barang - 1px) ($radius-kartu-barang - 1px) 0 0;
+    background: $krem;
+    color: $hijau;
+    font-size: 48px;
 
     img {
-      width: 30px;
-      height: 30px;
+      display: block;
+      width: 40%;
+      max-width: 80px;
+      height: auto;
+      aspect-ratio: 1;
     }
+
+    &.is-foto img {
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // Kartu terpilih bertepi 2px dan berpadding 13px: area gambar ikut menyesuaikan.
+  &.is-dipilih &__gambar {
+    margin: -13px -13px 4px;
+    border-radius: ($radius-kartu-barang - 2px) ($radius-kartu-barang - 2px) 0 0;
   }
 
   &__nama {
