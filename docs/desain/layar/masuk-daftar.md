@@ -44,7 +44,7 @@ Tanpa panel krem. Baris atas: logo + SMITH di kiri, tautan "Halaman depan" di ka
 Diputuskan pemilik proyek, 28 November 2026 (tahap 5b).
 
 1. **"Lupa kata sandi?" membuka keterangan singkat, DIPUTUSKAN.** Dialog: pekerja minta pemilik toko mengganti kata sandi di Pengaturan; pemilik menghubungi admin SMITH. Belum ada pemulihan otomatis (tautan atau kode lewat WhatsApp).
-2. **Tautan "Halaman depan" disembunyikan, DIPUTUSKAN,** sampai layar Landing dibangun. Logo di HP tidak menjadi tautan dulu.
+2. **Tautan "Halaman depan" disembunyikan, DIPUTUSKAN,** sampai layar Landing dibangun. Logo di HP tidak menjadi tautan dulu. *Tahap 8: Landing sudah dibangun; tautan "Halaman depan" dan logo HP kembali menuju `/`.*
 
 ## Catatan penerapan (tahap 5b, saran Claude)
 
@@ -57,13 +57,13 @@ Butir bertanda DIPUTUSKAN sudah disetujui pengguna; sisanya saran yang belum dik
 5. **Nomor WhatsApp** disimpan hanya angka, awalan 62 jadi 0, harus 10 sampai 15 angka dan diawali 0 setelah dinormalkan, serta unik di semua toko. Kata sandi minimal 8 karakter dan tidak boleh sama dengan nomor WhatsApp (dalam format apa pun).
 6. DIPUTUSKAN (disetujui pengguna, 29 November 2026). **Batas pendaftaran: 3 pendaftaran berhasil per jam per alamat IP.** Angkanya saran; percobaan yang gagal validasi tidak dihitung. Saat terlampaui, form menampilkan "Terlalu banyak pendaftaran dari jaringan ini. Coba lagi dalam N menit."
 7. DIPUTUSKAN (disetujui pengguna, 29 November 2026). **Isi toko baru:** `jenis` kosong (dipilih di Panduan awal), `paket` uji coba, `uji_coba_sampai` kosong (lama uji coba belum diputuskan), `terima_pesanan_online` mati. Kategori dan satuan dari `data-contoh.md` "Daftar pilihan awal" (`App\Support\PilihanAwal`, dipakai juga oleh seeder).
-8. **Setelah mendaftar** pemilik langsung masuk (sesi baru, tanpa "tetap masuk") dan mendarat di Beranda.
+8. **Setelah mendaftar** pemilik langsung masuk (sesi baru, tanpa "tetap masuk") dan mendarat di Panduan awal langkah 1 (tahap 8; sebelumnya Beranda).
 9. **"Sesi berakhir" muncul di tiga keadaan:** (a) di dalam aplikasi setelah 120 menit tanpa aktivitas di semua tab peramban itu (waktu aktivitas terakhir dibagi lewat localStorage), tidak dipasang bila "Tetap masuk" dipakai; (b) saat membuka halaman aplikasi setelah sesi habis, halaman Masuk dibuka dengan lembar itu (cookie penanda `smith_pernah_masuk`, dipasang saat masuk dan dihapus saat keluar); (c) saat form terkirim setelah sesi habis (419), tidak ada yang disimpan dan setelah masuk lagi pengguna kembali ke halaman tadi. Form Masuk atau Daftar yang terlalu lama terbuka kembali ke form dengan pesan "Halaman sudah terlalu lama terbuka. Silakan coba lagi."
 10. DIPUTUSKAN (disetujui pengguna, 29 November 2026). **Tombol Masuk nonaktif saat terkunci** memakai gaya nonaktif bawaan komponen (memudar, `komponen.md`), bukan abu `#B9C4BC` dari `layar/keamanan.md`, karena warna itu tidak ada di `token.md`.
 
 ## Sisa pekerjaan
 
-- **Panduan awal** (`panduan-awal.md`) belum dibangun. Setelah dibangun, pendaftaran diarahkan ke sana, bukan ke Beranda, dan jenis toko diisi di sana.
-- **Halaman depan (Landing)** belum dibangun; tautan "Halaman depan" dan tautan logo ditampilkan lagi setelahnya.
+- ~~Panduan awal~~: sudah dibangun (tahap 8). Pendaftaran diarahkan ke sana dan jenis toko diisi di langkah 1.
+- ~~Halaman depan (Landing)~~: sudah dibangun (tahap 8); tautan "Halaman depan" dan tautan logo tampil lagi.
 - ~~Ganti kata sandi pekerja oleh pemilik~~: sudah ada di Pengaturan (tahap 5e).
 - **Halaman `/kebijakan`** (kebijakan keamanan, tautan di Masuk dan Pengaturan) belum dibangun.

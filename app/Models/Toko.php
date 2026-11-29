@@ -23,6 +23,7 @@ class Toko extends Model
         return [
             'uji_coba_sampai' => 'date',
             'terima_pesanan_online' => 'boolean',
+            'panduan_selesai_pada' => 'datetime',
         ];
     }
 

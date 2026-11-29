@@ -1,0 +1,569 @@
+// Panduan awal (layar/panduan-awal.md). Nilai dari screenshot Onboarding*.png dan sumber-canvas/Onboarding.src.html:
+// header putih 72px (isi selebar 920px), stepper 32px, kartu putih radius 24px selebar 700px, padding 28px (HP 16px).
+
+.s-badan-panduan {
+  min-height: 100vh;
+  background: $latar-halaman;
+}
+
+.s-panduan-atas {
+  background: $kartu;
+
+  &__isi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 952px;
+    height: 72px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  &__merek {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: $hijau-tua;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    line-height: 1;
+  }
+
+  &__pil {
+    padding: 4px 12px;
+    border-radius: $radius-pil;
+    background: $latar-halaman;
+    color: $teks-tengah;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
+
+.s-panduan {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 732px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+
+  @include media-breakpoint-down(md) {
+    gap: 20px;
+    padding: 28px 16px 32px;
+  }
+
+  &__kartu {
+    overflow: hidden;
+    border-radius: $radius-panel;
+    background: $kartu;
+  }
+
+  &__badan {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 28px 28px 24px;
+
+    @include media-breakpoint-down(md) {
+      gap: 18px;
+      padding: 24px 16px 20px;
+    }
+  }
+
+  &__kepala {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__teks {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  &__judul {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+  }
+
+  &__lead {
+    margin: 0;
+    color: $teks-sekunder;
+  }
+
+  &__ilustrasi {
+    flex-shrink: 0;
+    width: 150px;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @include media-breakpoint-down(md) {
+      width: 96px;
+    }
+  }
+
+  &__centang {
+    display: flex;
+    justify-content: center;
+
+    svg {
+      width: 112px;
+      height: 112px;
+    }
+
+    @include media-breakpoint-down(md) {
+      svg {
+        width: 88px;
+        height: 88px;
+      }
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 0;
+  }
+
+  &__catatan {
+    margin: 0;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
+  // Dasar kartu: garis tipis, Kembali di kiri, Lewati dulu dan Lanjut di kanan.
+  &__dasar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    border-top: 1px solid $garis-sangat-halus;
+
+    @include media-breakpoint-down(md) {
+      padding: 16px;
+    }
+  }
+
+  &__dasar-kanan {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+}
+
+// ---------------------------------------------------------------- Stepper empat langkah
+.s-tahap-panduan {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+
+    &:last-child {
+      flex: 0 0 auto;
+    }
+
+    // Garis penghubung ke langkah berikutnya.
+    &:not(:last-child)::after {
+      content: '';
+      flex: 1;
+      min-width: 16px;
+      height: 3px;
+      margin: 0 4px;
+      border-radius: 2px;
+      background: $tepi-netral;
+    }
+  }
+
+  &__bulat {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: $kartu;
+    color: $teks-sekunder;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  &__label {
+    color: $teks-sekunder;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    @include media-breakpoint-down(md) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+
+  &__item--selesai {
+    .s-tahap-panduan__bulat {
+      background: $hijau;
+      color: $kartu;
+    }
+
+    .s-tahap-panduan__label {
+      color: $teks;
+    }
+
+    &::after {
+      background: $hijau !important;
+    }
+  }
+
+  &__item--aktif {
+    .s-tahap-panduan__bulat {
+      background: $kuning;
+      color: $teks;
+    }
+
+    .s-tahap-panduan__label {
+      color: $teks;
+      font-weight: 700;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Langkah 1
+.s-panduan-jenis {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  &__pilihan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__item {
+    position: relative;
+
+    input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 42px;
+      padding: 0 16px;
+      border: 1px solid $tepi-netral;
+      border-radius: $radius-tombol;
+      background: $kartu;
+      color: $teks-tengah;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      @include s-tekan(.97);
+    }
+
+    span:hover {
+      background: $latar-halaman;
+      color: $teks;
+    }
+
+    input:checked + span {
+      border-color: $hijau;
+      background: $ok-latar;
+      color: $hijau-tua;
+      font-weight: 700;
+    }
+
+    input:focus-visible + span {
+      outline: 2px solid $hijau;
+      outline-offset: 2px;
+    }
+
+    &--lain span {
+      border-style: dashed;
+    }
+  }
+
+  // "Ketik jenis toko Anda" hanya tampil saat "Jenis lain" dipilih.
+  &__lain {
+    display: none;
+  }
+}
+
+.s-panduan__form:has([data-s-panduan-jenis-lain]:checked) .s-panduan-jenis__lain {
+  display: flex;
+}
+
+.s-panduan-jam {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &__isian {
+    width: 112px;
+    text-align: center;
+  }
+
+  &__sampai {
+    color: $teks-sekunder;
+  }
+}
+
+// ---------------------------------------------------------------- Langkah 2 dan 3
+.s-panduan-cara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+
+  &__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    column-gap: 10px;
+    row-gap: 4px;
+    align-content: start;
+    align-items: center;
+    padding: 14px 16px;
+    border: 1px solid $tepi-netral;
+    border-radius: $radius-kartu-barang;
+    background: $kartu;
+    cursor: pointer;
+    @include s-tekan(.98);
+
+    // Radio bulat 18px seperti canvas: tepi abu, terpilih hijau tebal.
+    input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      border: 2px solid $tepi-input;
+      border-radius: 50%;
+      background: $kartu;
+      appearance: none;
+      cursor: pointer;
+
+      &:checked {
+        border: 5px solid $hijau;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $hijau;
+        outline-offset: 2px;
+      }
+    }
+
+    &:has(input:checked) {
+      padding: 13px 15px;
+      border: 2px solid $hijau;
+      background: $hijau-pucat;
+    }
+  }
+
+  &__judul {
+    font-weight: 700;
+  }
+
+  &__ket {
+    grid-column: 2;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+}
+
+.s-panduan-sendiri {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.s-panduan-bantu {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: $krem;
+
+  &__langkah {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding-left: 20px;
+    color: $teks-tengah;
+  }
+
+  .s-btn {
+    align-self: flex-start;
+  }
+
+  &__kosong {
+    margin: 0;
+    color: $warn-teks;
+    font-weight: 600;
+  }
+}
+
+.s-panduan__badan:has(input[name='cara'][value='bantu']:checked) {
+  .s-panduan-sendiri {
+    display: none;
+  }
+
+  .s-panduan-bantu {
+    display: flex;
+  }
+}
+
+.s-panduan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+
+  @include media-breakpoint-down(md) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &__penuh {
+    grid-column: 1 / -1;
+  }
+
+  // Tombol "Tambah akun" sejajar dengan kolom (canvas: margin-top 29px = tinggi label + jarak).
+  &__tombol {
+    padding-top: 29px;
+
+    @include media-breakpoint-down(md) {
+      padding-top: 0;
+    }
+  }
+}
+
+.s-panduan-daftar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__baris {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: $radius-kartu-barang;
+    background: $latar-halaman;
+  }
+
+  &__teks {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+
+    > span {
+      color: $teks-sekunder;
+      font-size: 14px;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Langkah 4
+.s-panduan-ringkas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__baris {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: $radius-kartu-barang;
+    background: $latar-halaman;
+  }
+
+  &__tanda {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: $hijau;
+    color: $kartu;
+    font-size: 14px;
+  }
+
+  &__baris--kosong &__tanda {
+    background: $tepi-netral;
+    color: $teks-tengah;
+  }
+
+  &__judul {
+    flex: 1;
+    font-weight: 600;
+  }
+
+  &__nilai {
+    color: $teks-sekunder;
+    text-align: right;
+  }
+
+  @include media-breakpoint-down(md) {
+    &__baris {
+      flex-wrap: wrap;
+    }
+
+    &__nilai {
+      flex-basis: 100%;
+      padding-left: 38px;
+      text-align: left;
+    }
+  }
+}
+
+.s-panduan-selesai__aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  form {
+    margin: 0;
+  }
+}

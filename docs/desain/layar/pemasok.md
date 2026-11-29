@@ -10,7 +10,7 @@ Judul "Pemasok", subjudul "Dipakai saat mencatat barang masuk dan mengirim pesan
 - Form tambah dan ubah (dialog atau halaman) tidak digambar. Saran kolom: Nama pemasok dan Nomor WhatsApp. Barang yang dipasok diturunkan dari kolom Pemasok di Data barang, bukan diisi di sini.
 - Pemasok yang ditambah lewat combobox di Barang masuk muncul di sini dengan nomor WhatsApp kosong; saran: beri petunjuk "Lengkapi nomor" bila kosong, karena tombol Kirim lewat WhatsApp butuh nomor.
 
-## Catatan penerapan (tahap 7, saran Claude, perlu dikonfirmasi pengguna)
+## Catatan penerapan (tahap 7, DIPUTUSKAN, saran Claude, disetujui pengguna tahap 8)
 
 1. **Form tambah dan ubah** berupa halaman (`/pemasok/tambah`, `/pemasok/{id}/ubah`), seperti Tambah akun pekerja. Nama wajib, maks 120, unik per toko tanpa beda huruf besar-kecil (pemasok terhapus tidak dihitung). Nomor WhatsApp opsional, aturan sama dengan nomor HP pekerja (`App\Rules\NomorHp`), disimpan hanya angka dengan awalan 62 diubah ke 0.
 2. **Hapus pemasok** dari halaman Ubah dengan dialog konfirmasi. Soft delete; nota masuk lama tetap menunjuk pemasoknya; barang yang memakainya menjadi tanpa pemasok tetap (`barang.pemasok_id` = null) dalam transaksi yang sama.

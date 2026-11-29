@@ -116,6 +116,8 @@ class DataContohSeeder extends Seeder
             'slug' => 'berkah-jaya',
             'terima_pesanan_online' => true,
         ]);
+        // Toko contoh sudah disiapkan, jadi Panduan awal tidak muncul lagi (tahap 8).
+        $this->toko->forceFill(['panduan_selesai_pada' => now()])->save();
 
         // Keputusan 1: nama pengguna = <nama pendek>.<slug toko>; pemilik = pemilik.<slug>.
         $akun = fn (string $nama, string $pendek, string $peran, ?string $jabatan) => Pengguna::create([

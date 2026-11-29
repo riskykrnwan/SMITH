@@ -1,0 +1,1207 @@
+// Halaman depan untuk tamu (layar/landing.md). Nilai dari sumber-canvas/Landing.src.html dan screenshot Landing*.png:
+// wadah 1200px, padding samping 32px (HP 20px), header 76px. Warna canvas yang tidak ada di token.md diganti token
+// terdekat: #EEF1EC (tanah ilustrasi pasar dan bagian pratinjau) jadi $garis-sangat-halus (#EEF0EC, praktis sama, supaya
+// sambungan dengan SVG tidak terlihat), #DCEADF/#C9DCCB/#6FA182 (di atas hijau) jadi $daun, #C9D1CA/#B4BDB9 jadi $tepi-netral.
+
+.s-badan-landing {
+  background: $kartu;
+  line-height: 1.6;
+}
+
+.s-landing {
+  &__wadah {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+
+    @include media-breakpoint-down(md) {
+      padding: 0 20px;
+    }
+  }
+
+  &__kepala {
+    max-width: 640px;
+    margin-bottom: 40px;
+
+    &--tengah {
+      margin-right: auto;
+      margin-left: auto;
+      text-align: center;
+    }
+  }
+
+  &__h2 {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 3.2vw, 38px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+  }
+
+  &__sub {
+    margin: 0;
+    color: $teks-tengah;
+    font-size: 18px;
+  }
+
+  &__contoh {
+    margin: 14px 0 0;
+    color: $teks-sekunder;
+    font-size: 14px;
+    text-align: center;
+  }
+}
+
+.s-landing-merek {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: $hijau-tua;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  line-height: 1;
+  text-decoration: none;
+
+  &:hover {
+    color: $hijau-tua;
+  }
+
+  &--kecil {
+    font-size: 16px;
+  }
+}
+
+// ---------------------------------------------------------------- Header
+.s-landing-atas {
+  &__isi {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    height: 76px;
+  }
+
+  &__nav {
+    display: flex;
+    gap: 28px;
+    font-size: 15px;
+    font-weight: 600;
+
+    a {
+      color: $teks-tengah;
+      text-decoration: none;
+
+      &:hover {
+        color: $hijau;
+      }
+    }
+
+    @include media-breakpoint-down(md) {
+      display: none;
+    }
+  }
+
+  &__aksi {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+
+    .s-btn {
+      height: 44px;
+    }
+  }
+
+  &__masuk.s-btn--text {
+    color: $teks;
+  }
+}
+
+// ---------------------------------------------------------------- Hero
+.s-landing-hero {
+  padding-top: 56px;
+  overflow: hidden;
+  text-align: center;
+
+  @include media-breakpoint-down(md) {
+    padding-top: 40px;
+  }
+
+  &__teks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+
+  &__judul {
+    max-width: 14em;
+    margin: 0;
+    font-size: clamp(38px, 5.2vw, 62px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+  }
+
+  &__lead {
+    max-width: 36em;
+    margin: 0;
+    color: $teks-tengah;
+    font-size: 19px;
+  }
+
+  &__aksi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+
+    .s-btn {
+      padding: 0 26px;
+    }
+
+    @include media-breakpoint-down(md) {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  &__catatan {
+    margin: 0;
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
+  // Ilustrasi selebar layar; dasar abu menyambung ke bagian berikutnya (84,6% tinggi = garis tanah).
+  &__ilustrasi {
+    margin-top: 40px;
+    overflow: hidden;
+    background: linear-gradient(to bottom, $kartu 84.6%, $garis-sangat-halus 84.6%);
+  }
+
+  &__pasar {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    // HP: ilustrasi 760px dipusatkan, ujung kiri dan kanan terpotong (seperti desain).
+    @include media-breakpoint-down(md) {
+      position: relative;
+      left: 50%;
+      width: 760px;
+      max-width: none;
+      transform: translateX(-50%);
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Dari lapak ke layar pemilik
+.s-landing-pratinjau {
+  padding: 8px 0 96px;
+  background: $garis-sangat-halus;
+
+  @include media-breakpoint-down(md) {
+    padding-bottom: 72px;
+  }
+}
+
+.s-landing-layar {
+  padding: 12px;
+  border-radius: $radius-panel;
+  background: $kartu;
+  box-shadow: 0 24px 60px rgba(24, 36, 28, .12);
+  text-align: left;
+
+  &__dalam {
+    display: flex;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+
+  &__samping {
+    display: flex;
+    flex: 0 0 200px;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 12px;
+    font-size: 14px;
+
+    @media (max-width: 959.98px) {
+      display: none;
+    }
+  }
+
+  &__merek {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 6px 14px;
+
+    b {
+      color: $hijau-tua;
+      font-weight: 800;
+      letter-spacing: .06em;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px;
+    color: $teks-tengah;
+
+    &--aktif {
+      border-radius: 10px;
+      background: $ok-latar;
+      color: $hijau-tua;
+      font-weight: 700;
+    }
+  }
+
+  &__lencana {
+    padding: 0 7px;
+    border-radius: 9px;
+    background: $warn-latar;
+    color: $warn-teks;
+    font-size: 13px;
+  }
+
+  &__isi {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 18px;
+    border-radius: 16px;
+    background: $latar-halaman;
+  }
+
+  &__sapa {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+  }
+
+  &__stat {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px;
+      border-radius: 14px;
+      background: $kartu;
+    }
+
+    span {
+      color: $teks-sekunder;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    b {
+      font-size: 22px;
+      font-weight: 800;
+    }
+  }
+
+  &__bawah {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  &__grafik {
+    display: flex;
+    flex: 1.6 1 300px;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 14px;
+    border-radius: 14px;
+    background: $kartu;
+  }
+
+  &__judul {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  &__menipis {
+    display: flex;
+    flex: 1 1 220px;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 14px;
+    border-radius: 14px;
+    background: $kartu;
+    font-size: 14px;
+  }
+
+  &__barang {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    img {
+      box-sizing: content-box;
+      padding: 4px;
+      border-radius: 8px;
+      background: $krem;
+    }
+
+    span {
+      flex: 1;
+      font-weight: 600;
+    }
+
+    b {
+      color: $warn-teks;
+    }
+  }
+
+  &__habis {
+    color: $bad-teks !important;
+  }
+}
+
+.s-landing-pil {
+  align-self: flex-start;
+  padding: 1px 8px;
+  border-radius: $radius-pil;
+  background: $netral-latar;
+  color: $netral-teks;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+
+  &--ok {
+    background: $ok-latar;
+    color: $ok-teks;
+  }
+
+  &--bad {
+    background: $bad-latar;
+    color: $bad-teks;
+  }
+}
+
+.s-landing-batang {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 150px;
+  padding: 0 4px;
+  border-bottom: 1px solid $tepi-netral;
+
+  &__isi {
+    flex: 1;
+    border-radius: 6px 6px 3px 3px;
+    background: $daun;
+
+    &--hari-ini {
+      background: $hijau;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Fitur
+.s-landing-fitur {
+  padding: 96px 0 24px;
+
+  @include media-breakpoint-down(md) {
+    padding-top: 72px;
+  }
+
+  .s-landing__kepala {
+    margin-bottom: 64px;
+
+    @include media-breakpoint-down(md) {
+      margin-bottom: 48px;
+    }
+  }
+}
+
+.s-landing-blok {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px 64px;
+  padding-bottom: 88px;
+
+  @include media-breakpoint-down(md) {
+    padding-bottom: 64px;
+  }
+
+  &--akhir {
+    padding-bottom: 72px;
+  }
+
+  &__teks {
+    display: flex;
+    flex: 1 1 380px;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+
+    p {
+      max-width: 30em;
+      margin: 0;
+      color: $teks-tengah;
+    }
+  }
+
+  &__judul {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -.02em;
+  }
+
+  &__visual {
+    flex: 1 1 380px;
+    min-width: 0;
+    padding: 28px;
+    border-radius: $radius-panel;
+    background: $latar-halaman;
+
+    @include media-breakpoint-down(md) {
+      padding: 28px 28px;
+    }
+  }
+
+  // Laptop dan tablet: visual di kiri untuk blok kedua dan keempat. HP: teks selalu di atas.
+  &--balik &__visual {
+    order: -1;
+
+    @include media-breakpoint-down(md) {
+      order: 0;
+    }
+  }
+}
+
+.s-landing-centang {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  color: $teks-tengah;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 10px;
+  }
+
+  i {
+    flex-shrink: 0;
+    margin-top: 4px;
+    color: $hijau;
+    font-size: 18px;
+  }
+}
+
+.s-landing-ubin {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  &__kartu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid $garis-halus;
+    border-radius: $radius-kartu-barang;
+    background: $kartu;
+
+    &--pilih {
+      padding: 13px;
+      border: 2px solid $hijau;
+      background: $hijau-pucat;
+    }
+  }
+
+  &__gambar {
+    width: 48px;
+    height: 48px;
+  }
+
+  &__teks {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.4;
+
+    > b {
+      font-weight: 700;
+    }
+
+    span {
+      color: $teks-sekunder;
+
+      b {
+        color: $teks;
+        font-weight: 800;
+      }
+    }
+  }
+
+  &__jumlah {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: $kuning;
+    color: $teks;
+    font-size: 14px;
+    font-weight: 800;
+  }
+}
+
+.s-landing-putih {
+  border-radius: 18px;
+  background: $kartu;
+}
+
+.s-landing-stok {
+  padding: 8px 16px;
+
+  &__baris {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+
+    & + & {
+      border-top: 1px solid $garis-sangat-halus;
+    }
+  }
+
+  &__teks {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.4;
+
+    span {
+      color: $teks-sekunder;
+      font-size: 14px;
+    }
+  }
+
+  .s-badge {
+    flex-shrink: 0;
+  }
+}
+
+.s-landing-pesan {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+
+  &__kepala {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__nama {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+
+    span {
+      color: $teks-sekunder;
+      font-size: 14px;
+    }
+  }
+
+  &__gelembung {
+    align-self: flex-start;
+    padding: 12px 14px;
+    border-radius: 16px 16px 16px 4px;
+    background: $ok-latar;
+    font-size: 15px;
+    white-space: pre-line;
+  }
+
+  &__tombol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    border-radius: $radius-tombol;
+    background: $hijau;
+    color: $kartu;
+    font-size: 15px;
+    font-weight: 700;
+  }
+}
+
+.s-landing-rekap {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 18px;
+
+  &__tanggal {
+    padding: 12px 0;
+    font-weight: 700;
+  }
+
+  &__baris {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid $garis-sangat-halus;
+
+    > span {
+      color: $teks-tengah;
+    }
+
+    > b {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    &--selisih {
+      align-items: center;
+
+      > span {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.4;
+      }
+
+      b {
+        color: $teks;
+      }
+
+      small {
+        color: $teks-sekunder;
+        font-size: 14px;
+      }
+
+      strong {
+        font-size: 22px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Satu hari di toko pasar
+.s-landing-hari {
+  padding: 88px 0;
+  background: $krem;
+
+  @include media-breakpoint-down(md) {
+    padding: 72px 0;
+  }
+
+  .s-landing__kepala {
+    margin-bottom: 44px;
+  }
+
+  &__daftar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border-radius: $radius-kartu;
+    background: $kartu;
+  }
+
+  &__atas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__jam {
+    color: $hijau-tua;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+  }
+
+  &__ubin {
+    width: 40px;
+    height: 40px;
+    background: $ok-latar;
+    color: $hijau-tua;
+
+    &--warn {
+      background: $warn-latar;
+      color: $warn-teks;
+    }
+  }
+
+  &__teks {
+    color: $teks-tengah;
+    font-size: 15px;
+  }
+}
+
+// ---------------------------------------------------------------- Pemilik dan pekerja
+.s-landing-peran {
+  padding: 88px 0;
+
+  @include media-breakpoint-down(md) {
+    padding: 72px 0;
+  }
+
+  &__isi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 48px;
+  }
+
+  &__teks {
+    display: flex;
+    flex: 1 1 320px;
+    flex-direction: column;
+    gap: 16px;
+
+    .s-landing__h2,
+    .s-landing__sub {
+      margin: 0;
+    }
+  }
+
+  &__ilustrasi {
+    display: block;
+    width: 200px;
+    margin-top: 8px;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__tabel {
+    flex: 1.4 1 420px;
+    min-width: 0;
+    padding: 12px;
+    border-radius: $radius-panel;
+    background: $latar-halaman;
+
+    table {
+      width: 100%;
+      overflow: hidden;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 16px;
+      background: $kartu;
+      font-size: 15px;
+    }
+
+    th,
+    td {
+      padding: 13px 10px;
+      border-bottom: 1px solid $garis-sangat-halus;
+      text-align: center;
+    }
+
+    thead th {
+      width: 72px;
+      padding: 14px 10px;
+      color: $teks-sekunder;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    thead th:first-child,
+    tbody th {
+      width: auto;
+      padding-left: 18px;
+      text-align: left;
+    }
+
+    tbody th {
+      font-weight: 600;
+    }
+
+    tbody tr:last-child > * {
+      border-bottom: 0;
+    }
+  }
+}
+
+.s-landing-ya {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: $ok-latar;
+  color: $hijau-tua;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.s-landing-tidak {
+  display: inline-block;
+  width: 12px;
+  height: 2px;
+  background: $tepi-netral;
+  vertical-align: middle;
+}
+
+// ---------------------------------------------------------------- Paket
+.s-landing-paket {
+  padding: 0 0 88px;
+
+  &__daftar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  &__kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px;
+    border-radius: $radius-panel;
+    background: $latar-halaman;
+    color: $teks;
+
+    --s-paket-redup: #{$teks-sekunder};
+    --s-paket-centang: #{$hijau};
+
+    &--utama {
+      background: $hijau-tua;
+      color: $kartu;
+
+      --s-paket-redup: #{$daun};
+      --s-paket-centang: #{$kuning};
+    }
+  }
+
+  &__kepala {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    h3 {
+      margin: 0;
+      color: inherit;
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    span {
+      color: var(--s-paket-redup);
+    }
+  }
+
+  &__harga {
+    color: var(--s-paket-redup);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  &__isi {
+    flex: 1;
+    gap: 10px;
+    margin: 0;
+    color: inherit;
+    font-size: 15px;
+
+    i {
+      margin-top: 3px;
+      color: var(--s-paket-centang);
+    }
+  }
+
+  &__tombol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    border: 1px solid $tepi-netral;
+    border-radius: $radius-tombol-besar;
+    background: $kartu;
+    color: $teks;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    @include s-tekan(.98);
+
+    &:hover {
+      background: $latar-halaman;
+      color: $teks;
+    }
+
+    &--mati {
+      color: $teks-sekunder;
+      cursor: default;
+    }
+  }
+
+  &__kartu--utama &__tombol {
+    border-color: $kuning;
+    background: $kuning;
+
+    &:hover {
+      background: $kuning;
+      filter: brightness(.95);
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Pertanyaan
+.s-landing-tanya {
+  padding: 0 0 96px;
+
+  @include media-breakpoint-down(md) {
+    padding-bottom: 72px;
+  }
+
+  &__isi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 48px;
+
+    @include media-breakpoint-down(md) {
+      gap: 40px;
+    }
+  }
+
+  &__judul {
+    flex: 1 1 280px;
+    margin: 0;
+  }
+
+  &__daftar {
+    display: flex;
+    flex: 2 1 480px;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  &__item {
+    padding: 0 20px;
+    border-radius: 16px;
+    background: $latar-halaman;
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.45;
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:focus-visible {
+        border-radius: 8px;
+        outline: 2px solid $hijau;
+        outline-offset: 2px;
+      }
+
+      i {
+        flex-shrink: 0;
+        color: $teks-tengah;
+        font-size: 18px;
+        transition: transform .15s ease;
+      }
+    }
+
+    &[open] summary i {
+      transform: rotate(180deg);
+    }
+
+    p {
+      max-width: 40em;
+      margin: 0;
+      padding: 0 0 20px;
+      color: $teks-tengah;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      summary i {
+        transition: none;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Ajakan penutup
+.s-landing-ajak {
+  padding-bottom: 72px;
+
+  &__kotak {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 40px;
+    overflow: hidden;
+    padding: 44px 44px 0;
+    border-radius: 28px;
+    background: $hijau;
+    color: $kartu;
+
+    @include media-breakpoint-down(md) {
+      padding: 44px 44px 0;
+    }
+  }
+
+  &__teks {
+    display: flex;
+    flex: 1 1 360px;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 44px;
+
+    p {
+      margin: 0;
+      color: $daun;
+    }
+
+    @include media-breakpoint-down(md) {
+      flex-basis: 100%;
+      padding-bottom: 20px;
+    }
+  }
+
+  &__judul {
+    margin: 0;
+    color: $kartu;
+    font-size: clamp(26px, 2.8vw, 34px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+  }
+
+  &__aksi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 6px;
+  }
+
+  &__tombol {
+    display: inline-flex;
+    align-items: center;
+    height: 50px;
+    padding: 0 24px;
+    border: 1px solid $daun;
+    border-radius: $radius-tombol-besar;
+    color: $kartu;
+    font-weight: 700;
+    text-decoration: none;
+    @include s-tekan(.98);
+
+    &:hover {
+      background: $hijau-tua;
+      color: $kartu;
+    }
+
+    &--kuning {
+      border-color: $kuning;
+      background: $kuning;
+      color: $teks;
+
+      &:hover {
+        background: $kuning;
+        color: $teks;
+        filter: brightness(.95);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $kartu;
+      outline-offset: 2px;
+    }
+  }
+
+  &__ilustrasi {
+    display: block;
+    flex: 0 1 380px;
+    padding: 20px 16px 0;
+    border-radius: 22px 22px 0 0;
+    background: $krem;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @include media-breakpoint-down(md) {
+      flex-basis: 100%;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- Footer
+.s-landing-bawah {
+  border-top: 1px solid $garis-halus;
+
+  &__isi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 28px;
+    padding-bottom: 36px;
+    color: $teks-sekunder;
+    font-size: 15px;
+  }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    a {
+      color: $teks-tengah;
+      text-decoration: none;
+
+      &:hover {
+        color: $hijau;
+      }
+    }
+  }
+}

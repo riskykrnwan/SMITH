@@ -2,12 +2,15 @@
 
 namespace App\Services;
 
+use App\Http\Requests\SimpanPekerjaRequest;
 use App\Models\Pengguna;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 /**
- * Mengeluarkan akun dari perangkat lain (keamanan.md kontrol 4, kebijakan 2 dan 3).
+ * Akun pengguna: membuat akun pekerja (Pengaturan dan Panduan awal) dan mengeluarkan akun dari perangkat lain
+ * (keamanan.md kontrol 4, kebijakan 2 dan 3).
  *
  * Lapisan yang dipakai:
  * - middleware auth.session (AuthenticateSession): sesi dan cookie "tetap masuk" yang menyimpan hash kata sandi
@@ -18,6 +21,30 @@ use Illuminate\Support\Str;
  */
 class AkunService
 {
+    /**
+     * Buat akun pekerja dari isian yang sudah lolos SimpanPekerjaRequest (Pengaturan dan Panduan awal).
+     * Nama pengguna disimpan sebagai <nama pendek>.<slug toko> (Keputusan 1). Dicatat di log tanpa kata sandi
+     * dan tanpa nomor HP.
+     */
+    public function buatPekerja(SimpanPekerjaRequest $request): Pengguna
+    {
+        $v = $request->validated();
+        $pekerja = Pengguna::create([
+            'toko_id' => $request->user()->toko_id,
+            'nama' => $v['nama'],
+            'nama_pengguna' => $request->namaPengguna(),
+            'no_hp' => $request->noHp(),
+            'kata_sandi' => $v['kata_sandi'],
+            'peran' => Pengguna::PEKERJA,
+            'jabatan' => $v['jabatan'],
+            'status' => 'aktif',
+        ]);
+
+        Log::info('Akun pekerja dibuat', ['toko_id' => $pekerja->toko_id, 'pengguna_id' => $pekerja->id, 'oleh' => $request->user()->id]);
+
+        return $pekerja;
+    }
+
     /** @param  string|null  $kecualiSesi  id sesi yang dibiarkan (perangkat yang sedang dipakai pemilik akun) */
     public function keluarkanDariSemuaPerangkat(Pengguna $pengguna, ?string $kecualiSesi = null): void
     {

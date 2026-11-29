@@ -10,6 +10,7 @@ Table toko {
   uji_coba_sampai date [null]
   slug varchar(60) [note: 'Alamat halaman toko publik, mis. berkah-jaya (Tugas 10). Huruf kecil dan tanda hubung']
   terima_pesanan_online boolean [note: 'Bawaan false. Bila true, halaman toko publik menerima pesanan']
+  panduan_selesai_pada timestamp [null, note: 'Tahap 8. Kosong = Panduan awal belum selesai']
   created_at timestamp
   updated_at timestamp
   indexes {

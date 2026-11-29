@@ -29,3 +29,13 @@ Satu kolom. Navigasi hanya logo + "Masuk" + "Daftar toko". Hero tetap rata tenga
 ## Gerak
 
 Satu momen gerak yang tidak dipicu pengguna, di ilustrasi hero (SMIL di dalam SVG, sekali putar saat dimuat): truk pemasok meluncur dari kanan (2 detik), lencana "Stok +10 dus" muncul (2,5 detik), layar HP berkedip kuning. Tidak ada animasi masuk per bagian. Matikan bila `prefers-reduced-motion`.
+
+## Catatan penerapan (tahap 8, saran Claude, perlu dikonfirmasi pengguna)
+
+1. **Rute `/`**: tamu melihat Landing; pengguna yang sudah masuk diarahkan ke halaman awal perannya (pemilik Beranda, atau Panduan awal bila belum selesai; pekerja Catat jual).
+2. **Navigasi HP** menampilkan logo, "Masuk", dan "Daftar toko" sesuai teks spesifikasi (screenshot HP hanya memperlihatkan "Daftar toko"), karena pekerja masuk dari HP.
+3. **"Tanya lewat WhatsApp"** (paket Pendampingan) memakai nomor tim dari konfigurasi `SMITH_WHATSAPP_TIM` (`config/smith.php`). Nomor tidak dikarang; bila kosong, tombol diganti teks "Kontak tim menyusul".
+4. **Teks desain dipakai apa adanya**, termasuk paket ("Harga menyusul", "Jumlah barang dibatasi") tanpa angka (Keputusan 10). Tiga teks desain tidak lagi persis sama dengan aplikasi dan perlu diputuskan: (a) tabel peran dan kalimat "Pekerja cukup dua halaman" serta jawaban FAQ "Pekerja hanya melihat Catat jual dan Sisa stok", padahal sejak Keputusan 11 pekerja juga membuka Pesanan online dan Catatan toko; (b) jawaban FAQ "Data bisa diimpor dari file Excel", padahal impor Excel belum dibangun.
+5. **Warna canvas di luar `token.md`** diganti token terdekat: `#EEF1EC` jadi `$garis-sangat-halus` (#EEF0EC), `#DCEADF`/`#C9DCCB`/`#6FA182` di atas hijau jadi `$daun`, `#C9D1CA`/`#B4BDB9` jadi `$tepi-netral`.
+6. **Gerak**: ilustrasi pasar ditanam langsung sebagai SVG supaya animasinya (sekali putar) langsung ke keadaan akhir bila `prefers-reduced-motion`. Akordeon FAQ memakai `<details>`; panah berputar 150 ms dan mati saat gerak dikurangi. Tidak ada animasi masuk per bagian.
+7. **Ilustrasi HP** tetap 760px dipusatkan dan terpotong seperti desain (truk tidak terlihat di HP).

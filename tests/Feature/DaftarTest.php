@@ -56,7 +56,9 @@ class DaftarTest extends TestCase
             ->assertSee('placeholder="contoh: Toko Berkah Jaya"', false)
             ->assertSee('href="'.route('masuk').'"', false)
             ->assertSee('aria-current="page"', false)
-            ->assertDontSeeText('Halaman depan');
+            // Tautan "Halaman depan" tampil lagi setelah Landing dibangun (tahap 8).
+            ->assertSeeText('Halaman depan')
+            ->assertSee('href="'.route('awal').'"', false);
     }
 
     public function test_pengguna_yang_sudah_masuk_tidak_melihat_halaman_daftar(): void
@@ -66,11 +68,11 @@ class DaftarTest extends TestCase
 
     // ---------------------------------------------------------------- Berhasil
 
-    public function test_daftar_membuat_toko_pemilik_dan_pilihan_awal_lalu_langsung_masuk_ke_beranda(): void
+    public function test_daftar_membuat_toko_pemilik_dan_pilihan_awal_lalu_langsung_masuk_ke_panduan_awal(): void
     {
         Log::spy();
 
-        $this->daftar()->assertRedirect('/beranda')->assertCookie(PenandaSesi::COOKIE);
+        $this->daftar()->assertRedirect('/panduan/toko')->assertCookie(PenandaSesi::COOKIE);
 
         $toko = Toko::sole();
         $this->assertSame('Toko Berkah Jaya', $toko->nama);
@@ -115,9 +117,10 @@ class DaftarTest extends TestCase
         $this->daftar();
         $this->post('/keluar');
 
-        $this->post('/masuk', ['nama_pengguna' => '+62 812-3456-7890', 'kata_sandi' => self::SANDI])->assertRedirect('/beranda');
+        // Panduan awal belum selesai, jadi halaman awal pemilik baru adalah Panduan awal (tahap 8).
+        $this->post('/masuk', ['nama_pengguna' => '+62 812-3456-7890', 'kata_sandi' => self::SANDI])->assertRedirect('/panduan');
         $this->post('/keluar');
-        $this->post('/masuk', ['nama_pengguna' => 'pemilik.berkah-jaya', 'kata_sandi' => self::SANDI])->assertRedirect('/beranda');
+        $this->post('/masuk', ['nama_pengguna' => 'pemilik.berkah-jaya', 'kata_sandi' => self::SANDI])->assertRedirect('/panduan');
     }
 
     // ---------------------------------------------------------------- Slug
@@ -236,7 +239,7 @@ class DaftarTest extends TestCase
     public function test_pendaftaran_dibatasi_per_alamat_ip(): void
     {
         foreach (range(1, DaftarRequest::BATAS_PER_JAM) as $i) {
-            $this->daftar(['no_whatsapp' => "08110000000{$i}"])->assertRedirect('/beranda');
+            $this->daftar(['no_whatsapp' => "08110000000{$i}"])->assertRedirect('/panduan/toko');
             $this->post('/keluar');
         }
 
@@ -247,7 +250,7 @@ class DaftarTest extends TestCase
         $this->assertSame(DaftarRequest::BATAS_PER_JAM, Toko::count());
 
         // Alamat IP lain tidak terpengaruh.
-        $this->daftar(['no_whatsapp' => '081100000009'], '10.0.0.2')->assertRedirect('/beranda');
+        $this->daftar(['no_whatsapp' => '081100000009'], '10.0.0.2')->assertRedirect('/panduan/toko');
     }
 
     public function test_percobaan_yang_gagal_validasi_tidak_menghabiskan_batas(): void
@@ -256,6 +259,6 @@ class DaftarTest extends TestCase
             $this->daftar(['kata_sandi' => 'pendek']);
         }
 
-        $this->daftar()->assertRedirect('/beranda');
+        $this->daftar()->assertRedirect('/panduan/toko');
     }
 }

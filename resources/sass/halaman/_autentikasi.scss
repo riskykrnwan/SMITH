@@ -41,6 +41,7 @@
     align-items: center;
     gap: 10px;
     color: $hijau-tua;
+    text-decoration: none;
     font-size: 22px;
     font-weight: 800;
     letter-spacing: .06em;
@@ -113,6 +114,35 @@
     justify-content: space-between;
     gap: 8px;
     min-height: 48px;
+  }
+
+  // "Halaman depan" di pojok kanan atas (Auth.png): teks abu tua, panah caret-left.
+  &__depan {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: $target-sentuh;
+    margin-left: auto;
+    padding: 0 4px;
+    border-radius: $radius-tombol;
+    color: $teks-tengah;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .12s ease;
+
+    i {
+      font-size: 16px;
+    }
+
+    &:hover {
+      color: $hijau;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $hijau;
+      outline-offset: 2px;
+    }
   }
 
   &__tengah {

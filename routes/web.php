@@ -7,6 +7,7 @@ use App\Http\Controllers\BarangMasukController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\CatatanController;
 use App\Http\Controllers\JualController;
+use App\Http\Controllers\PanduanController;
 use App\Http\Controllers\PemasokController;
 use App\Http\Controllers\PenyesuaianController;
 use App\Http\Controllers\PengaturanController;
@@ -19,11 +20,12 @@ use App\Http\Controllers\TokoPublikController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// Sampai layar Landing dibangun: tamu ke halaman masuk, pengguna yang sudah masuk ke halaman awal perannya
-// (pemilik Beranda, pekerja Catat jual).
+// Halaman depan (layar/landing.md): tamu melihat Landing; pengguna yang sudah masuk ke halaman awal perannya
+// (pemilik Beranda, atau Panduan awal bila belum selesai; pekerja Catat jual).
 Route::get('/', fn (Request $request) => $request->user()
     ? redirect($request->user()->halamanAwal())
-    : redirect()->route('masuk'))->name('awal');
+    : view('landing.index', ['whatsappTim' => PanduanController::urlTim('Halo tim SMITH, saya ingin bertanya tentang paket Pendampingan.')]))
+    ->name('awal');
 
 // Halaman uji tampilan (token dan komponen). Hanya di lingkungan lokal.
 if (app()->isLocal()) {
@@ -84,6 +86,15 @@ Route::middleware(['auth', 'auth.session', 'aktif'])->group(function () {
 
     // Khusus pemilik. Ditolak 403 di server untuk pekerja.
     Route::middleware('peran:pemilik')->group(function () {
+        // Panduan awal (layar/panduan-awal.md): empat langkah untuk pemilik yang baru mendaftar.
+        Route::get('/panduan', [PanduanController::class, 'index'])->name('panduan');
+        Route::get('/panduan/{langkah}', [PanduanController::class, 'show'])
+            ->whereIn('langkah', array_keys(PanduanController::LANGKAH))->name('panduan.langkah');
+        Route::post('/panduan/toko', [PanduanController::class, 'simpanToko'])->name('panduan.toko');
+        Route::post('/panduan/barang', [PanduanController::class, 'simpanBarang'])->name('panduan.barang');
+        Route::post('/panduan/pekerja', [PanduanController::class, 'simpanPekerja'])->name('panduan.pekerja');
+        Route::post('/panduan/selesai', [PanduanController::class, 'selesai'])->name('panduan.selesai');
+
         Route::get('/beranda', [BerandaController::class, 'index'])->name('beranda');
         Route::get('/beranda/analisis.csv', [BerandaController::class, 'unduhAnalisis'])->name('beranda.analisis');
         Route::get('/barang-masuk', [BarangMasukController::class, 'index'])->name('barang-masuk');

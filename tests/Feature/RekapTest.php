@@ -432,9 +432,10 @@ class RekapTest extends TestCase
 
     // ---------------------------------------------------------------- Rute "/"
 
-    public function test_akar_mengarahkan_tamu_ke_halaman_masuk(): void
+    public function test_akar_menampilkan_halaman_depan_untuk_tamu(): void
     {
-        $this->get('/')->assertRedirect(route('masuk'));
+        // Sejak tahap 8 tamu melihat Landing (LandingTest), bukan dialihkan ke halaman masuk.
+        $this->get('/')->assertOk()->assertSeeText('Catat jualan, stok toko terhitung sendiri');
     }
 
     public function test_akar_mengarahkan_pengguna_ke_halaman_awal_perannya(): void

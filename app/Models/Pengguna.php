@@ -59,9 +59,14 @@ class Pengguna extends Authenticatable
     }
 
     /** Halaman pertama setelah masuk: pemilik ke Beranda, pekerja ke Catat jual. */
+    /** Pemilik ke Beranda, atau ke Panduan awal bila panduan belum selesai (layar/panduan-awal.md); pekerja ke Catat jual. */
     public function halamanAwal(): string
     {
-        return $this->adalahPemilik() ? route('beranda') : route('jual');
+        if (! $this->adalahPemilik()) {
+            return route('jual');
+        }
+
+        return $this->toko && ! $this->toko->panduan_selesai_pada ? route('panduan') : route('beranda');
     }
 
     /**

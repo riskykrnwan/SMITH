@@ -46,6 +46,7 @@ Satu baris per toko. Induk semua data (multi-toko).
 | `uji_coba_sampai` | date null |  |  |
 | `slug` | varchar(60) |  | Alamat halaman toko publik, mis. berkah-jaya (Tugas 10). Huruf kecil dan tanda hubung |
 | `terima_pesanan_online` | boolean |  | Bawaan false. Bila true, halaman toko publik menerima pesanan |
+| `panduan_selesai_pada` | timestamp null |  | Ditambahkan tahap 8. Kapan Panduan awal selesai. Kosong = pemilik diarahkan ke Panduan awal setelah masuk; terisi = ke Beranda dan panduan tidak muncul lagi. Satu kolom cukup: langkah yang dibuka dibaca dari alamat, langkah 1 dibaca dari `jenis` (kosong = belum diisi). Migrasi mengisi toko lama yang jenisnya sudah ada |
 | `created_at`, `updated_at` | timestamp | | |
 
 Unik: `(slug)`.
@@ -318,6 +319,7 @@ erDiagram
     date uji_coba_sampai
     varchar slug
     boolean terima_pesanan_online
+    timestamp panduan_selesai_pada
   }
   pengguna {
     bigint id PK
@@ -533,7 +535,7 @@ Semua alur berjalan dalam satu `DB::transaction`. Baris `barang` dikunci (`lockF
 | Layar | Baca | Tulis |
 |---|---|---|
 | Masuk, Daftar | `pengguna` | `toko`, `pengguna` (daftar) |
-| Panduan awal | `toko`, `barang`, `pengguna` | `toko`, `barang`, `satuan`, `pengguna` |
+| Panduan awal | `toko`, `barang`, `kategori`, `satuan`, `pengguna` | `toko` (termasuk `panduan_selesai_pada`), `barang`, `kategori`, `satuan`, `pengguna`; stok awal lewat `penyesuaian` hitung ulang dan `riwayat_stok` |
 | Beranda | `penjualan`, `item_penjualan`, `nota_masuk`, `barang` | |
 | Catat jual | `barang`, `kategori` | `penjualan`, `item_penjualan`, `riwayat_stok`, `barang.stok_jual` |
 | Sisa stok | `barang`, `kategori`, `satuan` | |

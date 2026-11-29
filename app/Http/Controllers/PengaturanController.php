@@ -107,21 +107,9 @@ class PengaturanController extends Controller
         return view('pengaturan.pekerja', $this->dataPekerja($request, null));
     }
 
-    public function storePekerja(SimpanPekerjaRequest $request): RedirectResponse
+    public function storePekerja(SimpanPekerjaRequest $request, AkunService $akun): RedirectResponse
     {
-        $v = $request->validated();
-        $pekerja = Pengguna::create([
-            'toko_id' => $request->user()->toko_id,
-            'nama' => $v['nama'],
-            'nama_pengguna' => $request->namaPengguna(),
-            'no_hp' => $request->noHp(),
-            'kata_sandi' => $v['kata_sandi'],
-            'peran' => Pengguna::PEKERJA,
-            'jabatan' => $v['jabatan'],
-            'status' => 'aktif',
-        ]);
-
-        Log::info('Akun pekerja dibuat', ['toko_id' => $pekerja->toko_id, 'pengguna_id' => $pekerja->id, 'oleh' => $request->user()->id]);
+        $pekerja = $akun->buatPekerja($request);
 
         return redirect()->to(route('pengaturan').'#akun-pekerja')
             ->with('pengaturan_kabar', "Akun {$pekerja->nama} dibuat.")

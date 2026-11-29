@@ -20,6 +20,14 @@ class TokoFactory extends Factory
             'paket' => 'uji_coba',
             'slug' => "toko-uji-{$n}",
             'terima_pesanan_online' => false,
+            // Toko uji dianggap sudah lewat Panduan awal; uji panduan memakai belumDipandu().
+            'panduan_selesai_pada' => now(),
         ];
+    }
+
+    /** Toko yang baru mendaftar: jenis kosong dan Panduan awal belum selesai. */
+    public function belumDipandu(): static
+    {
+        return $this->state(['jenis' => '', 'panduan_selesai_pada' => null]);
     }
 }

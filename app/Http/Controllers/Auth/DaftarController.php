@@ -13,7 +13,7 @@ use Illuminate\View\View;
 
 /**
  * Daftar toko baru (layar/masuk-daftar.md). Hanya pemilik yang mendaftar; akun pekerja dibuat pemilik.
- * Setelah mendaftar pemilik langsung masuk ke Beranda (Panduan awal belum dibangun).
+ * Setelah mendaftar pemilik langsung masuk dan diarahkan ke Panduan awal (layar/panduan-awal.md).
  */
 class DaftarController extends Controller
 {
@@ -34,6 +34,6 @@ class DaftarController extends Controller
         // Jejak tanpa kata sandi dan tanpa nomor HP (keamanan.md risiko 5).
         Log::info('Toko didaftarkan', ['toko_id' => $pemilik->toko_id, 'pengguna_id' => $pemilik->id, 'ip' => $request->ip()]);
 
-        return redirect()->route('beranda');
+        return redirect()->route('panduan.langkah', 'toko');
     }
 }

@@ -42,12 +42,15 @@
         </aside>
 
         <main id="isi-utama" class="s-tamu__utama">
-            {{-- Tautan "Halaman depan" disembunyikan sampai layar Landing dibangun (masuk-daftar.md keputusan 2). --}}
+            {{-- Tautan "Halaman depan" ke Landing (masuk-daftar.md; ditampilkan lagi setelah Landing dibangun, tahap 8). --}}
             <div class="s-tamu__atas">
-                <span class="s-tamu__merek s-tamu__merek--hp">
+                <a href="{{ route('awal') }}" class="s-tamu__merek s-tamu__merek--hp" aria-label="SMITH, halaman depan">
                     <img src="{{ asset('aset/logo-smith.svg') }}" alt="" width="34" height="34">
                     <span>SMITH</span>
-                </span>
+                </a>
+                <a href="{{ route('awal') }}" class="s-tamu__depan">
+                    <i class="ph-bold ph-caret-left" aria-hidden="true"></i>Halaman depan
+                </a>
             </div>
 
             <div @class(['s-tamu__tengah', 's-tamu__tengah--atas' => ! $masuk])>

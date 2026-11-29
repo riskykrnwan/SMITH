@@ -24,7 +24,7 @@ Kartu Terakhir dicatat: dua baris. "Retur minyak goreng / Kemarin, botol bocor" 
 - Retur dan Rusak mengurangi stok. Hitung ulang mengganti stok dengan angka yang dihitung dan mencatat selisihnya (contoh di desain: "+5 bungkus").
 - Stok tidak boleh menjadi negatif.
 
-## Catatan penerapan (tahap 7, saran Claude, perlu dikonfirmasi pengguna)
+## Catatan penerapan (tahap 7, DIPUTUSKAN, saran Claude, disetujui pengguna tahap 8)
 
 1. **Label jumlah**: "Jumlah dikembalikan", "Jumlah rusak", "Jumlah hasil hitung", ditambah satuan jual barang terpilih. Contoh keterangan per tab: "Contoh: botol bocor", "Contoh: sudah lewat tanggal", "Contoh: hitung gudang mingguan" (dua terakhir dari sumber canvas).
 2. **Jumlah**: koma atau titik, paling banyak 3 angka desimal (diminta pengguna tahap 7). Retur dan rusak harus lebih dari 0 dan ditolak bila melebihi stok; hasil hitung boleh 0.

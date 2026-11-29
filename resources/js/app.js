@@ -41,6 +41,10 @@ import './masuk';
 import './pesan-pemasok';
 import './penyesuaian';
 
+// Panduan awal (label satuan, animasi centang) dan halaman depan (ilustrasi pasar).
+import './panduan';
+import './landing';
+
 // Layar Rekap harian dan halaman cetaknya.
 import './rekap';
 

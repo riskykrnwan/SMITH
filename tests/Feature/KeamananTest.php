@@ -75,7 +75,7 @@ class KeamananTest extends TestCase
             ->assertSee('name="tetap_masuk" value="1" checked', false)
             ->assertSee('href="'.route('daftar').'"', false)
             ->assertSee('aset/ilustrasi-toko.svg', false)
-            ->assertDontSeeText('Halaman depan')
+            ->assertSeeText('Halaman depan')
             ->assertDontSee('Halaman sementara');
     }
 

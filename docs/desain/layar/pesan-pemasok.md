@@ -23,7 +23,7 @@ Isi kartu:
 - "Kirim lewat WhatsApp" membuka tautan `https://wa.me/{nomor}?text={pesan}` (URL-encode) di tab baru. Aplikasi tidak mengirim pesan sendiri.
 - Keadaan kosong bila tidak ada barang yang menipis tidak digambar. Saran kalimat: "Semua barang masih di atas batas pesan."
 
-## Catatan penerapan (tahap 7, saran Claude, perlu dikonfirmasi pengguna)
+## Catatan penerapan (tahap 7, DIPUTUSKAN, saran Claude, disetujui pengguna tahap 8)
 
 1. **Jumlah awal** = batas pesan barang dalam satuan beli (bila batas 0: 1). Penghitung boleh sampai 0; barang berjumlah 0 tidak ditulis di pesan, dan bila semuanya 0 tombol kirim nonaktif.
 2. **Urutan barang** di kartu: habis dulu, lalu nama. Kartu urut nama pemasok; kartu "Belum ada pemasok" paling akhir, dengan tautan "Pilih pemasok" per barang (ke Ubah barang) dan "Buka Data barang".
