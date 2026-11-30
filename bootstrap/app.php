@@ -29,6 +29,12 @@ return Application::configure(basePath: dirname(__DIR__))
         // awal atau akhir kata_sandi dulu ikut dipotong. Spasi adalah bagian dari kata sandi.
         $middleware->trimStrings(except: ['kata_sandi', 'kata_sandi_lama', 'kata_sandi_baru', 'kata_sandi_confirmation']);
 
+        // Dibuka lewat Cloudflare Tunnel (HTTPS di depan, HTTP ke server lokal): percayai header X-Forwarded-*
+        // supaya URL aset, aksi form, dan redirect memakai https dan host publik. Hanya dari localhost, karena
+        // cloudflared jalan di laptop yang sama (di Windows localhost bisa lewat IPv4 atau IPv6). Permintaan dari
+        // alamat lain (mis. LAN) tidak dipercaya, jadi X-Forwarded-For palsu tidak bisa melewati rate limit per IP.
+        $middleware->trustProxies(at: ['127.0.0.1', '::1']);
+
         // Header keamanan di semua jawaban (keamanan.md, HeaderKeamanan).
         $middleware->append(HeaderKeamanan::class);
 
