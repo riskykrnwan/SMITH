@@ -13,8 +13,9 @@ import '@phosphor-icons/web/regular';
 // Perilaku Bootstrap (collapse, offcanvas, modal, dropdown).
 import * as bootstrap from 'bootstrap';
 
-// Kerangka aplikasi (sidebar, laci, Ctrl K). Memakai window.bootstrap hanya di dalam event.
+// Kerangka aplikasi (sidebar, laci) dan pencarian di header (Ctrl K). Memakai window.bootstrap hanya di dalam event.
 import './kerangka';
+import './cari';
 
 // Perilaku komponen Blade (combobox, penghitung jumlah, chip, dialog).
 import './komponen';

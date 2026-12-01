@@ -543,6 +543,8 @@ Semua alur berjalan dalam satu `DB::transaction`. Baris `barang` dikunci (`lockF
 | Sisa stok | `barang`, `kategori`, `satuan` | |
 | Riwayat | `riwayat_stok`, `barang`, `pengguna` | |
 | Barang masuk | `pemasok`, `barang`, `satuan` | `pemasok` (lewat combobox; satuan hanya dipilih dari satuan beli dan jual barang, lihat layar/barang-masuk.md keputusan 1), `nota_masuk`, `item_nota_masuk`, `riwayat_stok`, `barang.stok_jual` |
+| Nota barang masuk (baca saja) | `nota_masuk`, `item_nota_masuk`, `pemasok`, `barang`, `satuan`, `pengguna` | |
+| Pencarian di header | `barang`, `satuan`, `pesanan`; pemilik juga `nota_masuk`, `pemasok` | |
 | Pesan ke pemasok | `barang`, `pemasok` | |
 | Rekap harian | `penjualan`, `item_penjualan`, `nota_masuk`, `barang` | |
 | Data barang, Tambah barang | `barang`, `kategori`, `satuan`, `pemasok` | `barang`, `kategori`, `satuan`, `pemasok` |
@@ -554,7 +556,7 @@ Semua alur berjalan dalam satu `DB::transaction`. Baris `barang` dikunci (`lockF
 | Catatan toko | `pengetahuan` | `pengetahuan` (pemilik) |
 | Beranda (dasbor) | `penjualan`, `item_penjualan`, `nota_masuk`, `pesanan`, `barang` | |
 
-Layar baru (halaman toko publik, Pesanan masuk, Catatan toko) berasal dari tugas MIS 10 dan 11 dan belum ada di desain visual awal. Tidak ada tabel untuk lonceng pemberitahuan, pencarian global, "Minta dibantu" di Panduan awal (hanya tautan WhatsApp), dan pembatasan fitur per paket. Semuanya belum dirancang di desain.
+Layar baru (halaman toko publik, Pesanan masuk, Catatan toko) berasal dari tugas MIS 10 dan 11 dan belum ada di desain visual awal. Tidak ada tabel untuk lonceng pemberitahuan, pencarian di header (membaca tabel yang ada, lihat `layar/00-kerangka.md`), "Minta dibantu" di Panduan awal (hanya tautan WhatsApp), dan pembatasan fitur per paket. Selain pencarian, semuanya belum dirancang di desain.
 
 ## Seeder
 
@@ -563,7 +565,7 @@ Isi dari `data-contoh.md`: satu `toko` (Toko Berkah Jaya, `paket` = `uji_coba`),
 ## Keputusan (yang bertanda DIPUTUSKAN sudah final; sisanya masih terbuka, tanyakan ke pengguna, jangan dikarang)
 
 1. **Nama pengguna pekerja. DIPUTUSKAN (saran Claude, disetujui pengguna).** Form masuk tidak diubah. Pemilik mengetik nama pendek (mis. `kasir1`), sistem menyimpan `kasir1.<kode-toko>` supaya unik global dan menampilkannya ke pemilik saat akun dibuat. Pekerja boleh juga masuk dengan nomor HP bila diisi. Alternatif bila nanti merepotkan: tambah kolom kode toko di form masuk.
-   - **Kode toko = `toko.slug`. DIPUTUSKAN (pengguna, tahap 2).** Contoh: `kasir1.berkah-jaya`. Tidak ada kolom kode baru. Nama pendek yang diketik pemilik: 3–30 karakter, huruf kecil, angka, titik, garis bawah; akhiran `.<slug>` ditambahkan sistem.
+   - **Kode toko = `toko.slug`. DIPUTUSKAN (pengguna, tahap 2).** Contoh: `kasir1.berkah-jaya`. Tidak ada kolom kode baru. Nama pendek yang diketik pemilik: 3–30 karakter, huruf kecil, angka, titik, strip (diubah pengguna 2 Desember 2026; sebelumnya garis bawah, bukan strip). Akhiran `.<slug>` selalu ditambahkan sistem. Nama pendek bisa diubah pemilik di Pengaturan (`layar/pengaturan.md` "Ubah akun").
    - **Nama pengguna pemilik. DIPUTUSKAN (pengguna, tahap 2).** Form Daftar tidak punya isian nama pengguna, jadi sistem membuat `pemilik.<slug>` (mis. `pemilik.berkah-jaya`). Pemilik masuk dengan nomor WhatsApp atau nama pengguna itu. Kolom `nama_pengguna` tetap wajib dan unik.
 2. **Sisa yang tidak habis dibagi. DIPUTUSKAN (saran Claude, disetujui pengguna).** Kolom Sisa menampilkan bilangan bulat satuan beli plus sisa satuan jual, mis. "3 karton 4 botol"; kolom Setara tetap "40 botol". Status Menipis dihitung dari `stok_jual` dibanding `batas_pesan` × `isi_per_satuan_beli`, jadi tidak terpengaruh pembulatan tampilan.
 3. **Menjual saat stok kurang. DIPUTUSKAN (saran Claude, disetujui pengguna).** Boleh, dengan peringatan "Stok tercatat X. Tetap catat?". Alasannya: stok sering terlambat dicatat, dan penjualan yang nyata tidak boleh hilang dari rekap. `stok_jual` boleh menjadi negatif (kolom sudah bertanda), ditampilkan sebagai Habis dan ditandai "perlu dicek"; koreksinya lewat penyesuaian hitung ulang atau barang masuk. Retur dan rusak tetap ditolak bila melebihi stok.

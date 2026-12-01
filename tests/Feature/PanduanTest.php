@@ -101,6 +101,16 @@ class PanduanTest extends TestCase
         $this->assertNull($this->toko->fresh()->panduan_selesai_pada);
     }
 
+    public function test_langkah_toko_dan_pekerja_tanpa_contoh_data(): void
+    {
+        $this->actingAs($this->pemilik)->get('/panduan/toko')->assertOk()->assertDontSee('placeholder="contoh', false);
+
+        $this->selesaikanLangkahToko();
+        $this->get('/panduan/pekerja')->assertOk()
+            ->assertDontSee('placeholder="contoh', false)
+            ->assertSeeText('3 sampai 30 huruf kecil, angka, titik, atau strip.');
+    }
+
     // ---------------------------------------------------------------- Langkah 1
 
     public function test_langkah_toko_menyimpan_profil_dan_jenis(): void

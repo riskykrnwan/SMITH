@@ -5,12 +5,16 @@ namespace App\Http\Controllers;
 use App\Exceptions\AturanStokException;
 use App\Http\Requests\SimpanBarangMasukRequest;
 use App\Models\Barang;
+use App\Models\ItemNotaMasuk;
+use App\Models\NotaMasuk;
 use App\Models\Pemasok;
 use App\Services\StokService;
+use App\Support\Jumlah;
 use App\Support\Rupiah;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 /**
@@ -51,6 +55,23 @@ class BarangMasukController extends Controller
             'baris' => $baris,
             'hariIni' => Carbon::today()->format('d/m/Y'),
             'disimpan' => $request->session()->get('masuk_disimpan'),
+        ]);
+    }
+
+    /** Satu nota, hanya dibaca. Dibuka dari pencarian di header. Nota toko lain 404 lewat global scope. */
+    public function show(NotaMasuk $nota): View
+    {
+        Gate::authorize('view', $nota);
+        $nota->load(['pemasok', 'pencatat', 'item.barang', 'item.satuan']);
+
+        return view('barang-masuk.nota', [
+            'nota' => $nota,
+            'baris' => $nota->item->map(fn (ItemNotaMasuk $i) => [
+                'nama' => $i->barang->nama,
+                'jumlah' => Jumlah::tampil($i->jumlah).' '.$i->satuan->nama,
+                'harga' => Rupiah::tampil($i->harga_satuan).' per '.$i->satuan->nama,
+                'subtotal' => Rupiah::tampil($i->subtotal),
+            ]),
         ]);
     }
 

@@ -4,9 +4,11 @@ namespace App\Services;
 
 use App\Http\Requests\SimpanPekerjaRequest;
 use App\Models\Pengguna;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Akun pengguna: membuat akun pekerja (Pengaturan dan Panduan awal) dan mengeluarkan akun dari perangkat lain
@@ -43,6 +45,23 @@ class AkunService
         Log::info('Akun pekerja dibuat', ['toko_id' => $pekerja->toko_id, 'pengguna_id' => $pekerja->id, 'oleh' => $request->user()->id]);
 
         return $pekerja;
+    }
+
+    /**
+     * Simpan perubahan akun yang sudah lolos validasi. Dua perubahan bersamaan bisa memilih nama pengguna atau
+     * nomor HP yang sama; indeks unik menolak salah satunya dan pengguna melihat pesan, bukan halaman galat.
+     *
+     * @throws ValidationException
+     */
+    public function simpan(Pengguna $pengguna): void
+    {
+        try {
+            $pengguna->save();
+        } catch (UniqueConstraintViolationException) {
+            throw ValidationException::withMessages([
+                'nama_pendek' => 'Nama pengguna atau nomor HP ini baru saja dipakai akun lain. Coba lagi.',
+            ]);
+        }
     }
 
     /** @param  string|null  $kecualiSesi  id sesi yang dibiarkan (perangkat yang sedang dipakai pemilik akun) */

@@ -65,6 +65,13 @@ class PemasokTest extends TestCase
             ->assertSee(route('pemasok.edit', $this->minuman), false);
     }
 
+    public function test_form_pemasok_tanpa_contoh_data(): void
+    {
+        $this->actingAs($this->toko['pemilik'])->get('/pemasok/tambah')->assertOk()
+            ->assertDontSee('placeholder="Contoh', false)
+            ->assertDontSee('placeholder="08xx', false);
+    }
+
     public function test_tambah_pemasok_menormalkan_nomor_whatsapp(): void
     {
         $this->actingAs($this->toko['pemilik'])

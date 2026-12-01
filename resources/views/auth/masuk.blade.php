@@ -71,7 +71,7 @@
                     @if ($masuk)
                         <form method="POST" action="{{ route('masuk.kirim') }}" class="s-tamu__form" novalidate data-s-masuk-akun>
                             @csrf
-                            <x-field label="Nama pengguna atau nomor HP" name="nama_pengguna" placeholder="contoh: kasir1"
+                            <x-field label="Nama pengguna atau nomor HP" name="nama_pengguna"
                                 autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" aria-required="true"
                                 :galat="$galatNama" />
 
@@ -111,8 +111,8 @@
                             @csrf
                             <x-field label="Nama Anda" name="nama" autocomplete="name" aria-required="true" maxlength="120" />
                             <x-field label="Nomor WhatsApp" name="no_whatsapp" tipe="tel" inputmode="tel" autocomplete="tel"
-                                placeholder="08xx xxxx xxxx" keterangan="Dipakai untuk masuk dan memulihkan akun." aria-required="true" maxlength="20" />
-                            <x-field label="Nama toko" name="nama_toko" placeholder="contoh: Toko Berkah Jaya" autocomplete="organization"
+                                keterangan="Dipakai untuk masuk dan memulihkan akun." aria-required="true" maxlength="20" />
+                            <x-field label="Nama toko" name="nama_toko" autocomplete="organization"
                                 aria-required="true" maxlength="120" />
                             <x-field label="Kata sandi" name="kata_sandi" tipe="password" autocomplete="new-password"
                                 keterangan="Paling sedikit 8 karakter." aria-required="true" :value="null" />

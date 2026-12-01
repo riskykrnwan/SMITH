@@ -1,6 +1,6 @@
 {{--
     Tambah dan Ubah akun pekerja (pengaturan.md, database.md Keputusan 1 dan 11, keamanan.md kebijakan 2 dan 3).
-    Nama pengguna disimpan sebagai <nama pendek>.<slug toko>; nama pendek tidak bisa diubah setelah dibuat.
+    Nama pengguna disimpan sebagai <nama pendek>.<slug toko>; hanya nama pendek yang bisa diubah, bagian toko tetap.
 --}}
 @php
     $ubah = $pekerja !== null;
@@ -16,28 +16,19 @@
             @csrf
             @if ($ubah) @method('PUT') @endif
             <x-card besar class="s-pengaturan-form__kartu">
-                <x-field label="Nama pekerja" name="nama" :value="$nilai['nama']" maxlength="120" autocomplete="off" aria-required="true"
-                    placeholder="contoh: Budi" />
+                <x-field label="Nama pekerja" name="nama" :value="$nilai['nama']" maxlength="120" autocomplete="off" aria-required="true" />
 
-                @if ($ubah)
-                    <div class="s-field">
-                        <span class="s-field__label">Nama pengguna</span>
-                        <p class="s-pengaturan-form__tetap"><b>{{ $pekerja->nama_pengguna }}</b></p>
-                        <p class="s-field__ket">Nama pengguna tidak bisa diubah.</p>
-                    </div>
-                @else
-                    <x-field label="Nama pengguna" name="nama_pendek" :value="$nilai['nama_pendek']" :akhiran="'.'.$slug" maxlength="30"
-                        autocapitalize="none" spellcheck="false" autocomplete="off" aria-required="true" placeholder="contoh: kasir2"
-                        class="s-pengaturan-form__pendek"
-                        keterangan="3 sampai 30 huruf kecil, angka, titik, atau garis bawah. Pekerja masuk dengan nama pengguna lengkap, mis. kasir2.{{ $slug }}." />
-                @endif
+                <x-field label="Nama pengguna" name="nama_pendek" :value="$nilai['nama_pendek']" :akhiran="'.'.$slug" maxlength="30"
+                    autocapitalize="none" spellcheck="false" autocomplete="off" aria-required="true"
+                    class="s-pengaturan-form__pendek"
+                    keterangan="3 sampai 30 huruf kecil, angka, titik, atau strip. {{ $ubah ? 'Bila diganti, nama lama tidak bisa dipakai untuk masuk lagi.' : 'Pekerja masuk dengan nama pengguna lengkap, mis. kasir2.'.$slug.'.' }}" />
 
                 <div class="s-pengaturan-form__dua">
                     <x-combobox label="Jabatan" name="jabatan" :opsi="$opsiJabatan" :value="$nilai['jabatan']" tambah="jabatan" format="kalimat"
                         placeholder="Pilih atau ketik jabatan" keterangan="Jabatan tidak mengubah hak akses."
                         keterangan-tambah="Jabatan baru dipakai untuk akun ini." />
                     <x-field label="Nomor HP" name="no_hp" tipe="tel" inputmode="tel" :value="$nilai['no_hp']" opsional maxlength="20"
-                        autocomplete="off" placeholder="08xx xxxx xxxx" keterangan="Pekerja juga bisa masuk dengan nomor ini." />
+                        autocomplete="off" keterangan="Pekerja juga bisa masuk dengan nomor ini." />
                 </div>
 
                 <x-field :label="$ubah ? 'Kata sandi baru' : 'Kata sandi'" name="kata_sandi" sandi autocomplete="new-password"

@@ -52,8 +52,8 @@ class DaftarTest extends TestCase
             ->assertSeeInOrder(['Nama Anda', 'Nomor WhatsApp', 'Dipakai untuk masuk dan memulihkan akun.', 'Nama toko',
                 'Kata sandi', 'Paling sedikit 8 karakter.', 'Daftar dan siapkan toko',
                 'Hanya pemilik yang mendaftar. Akun pekerja dibuat pemilik setelah toko siap.'])
-            ->assertSee('placeholder="08xx xxxx xxxx"', false)
-            ->assertSee('placeholder="contoh: Toko Berkah Jaya"', false)
+            // Kotak dibiarkan kosong, tanpa contoh data (masuk-daftar.md keputusan 3).
+            ->assertDontSee('placeholder=', false)
             ->assertSee('href="'.route('masuk').'"', false)
             ->assertSee('aria-current="page"', false)
             // Tautan "Halaman depan" tampil lagi setelah Landing dibangun (tahap 8).

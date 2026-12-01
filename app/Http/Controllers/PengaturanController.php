@@ -6,6 +6,7 @@ use App\Http\Requests\GantiKataSandiRequest;
 use App\Http\Requests\PesananOnlineRequest;
 use App\Http\Requests\SimpanPekerjaRequest;
 use App\Http\Requests\StatusPekerjaRequest;
+use App\Http\Requests\UbahAkunRequest;
 use App\Http\Requests\UbahProfilTokoRequest;
 use App\Models\Barang;
 use App\Models\Pengguna;
@@ -128,13 +129,13 @@ class PengaturanController extends Controller
         $this->pastikanPekerja($pengguna);
         $v = $request->validated();
 
-        $pengguna->fill(['nama' => $v['nama'], 'jabatan' => $v['jabatan'], 'no_hp' => $request->noHp()]);
+        $pengguna->fill(['nama' => $v['nama'], 'jabatan' => $v['jabatan']] + $request->dataMasukBaru());
         $gantiSandi = filled($v['kata_sandi'] ?? null);
         if ($gantiSandi) {
             $pengguna->kata_sandi = $v['kata_sandi'];
         }
         $berubah = array_keys(array_diff_key($pengguna->getDirty(), ['kata_sandi' => true]));
-        $pengguna->save();
+        $akun->simpan($pengguna);
 
         // Kata sandi diganti: pekerja keluar dari semua perangkat dan masuk lagi dengan kata sandi baru.
         if ($gantiSandi) {
@@ -146,9 +147,11 @@ class PengaturanController extends Controller
             'kolom' => $berubah, 'kata_sandi_diganti' => $gantiSandi,
         ]);
 
-        return redirect()->to(route('pengaturan').'#akun-pekerja')->with('pengaturan_kabar', $gantiSandi
-            ? "Akun {$pengguna->nama} disimpan. Kata sandi baru berlaku dan akun ini keluar dari semua perangkat."
-            : "Akun {$pengguna->nama} disimpan.");
+        $kembali = redirect()->to(route('pengaturan').'#akun-pekerja')->with('pengaturan_kabar', $gantiSandi
+            ? 'Akun diperbarui. Kata sandi baru berlaku dan akun ini keluar dari semua perangkat.'
+            : 'Akun diperbarui.');
+
+        return in_array('nama_pengguna', $berubah, true) ? $kembali->with('akun_ganti_nama', $pengguna->nama_pengguna) : $kembali;
     }
 
     public function statusPekerja(StatusPekerjaRequest $request, Pengguna $pengguna, AkunService $akun): RedirectResponse
@@ -171,6 +174,24 @@ class PengaturanController extends Controller
     }
 
     // ---------------------------------------------------------------- Akun saya
+
+    public function editAkun(Request $request): View
+    {
+        return view('pengaturan.akun', ['pengguna' => $request->user()]);
+    }
+
+    /** Kata sandi tidak berubah, jadi pemilik tetap masuk di perangkat ini. */
+    public function updateAkun(UbahAkunRequest $request, AkunService $akun): RedirectResponse
+    {
+        $pengguna = $request->user();
+        $pengguna->fill(['nama' => $request->validated('nama')] + $request->dataMasukBaru());
+        $berubah = array_keys($pengguna->getDirty());
+        $akun->simpan($pengguna);
+
+        Log::info('Akun pemilik diubah', ['toko_id' => $pengguna->toko_id, 'pengguna_id' => $pengguna->id, 'kolom' => $berubah]);
+
+        return redirect()->to(route('pengaturan').'#akun-saya')->with('pengaturan_kabar', 'Akun diperbarui.');
+    }
 
     public function editKataSandi(Request $request): View
     {

@@ -139,6 +139,20 @@ class PengaturanTest extends TestCase
             ->assertDontSee('href="'.route('pengaturan').'#paket"', false);
     }
 
+    public function test_form_pekerja_dan_profil_tanpa_contoh_data(): void
+    {
+        foreach (['pengaturan.pekerja.tambah', 'pengaturan.profil'] as $rute) {
+            $this->pemilik()->get(route($rute))->assertOk()
+                ->assertDontSee('placeholder="contoh', false)
+                ->assertDontSee('placeholder="08xx', false);
+        }
+
+        // Teks bantuan di bawah kotak tetap ada.
+        $this->pemilik()->get(route('pengaturan.pekerja.tambah'))
+            ->assertSeeText('Pekerja juga bisa masuk dengan nomor ini.')
+            ->assertSeeText('Paling sedikit 8 karakter');
+    }
+
     // ---------------------------------------------------------------- Profil toko
 
     public function test_ubah_profil_toko_dan_slug_tidak_berubah(): void
@@ -244,9 +258,9 @@ class PengaturanTest extends TestCase
         $this->pemilik()->post(route('pengaturan.pekerja.simpan'), $this->isianPekerja(['no_hp' => '0811 0000 2222']))
             ->assertSessionHasErrors(['no_hp' => 'Nomor HP ini sudah dipakai akun lain.']);
 
-        foreach (['ab', 'kasir 2', 'kasir-2', str_repeat('a', 31)] as $salah) {
+        foreach (['ab', 'kasir 2', 'kasir_2', str_repeat('a', 31)] as $salah) {
             $this->pemilik()->post(route('pengaturan.pekerja.simpan'), $this->isianPekerja(['nama_pendek' => $salah]))
-                ->assertSessionHasErrors(['nama_pendek' => 'Nama pengguna 3 sampai 30 karakter: huruf kecil, angka, titik, atau garis bawah.']);
+                ->assertSessionHasErrors(['nama_pendek' => 'Nama pengguna 3 sampai 30 karakter: huruf kecil, angka, titik, atau strip.']);
         }
 
         $this->assertSame(1, Pengguna::where('peran', Pengguna::PEKERJA)->count());
@@ -277,21 +291,17 @@ class PengaturanTest extends TestCase
         $tokenLama = $pekerja->remember_token;
 
         $this->pemilik()->get(route('pengaturan.pekerja.ubah', $pekerja))->assertOk()
-            ->assertSeeText('kasir1.berkah-jaya')
-            ->assertSeeText('Nama pengguna tidak bisa diubah.')
+            ->assertSee('value="kasir1"', false)
+            ->assertSeeText('.berkah-jaya')
             ->assertSeeText('Kata sandi baru')
             ->assertSeeText('Nonaktifkan akun');
 
-        $this->pemilik()->put(route('pengaturan.pekerja.perbarui', $pekerja), ['nama' => 'Siti', 'jabatan' => 'Pelayan', 'no_hp' => '', 'kata_sandi' => ''])
-            ->assertSessionHas('pengaturan_kabar', 'Akun Siti disimpan.');
+        $this->pemilik()->put(route('pengaturan.pekerja.perbarui', $pekerja), ['nama' => 'Siti', 'nama_pendek' => 'kasir1', 'jabatan' => 'Pelayan', 'no_hp' => '', 'kata_sandi' => ''])
+            ->assertSessionHas('pengaturan_kabar', 'Akun diperbarui.');
 
         $pekerja->refresh();
         $this->assertSame(['Siti', 'Pelayan', 'kasir1.berkah-jaya', $hashLama, $tokenLama],
             [$pekerja->nama, $pekerja->jabatan, $pekerja->nama_pengguna, $pekerja->kata_sandi, $pekerja->remember_token]);
-
-        // Nama pengguna tidak bisa diubah lewat form.
-        $this->pemilik()->put(route('pengaturan.pekerja.perbarui', $pekerja), ['nama' => 'Siti', 'jabatan' => 'Pelayan', 'nama_pendek' => 'lain'])
-            ->assertSessionHasErrors('nama_pendek');
     }
 
     public function test_ganti_kata_sandi_pekerja_mengeluarkannya_dari_semua_perangkat(): void
@@ -311,8 +321,8 @@ class PengaturanTest extends TestCase
 
         // Pemilik mengganti kata sandinya dari perangkat lain.
         $this->perangkatBaru();
-        $this->pemilik()->put(route('pengaturan.pekerja.perbarui', $pekerja), ['nama' => 'kasir1', 'jabatan' => 'Kasir', 'kata_sandi' => self::SANDI_BARU])
-            ->assertSessionHas('pengaturan_kabar', 'Akun kasir1 disimpan. Kata sandi baru berlaku dan akun ini keluar dari semua perangkat.');
+        $this->pemilik()->put(route('pengaturan.pekerja.perbarui', $pekerja), ['nama' => 'kasir1', 'nama_pendek' => 'kasir1', 'jabatan' => 'Kasir', 'kata_sandi' => self::SANDI_BARU])
+            ->assertSessionHas('pengaturan_kabar', 'Akun diperbarui. Kata sandi baru berlaku dan akun ini keluar dari semua perangkat.');
         $this->assertTrue(Hash::check(self::SANDI_BARU, $pekerja->fresh()->kata_sandi));
         $this->assertNotSame($pekerja->remember_token, $pekerja->fresh()->remember_token);
         Log::shouldHaveReceived('info')->with('Akun pekerja diubah', Mockery::on(fn ($c) => $c['kata_sandi_diganti'] === true

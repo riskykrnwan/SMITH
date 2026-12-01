@@ -29,10 +29,9 @@
 
     {{-- Tampil saat "Jenis lain" dipilih (CSS :has, tanpa skrip). --}}
     <x-field label="Ketik jenis toko Anda" name="jenis_lain" :value="$nilai['jenis_lain']" maxlength="60" autocomplete="off"
-        placeholder="contoh: toko bangunan kecil" class="s-panduan-jenis__lain" />
+        class="s-panduan-jenis__lain" />
 
-    <x-field label="Lokasi" name="lokasi" :value="$nilai['lokasi']" maxlength="255" autocomplete="street-address"
-        placeholder="contoh: Pasar Sentral, Blok B no. 12" />
+    <x-field label="Lokasi" name="lokasi" :value="$nilai['lokasi']" maxlength="255" autocomplete="street-address" />
 
     <div class="s-field">
         <span class="s-field__label" id="label-jam-buka">Jam buka</span>

@@ -23,7 +23,7 @@ class Menu
         'jual' => ['Catat jual', 'jual', 'receipt', ['jual']],
         'pesanan' => ['Pesanan online', 'pesanan.index', 'shopping-bag', ['pesanan.*']],
         'stok' => ['Sisa stok', 'stok.index', 'package', ['stok.*']],
-        'barang-masuk' => ['Barang masuk', 'barang-masuk', 'tray-arrow-down', ['barang-masuk']],
+        'barang-masuk' => ['Barang masuk', 'barang-masuk', 'tray-arrow-down', ['barang-masuk', 'barang-masuk.*']],
         'pesan-pemasok' => ['Pesan ke pemasok', 'pesan-pemasok', 'chat-circle-text', ['pesan-pemasok']],
         'rekap' => ['Rekap harian', 'rekap', 'chart-bar', ['rekap']],
         'barang' => ['Data barang', 'barang.index', 'tag', ['barang.*']],
@@ -37,6 +37,7 @@ class Menu
     private const NAMA_LAYAR = [
         'pesanan.show' => 'Detail pesanan',
         'stok.riwayat' => 'Riwayat',
+        'barang-masuk.show' => 'Nota barang masuk',
         'barang.create' => 'Tambah barang',
         'barang.edit' => 'Ubah barang',
         'catatan.create' => 'Tulis catatan',

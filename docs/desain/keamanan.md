@@ -12,12 +12,12 @@ Kebijakan, risiko, dan kontrol yang **wajib diimplementasikan**, bukan hanya dit
 | 3 | Password hashing | `Hash::make` (bcrypt bawaan Laravel, cost 12) lewat cast `'kata_sandi' => 'hashed'`. Kata sandi tidak pernah disimpan atau dicatat dalam bentuk asli. Minimal 8 karakter. Ganti kata sandi pekerja oleh pemilik. | Bantuan "Paling sedikit 8 karakter." di Daftar dan Tambah akun. |
 | 4 | Session management | `SESSION_DRIVER=database`, `SESSION_LIFETIME=120` (menit tanpa aktivitas), `session()->regenerate()` setelah masuk, `invalidate()` + `regenerateToken()` saat keluar, cookie `http_only`, `same_site=lax`, `secure` di HTTPS. "Tetap masuk di perangkat ini" = remember token. | Lembar "Sesi berakhir"; menonaktifkan akun pekerja membuatnya keluar di permintaan berikutnya. |
 | 5 | Input validation | Satu `FormRequest` per form. Aturan utama di bawah. Galat tampil di bawah kolom. Semua keluaran Blade memakai `{{ }}` (di-escape); `{!! !!}` dilarang untuk data pengguna. Query lewat Eloquent/parameter binding. | Pesan galat per kolom. |
-| + | Pembatasan percobaan | `RateLimiter`: masuk 5 kali per menit per nama pengguna + IP; kirim pesanan online 5 per 10 menit per IP. | "Terlalu banyak percobaan masuk. Coba lagi dalam 58 detik." |
+| + | Pembatasan percobaan | `RateLimiter`: masuk 5 kali per menit per nama pengguna + IP; kata sandi saat ini di form Ubah akun dan Ganti kata sandi 5 kali salah per menit per akun (satu hitungan untuk kedua form); kirim pesanan online 5 per 10 menit per IP. | "Terlalu banyak percobaan masuk. Coba lagi dalam 58 detik." |
 | + | Jejak | `riwayat_stok`, `dicatat_oleh`, `dibatalkan_oleh`, `ditangani_oleh`, `dibuat_oleh`, `diubah_oleh` mencatat siapa melakukan apa. Penolakan 403 dan masuk gagal ditulis ke log aplikasi (tanpa kata sandi). | Riwayat stok menampilkan nama pengguna; "Percobaan ini tercatat." |
 
 Aturan validasi utama (saran yang dipakai):
 - Masuk: `nama_pengguna` wajib; `kata_sandi` wajib.
-- Akun: `nama_pengguna` 3–30 karakter, huruf kecil, angka, titik, garis bawah; `kata_sandi` minimal 8; `no_hp` angka 10–15 digit.
+- Akun: bagian depan `nama_pengguna` 3–30 karakter, huruf kecil, angka, titik, strip (bagian toko selalu dari server); mengubah nama pengguna atau nomor HP akun sendiri wajib kata sandi saat ini; `kata_sandi` minimal 8; `no_hp` angka 10–15 digit.
 - Barang: nama wajib maks 120; `harga_jual` bilangan bulat ≥ 0; `isi_per_satuan_beli` > 0; `batas_pesan` ≥ 0; kategori dan satuan harus milik toko yang sama.
 - Penjualan, barang masuk, penyesuaian: minimal satu baris; jumlah > 0 (maks 3 desimal); barang milik toko; retur dan rusak tidak melebihi stok.
 - Pesanan online: lihat `layar/toko-online.md`.
@@ -57,6 +57,7 @@ Uji yang wajib ada (feature test): pekerja ditolak 403 di rute pemilik; pengguna
 | 5. `{{ }}`, tidak ada `{!! !!}` untuk data pengguna | Ada | Tidak ada `{!! !!}` di `resources/views` | `KeamananTest` |
 | 5. Query lewat Eloquent atau parameter binding | Ada | Seluruh `app/`; `selectRaw` hanya berisi teks tetap | |
 | + Batas masuk 5 per menit per nama pengguna + IP | Ada | `MasukRequest::pastikanTidakDibatasi()`, `kunciBatas()`; layar terkunci di `auth/masuk.blade.php` | `AutentikasiTest`, `KeamananTest` |
+| + Batas kata sandi saat ini 5 kali salah per menit per akun (Ubah akun dan Ganti kata sandi) | Ada | `App\Rules\KataSandiSaatIni`, dipakai `UbahAkunRequest` dan `GantiKataSandiRequest` | `BatasKataSandiTest` |
 | + Batas pendaftaran per IP | Ada (tahap 5b) | `DaftarRequest` (3 pendaftaran berhasil per jam per IP) | `KeamananTest` |
 | + Batas pesanan online 5 per 10 menit per IP | Ada (tahap 5c) | Pembatas `pesanan-online` di `AppServiceProvider`, diperiksa `KirimPesananRequest` dan dihitung `TokoPublikController::kirim` setelah pesanan dibuat (salah ketik tidak dihitung). Jebakan robot (kolom `situs`). Cek status pesanan: 5 kegagalan per 10 menit per IP per toko (`CekPesananRequest`) | `TokoOnlineTest`, `KeamananTest` |
 | + Jejak siapa melakukan apa | Ada | Kolom `dicatat_oleh`, `dibatalkan_oleh`, `pengguna_id` di `riwayat_stok`, dan seterusnya (`StokService`) | `KonsistensiStokTest`, `RiwayatBarangTest` |

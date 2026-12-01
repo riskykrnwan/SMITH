@@ -43,6 +43,26 @@
     }
   }
 
+  // Akun saya: dua tombol di kanan judul, turun ke bawah judul bila kartunya sempit.
+  &__akun-saya .s-kartu__kepala {
+    flex-wrap: wrap;
+  }
+
+  &__akun-saya .s-kartu__judul {
+    flex: 1 0 auto;
+  }
+
+  &__akun-saya .s-kartu__aksi {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  &__tombol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
   &__keterangan {
     margin: 2px 0 0;
     color: $teks-sekunder;
@@ -219,10 +239,6 @@
   // Nama pendek + akhiran ".slug" yang bisa sampai 20 karakter.
   &__pendek .s-isian--berakhiran {
     padding-right: 180px;
-  }
-
-  &__tetap {
-    margin: 0;
   }
 
   &__aksi {

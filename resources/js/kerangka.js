@@ -1,4 +1,4 @@
-// Perilaku kerangka aplikasi: ciutkan sidebar laptop, laci menu, pintasan Ctrl K,
+// Perilaku kerangka aplikasi: ciutkan sidebar laptop, laci menu,
 // dan respon navigasi (item menu langsung aktif, bilah muat, perpindahan halaman).
 
 const akar = document.documentElement;
@@ -29,17 +29,6 @@ document.addEventListener('click', (event) => {
 
     // Fokus pindah ke tombol pasangannya yang sekarang terlihat.
     document.querySelector(`[data-menu-ciut="${ciut ? 'lebarkan' : 'ciutkan'}"]`)?.focus();
-});
-
-// Ctrl K (atau Cmd K) memusatkan kolom cari bila terlihat.
-document.addEventListener('keydown', (event) => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        const cari = document.getElementById('cari-global');
-        if (cari && cari.offsetParent !== null) {
-            event.preventDefault();
-            cari.focus();
-        }
-    }
 });
 
 // Laci: fokus kembali ke tombol menu saat ditutup; tutup otomatis bila layar melebar ke laptop.

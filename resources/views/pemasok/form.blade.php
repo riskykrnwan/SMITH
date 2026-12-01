@@ -17,10 +17,10 @@
             @if ($ubah) @method('PUT') @endif
             <x-card besar class="s-pemasok-form__kartu">
                 <x-field label="Nama pemasok" name="nama" :value="$pemasok?->nama" maxlength="120" autocomplete="off"
-                    aria-required="true" placeholder="Contoh: Agen Sembako Maju" />
+                    aria-required="true" />
 
                 <x-field label="Nomor WhatsApp" name="no_whatsapp" tipe="tel" inputmode="tel" opsional maxlength="20"
-                    :value="\App\Support\PesanPemasok::tampilNomor($pemasok?->no_whatsapp)" autocomplete="off" placeholder="08xx xxxx xxxx"
+                    :value="\App\Support\PesanPemasok::tampilNomor($pemasok?->no_whatsapp)" autocomplete="off"
                     keterangan="Tanpa nomor, pesan ke pemasok ini belum bisa dikirim lewat WhatsApp." />
 
                 @if ($ubah)

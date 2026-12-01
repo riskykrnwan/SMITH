@@ -40,6 +40,12 @@
                         </x-note>
                     @endif
 
+                    @if (session('akun_ganti_nama'))
+                        <x-note ikon="user-circle-plus" role="status">
+                            Nama pengguna untuk masuk sekarang <b>{{ session('akun_ganti_nama') }}</b>. Beri tahu pekerja, karena nama lama tidak bisa dipakai lagi.
+                        </x-note>
+                    @endif
+
                     @if ($pekerja->isEmpty())
                         <div class="s-kartu__kosong">
                             <p class="s-kartu__kosong-judul">Belum ada akun pekerja</p>
@@ -111,8 +117,13 @@
                 </section>
 
                 {{-- Akun saya --}}
-                <x-card judul="Akun saya" class="s-pengaturan__kartu" id="akun-saya">
-                    <x-slot:aksi><x-button varian="secondary" ikon="lock-key" :href="route('pengaturan.kata-sandi')">Ganti kata sandi</x-button></x-slot:aksi>
+                <x-card judul="Akun saya" class="s-pengaturan__kartu s-pengaturan__akun-saya" id="akun-saya">
+                    <x-slot:aksi>
+                        <div class="s-pengaturan__tombol">
+                            <x-button varian="secondary" :href="route('pengaturan.akun')">Ubah akun</x-button>
+                            <x-button varian="secondary" ikon="lock-key" :href="route('pengaturan.kata-sandi')">Ganti kata sandi</x-button>
+                        </div>
+                    </x-slot:aksi>
                     <dl class="s-pengaturan-dl">
                         <div><dt>Nama</dt><dd>{{ auth()->user()->nama }}</dd></div>
                         <div><dt>Nama pengguna</dt><dd>{{ auth()->user()->nama_pengguna }}</dd></div>

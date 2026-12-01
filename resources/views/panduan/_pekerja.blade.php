@@ -20,8 +20,8 @@
     @csrf
     <div class="s-panduan-grid">
         <x-field label="Nama pengguna" name="nama_pendek" :akhiran="'.'.$slug" maxlength="30" autocapitalize="none" spellcheck="false"
-            autocomplete="off" placeholder="contoh: kasir2"
-            keterangan="3 sampai 30 huruf kecil, angka, titik, atau garis bawah." />
+            autocomplete="off"
+            keterangan="3 sampai 30 huruf kecil, angka, titik, atau strip." />
         <x-combobox label="Peran" name="jabatan" :opsi="$opsiJabatan" value="Kasir" tambah="peran" format="kalimat"
             placeholder="Pilih atau ketik peran" keterangan-tambah="Peran baru tersimpan. Hak aksesnya sama dengan pekerja lain." />
         <x-field label="Kata sandi" name="kata_sandi" sandi autocomplete="new-password"

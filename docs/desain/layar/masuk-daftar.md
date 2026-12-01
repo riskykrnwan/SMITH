@@ -9,7 +9,7 @@ Dua panel berdampingan. Kiri: panel krem `#FCF5E9` radius 24px (margin 16px) ber
 ## Tab Masuk
 
 h1 "Masuk ke toko Anda", keterangan "Pemilik dan pekerja masuk di sini. Menu yang tampil menyesuaikan peran." Tab segmen **Masuk** / **Daftar toko baru** (tinggi 44px, radius 11px, aktif putih dengan bayangan tipis).
-- **Nama pengguna atau nomor HP**, placeholder "contoh: kasir1"
+- **Nama pengguna atau nomor HP** (kotak kosong, lihat keputusan 3)
 - **Kata sandi**, tautan "Lupa kata sandi?" (hijau, di kanan label), tombol "Tampilkan" di dalam kolom (berganti "Sembunyikan")
 - Kotak centang "Tetap masuk di perangkat ini" (bawaan tercentang)
 - Tombol hijau penuh "Masuk"
@@ -21,8 +21,8 @@ Input: tinggi 48px, radius 12px, tepi `#8C968F`.
 
 h1 "Daftarkan toko Anda", keterangan "Isi empat hal ini. Setelah itu kami pandu menyiapkan toko dalam empat langkah."
 - **Nama Anda**
-- **Nomor WhatsApp**, placeholder "08xx xxxx xxxx", bantuan "Dipakai untuk masuk dan memulihkan akun."
-- **Nama toko**, placeholder "contoh: Toko Berkah Jaya"
+- **Nomor WhatsApp** (kotak kosong), bantuan "Dipakai untuk masuk dan memulihkan akun."
+- **Nama toko** (kotak kosong)
 - **Kata sandi**, bantuan "Paling sedikit 8 karakter."
 - Tombol hijau penuh "Daftar dan siapkan toko"
 - Catatan: "Hanya pemilik yang mendaftar. Akun pekerja dibuat pemilik setelah toko siap."
@@ -45,6 +45,7 @@ Diputuskan pemilik proyek, 28 November 2026 (tahap 5b).
 
 1. **"Lupa kata sandi?" membuka keterangan singkat, DIPUTUSKAN.** Dialog: pekerja minta pemilik toko mengganti kata sandi di Pengaturan; pemilik menghubungi admin SMITH. Belum ada pemulihan otomatis (tautan atau kode lewat WhatsApp).
 2. **Tautan "Halaman depan" disembunyikan, DIPUTUSKAN,** sampai layar Landing dibangun. Logo di HP tidak menjadi tautan dulu. *Tahap 8: Landing sudah dibangun; tautan "Halaman depan" dan logo HP kembali menuju `/`.*
+3. **Kotak isian tanpa contoh data, DIPUTUSKAN** (pengguna, 1 Desember 2026). Placeholder contoh nama toko, nama orang, nama pengguna, lokasi, pemasok, dan nomor HP dihapus dari Masuk, Daftar, Panduan awal (langkah Toko dan Pekerja), Pengaturan (akun pekerja, profil toko), dan form Pemasok. Teks bantuan di bawah kotak tetap ada. Screenshot acuan masih menampilkan contoh lama; aturan ini yang berlaku.
 
 ## Catatan penerapan (tahap 5b, saran Claude)
 

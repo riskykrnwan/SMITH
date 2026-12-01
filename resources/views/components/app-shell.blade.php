@@ -12,6 +12,8 @@
     $grup = $menu->grup();
     $pemberitahuan = $menu->pemberitahuan();
     $peran = $pengguna->adalahPemilik() ? 'Pemilik' : 'Pekerja';
+    // Teks kotak cari mengikuti yang boleh dicari tiap peran (CariService).
+    $teksCari = $pengguna->adalahPemilik() ? 'Cari barang, nota, pemasok, pesanan' : 'Cari barang atau pesanan';
     $inisial = mb_strtoupper(mb_substr($pengguna->nama, 0, 1));
     // Kartu paket disembunyikan sampai fitur langganan dibuat (config smith.tampil_paket, 00-kerangka.md).
     $ujiCoba = config('smith.tampil_paket') && $pengguna->adalahPemilik() && $pengguna->toko?->paket === 'uji_coba';
@@ -68,16 +70,30 @@
                     <span class="s-logo__teks" aria-hidden="true">SMITH</span>
                 </a>
 
-                <label class="s-cari d-none d-md-flex">
-                    <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
-                    <input id="cari-global" type="search" class="s-cari__isian" placeholder="Cari barang, nota, atau pemasok" aria-label="Cari barang, nota, atau pemasok" autocomplete="off">
-                    <kbd class="s-cari__pintas d-none d-lg-inline" aria-hidden="true">Ctrl K</kbd>
-                </label>
+                {{-- Pencarian (cari.js). Tablet dan laptop: kotak di header. HP: panel selebar layar dari tombol kaca pembesar. --}}
+                <div id="panel-cari" class="offcanvas-md offcanvas-top s-cari-panel" tabindex="-1" aria-label="Pencarian"
+                     data-bs-backdrop="false" data-s-cari-url="{{ route('cari') }}">
+                    <div class="s-cari-panel__kepala">
+                        <label class="s-cari">
+                            <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
+                            <input id="cari-global" type="search" class="s-cari__isian" placeholder="{{ $teksCari }}" aria-label="{{ $teksCari }}"
+                                   maxlength="100" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+                            <kbd class="s-cari__pintas d-none d-lg-inline" aria-hidden="true">Ctrl K</kbd>
+                        </label>
+                        <x-button varian="icon" ikon="x" gaya-ikon="bold" class="d-md-none"
+                                  data-bs-dismiss="offcanvas" data-bs-target="#panel-cari" aria-label="Tutup pencarian" />
+                    </div>
+                    <div class="s-cari-hasil" data-s-cari-hasil hidden></div>
+                    <p class="visually-hidden" role="status" data-s-cari-status></p>
+                </div>
 
                 <span class="s-topbar__jarak d-none d-md-block"></span>
 
                 <x-button varian="icon" ikon="question" gaya-ikon="regular" class="s-btn--bulat d-none d-md-inline-flex"
                           :href="route('catatan.index')" aria-label="Bantuan: catatan toko" title="Bantuan" />
+
+                <x-button varian="icon" ikon="magnifying-glass" gaya-ikon="regular" class="s-btn--bulat d-md-none"
+                          data-bs-toggle="offcanvas" data-bs-target="#panel-cari" aria-controls="panel-cari" aria-label="Cari" />
 
                 <div class="dropdown">
                     <button type="button" class="s-btn s-btn--icon s-btn--bulat s-lonceng" data-bs-toggle="dropdown" aria-expanded="false"

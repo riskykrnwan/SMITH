@@ -22,7 +22,7 @@ Esc menutup laci. Lapisan gelap menutup laci saat diklik. Fokus dikembalikan ke 
 
 ## Top bar (`x-topbar`)
 
-Laptop dan tablet: kolom cari (tinggi 46px, latar `#F3F5F1`, radius 14px, ikon `magnifying-glass`, petunjuk "Ctrl K" di laptop), tombol bantuan (`question`), lonceng dengan titik kuning, dan menu avatar (nama + peran, panah). HP: tombol menu, logo + "SMITH", lonceng, avatar saja. Avatar berinisial di lingkaran kuning (P pemilik, K pekerja).
+Laptop dan tablet: kolom cari (tinggi 46px, latar `#F3F5F1`, radius 14px, ikon `magnifying-glass`, petunjuk "Ctrl K" di laptop), tombol bantuan (`question`), lonceng dengan titik kuning, dan menu avatar (nama + peran, panah). HP: tombol menu, logo + "SMITH", tombol cari (membuka panel cari selebar layar, lihat `layar/00-kerangka.md` "Pencarian"), lonceng, avatar. Avatar berinisial di lingkaran kuning (P pemilik, K pekerja).
 
 ## Kepala halaman (`x-page-head`)
 

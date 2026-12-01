@@ -23,6 +23,18 @@ class NotaMasuk extends Model
         ];
     }
 
+    /** "Nota A-102", atau "Nota tanpa nomor" (nomor nota boleh kosong). */
+    public function judul(): string
+    {
+        return $this->nomor_nota ? "Nota {$this->nomor_nota}" : 'Nota tanpa nomor';
+    }
+
+    /** "7 Des 2026". */
+    public function teksTanggal(): string
+    {
+        return $this->tanggal->copy()->locale('id')->translatedFormat('j M Y');
+    }
+
     public function item(): HasMany
     {
         return $this->hasMany(ItemNotaMasuk::class, 'nota_masuk_id');

@@ -357,7 +357,10 @@
 }
 
 // ---------------------------------------------------------------- Top bar
+// z-index di atas bilah bawah Catat jual (1030) supaya panel cari HP dan daftar hasil tidak tertutup isi halaman,
+// tetapi di bawah laci dan dialog (1040 ke atas).
 .s-topbar {
+  z-index: 1035;
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -380,6 +383,11 @@
 
     .s-logo__teks {
       font-size: 18px;
+
+      // HP sangat kecil: cukup gambar logo, supaya tidak tertutup tombol cari.
+      @media (max-width: 359.98px) {
+        display: none;
+      }
     }
   }
 
@@ -388,12 +396,130 @@
   }
 }
 
+// Panel cari: di header pada tablet dan laptop, selebar layar di HP (offcanvas-md). Perilaku di cari.js.
+.s-cari-panel {
+  @include media-breakpoint-up(md) {
+    position: relative;
+    flex: 1 1 420px;
+    min-width: 0;
+    max-width: 420px;
+  }
+
+  @include media-breakpoint-down(md) {
+    --bs-offcanvas-height: 100dvh;
+  }
+
+  &__kepala {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+
+    @include media-breakpoint-down(md) {
+      padding: 9px 12px;
+      border-bottom: 1px solid $garis-sangat-halus;
+    }
+  }
+}
+
+.s-cari-hasil {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  @include media-breakpoint-up(md) {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    max-height: min(560px, calc(100vh - 100px));
+    padding: 8px;
+    border: 1px solid $garis-halus;
+    border-radius: $radius-tombol-besar;
+    background: $kartu;
+    box-shadow: $bayangan-dropdown;
+  }
+
+  @include media-breakpoint-down(md) {
+    flex: 1;
+    padding: 8px 4px 24px;
+  }
+
+  &__pesan {
+    margin: 0;
+    padding: 10px 12px;
+    color: $teks-sekunder;
+    overflow-wrap: anywhere;
+  }
+
+  &__kelompok + &__kelompok {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid $garis-sangat-halus;
+  }
+
+  &__judul {
+    margin: 0;
+    padding: 6px 12px;
+    color: $teks-sekunder;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &__item {
+    @include s-tekan(.99);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: $target-sentuh;
+    padding: 8px 12px;
+    border-radius: $radius-tombol-ikon-kecil;
+    color: $teks;
+
+    &:hover,
+    &:focus-visible {
+      background: $latar-halaman;
+      color: $teks;
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $hijau;
+      outline-offset: -2px;
+    }
+
+    i {
+      flex-shrink: 0;
+      color: $hijau;
+      font-size: 22px;
+    }
+  }
+
+  &__teks {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+
+    strong {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    span {
+      color: $teks-sekunder;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
 .s-cari {
-  flex: 1 1 420px;
+  display: flex;
+  flex: 1;
   align-items: center;
   gap: 10px;
   min-width: 0;
-  max-width: 420px;
   height: $tinggi-kontrol;
   margin: 0;
   padding: 0 8px 0 14px;

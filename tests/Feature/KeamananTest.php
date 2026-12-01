@@ -69,7 +69,8 @@ class KeamananTest extends TestCase
             ->assertSeeText('Pemilik dan pekerja masuk di sini. Menu yang tampil menyesuaikan peran.')
             ->assertSeeInOrder(['Masuk', 'Daftar toko baru', 'Nama pengguna atau nomor HP', 'Kata sandi', 'Lupa kata sandi?',
                 'Tampilkan', 'Tetap masuk di perangkat ini', 'Pekerja memakai nama pengguna dan kata sandi yang dibuat pemilik toko.'])
-            ->assertSee('placeholder="contoh: kasir1"', false)
+            // Kotak dibiarkan kosong, tanpa contoh data (masuk-daftar.md keputusan 3).
+            ->assertDontSee('placeholder=', false)
             ->assertSee('type="password"', false)
             ->assertSee('data-s-sandi aria-controls="isian-kata_sandi"', false)
             ->assertSee('name="tetap_masuk" value="1" checked', false)

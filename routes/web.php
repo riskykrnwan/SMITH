@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\MasukController;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\BarangMasukController;
 use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\CariController;
 use App\Http\Controllers\CatatanController;
 use App\Http\Controllers\JualController;
 use App\Http\Controllers\PanduanController;
@@ -66,6 +67,9 @@ Route::prefix('/toko/{toko:slug}')->name('toko.')->controller(TokoPublikControll
 Route::middleware(['auth', 'auth.session', 'aktif'])->group(function () {
     Route::post('/keluar', [MasukController::class, 'destroy'])->name('keluar');
 
+    // Pencarian di header. Pekerja hanya mendapat barang dan pesanan online (CariService).
+    Route::get('/cari', CariController::class)->name('cari');
+
     // Pemilik dan pekerja: Catat jual, Pesanan online, Sisa stok, Riwayat, Catatan toko (baca).
     Route::get('/jual', [JualController::class, 'index'])->name('jual');
     Route::post('/jual', [JualController::class, 'simpan'])->name('jual.simpan');
@@ -99,6 +103,7 @@ Route::middleware(['auth', 'auth.session', 'aktif'])->group(function () {
         Route::get('/beranda/analisis.csv', [BerandaController::class, 'unduhAnalisis'])->name('beranda.analisis');
         Route::get('/barang-masuk', [BarangMasukController::class, 'index'])->name('barang-masuk');
         Route::post('/barang-masuk', [BarangMasukController::class, 'simpan'])->name('barang-masuk.simpan');
+        Route::get('/barang-masuk/{nota}', [BarangMasukController::class, 'show'])->whereNumber('nota')->name('barang-masuk.show');
         Route::get('/pesan-pemasok', [PesanPemasokController::class, 'index'])->name('pesan-pemasok');
         Route::get('/rekap', [RekapController::class, 'index'])->name('rekap');
         Route::get('/rekap/cetak', [RekapController::class, 'cetak'])->name('rekap.cetak');
@@ -128,6 +133,8 @@ Route::middleware(['auth', 'auth.session', 'aktif'])->group(function () {
             ->whereNumber('pengguna')->name('pengaturan.pekerja.perbarui');
         Route::put('/pengaturan/pekerja/{pengguna}/status', [PengaturanController::class, 'statusPekerja'])
             ->whereNumber('pengguna')->name('pengaturan.pekerja.status');
+        Route::get('/pengaturan/akun', [PengaturanController::class, 'editAkun'])->name('pengaturan.akun');
+        Route::put('/pengaturan/akun', [PengaturanController::class, 'updateAkun'])->name('pengaturan.akun.simpan');
         Route::get('/pengaturan/kata-sandi', [PengaturanController::class, 'editKataSandi'])->name('pengaturan.kata-sandi');
         Route::put('/pengaturan/kata-sandi', [PengaturanController::class, 'updateKataSandi'])->name('pengaturan.kata-sandi.simpan');
         Route::get('/catatan/tulis', [CatatanController::class, 'create'])->name('catatan.create');

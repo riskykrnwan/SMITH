@@ -28,6 +28,12 @@ Setiap baris adalah kotak abu `#F3F5F1` radius 16px:
 
 Catatan data: lihat `data-contoh.md` bagian Barang masuk tentang ketidakkonsistenan pemasok di nota contoh.
 
+## Halaman nota (baca saja)
+
+Saran Claude, belum dikonfirmasi. Ditambahkan sebagai tujuan hasil "Nota barang masuk" di pencarian header, karena sebelumnya nota yang sudah disimpan tidak punya halaman. Tidak ada di desain visual.
+
+`/barang-masuk/{nota}`, khusus pemilik karena memuat harga beli (middleware peran dan `NotaMasukPolicy`; nota toko lain 404). Isi: "Nota {nomor}" atau "Nota tanpa nomor", pemasok, tanggal, pencatat, Total, dan tabel barang (Jumlah, Harga beli, Subtotal). Nota tidak bisa diubah atau dihapus di sini (`database.md` Keputusan 9 masih terbuka). Gaya memakai komponen dan kelas halaman Riwayat.
+
 ## Keputusan
 
 Diputuskan pemilik proyek, 27 November 2026.

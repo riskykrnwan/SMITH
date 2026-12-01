@@ -7,7 +7,7 @@ Screenshot: `App.png` (master laptop), `MenuLaptopCiut.png`, `MenuTabletBuka.png
 | | Laptop ≥ 1180px | Tablet 700–1179px | HP < 700px |
 |---|---|---|---|
 | Menu | Sidebar 264px dengan label. Tombol `caret-double-left` menciutkannya jadi rel 88px (tombol berubah `caret-double-right`) | Rel ikon 88px permanen. Tombol `list` di top bar membuka laci 292px di atas rel | Tanpa sidebar. Tombol `list` membuka laci 292px dari kiri |
-| Top bar | 76px: cari, bantuan, lonceng, menu avatar | 76px: tombol menu, cari, bantuan, lonceng, avatar | 64px: tombol menu, logo + SMITH, lonceng, avatar |
+| Top bar | 76px: cari, bantuan, lonceng, menu avatar | 76px: tombol menu, cari, bantuan, lonceng, avatar | 64px: tombol menu, logo + SMITH (di bawah 360px hanya gambar logo), tombol cari, lonceng, avatar |
 | Panel isi | Latar `#F3F5F1`, radius 24px, margin kanan dan bawah 16px, padding `28px 32px 40px` | Sama, padding `24px 24px 36px` | Penuh lebar, tanpa radius, padding `20px 16px 28px`, h1 24px |
 | Aksi halaman | Tombol di kanan judul | Tombol di kanan judul | Tidak ada di kepala halaman. Aksi dipindah ke dalam isi atau bilah bawah |
 
@@ -28,9 +28,26 @@ Item aktif mengikuti halaman. Riwayat menandai "Sisa stok" aktif, Tambah barang 
 
 ## Top bar
 
-- Cari: placeholder "Cari barang, nota, atau pemasok", petunjuk keyboard "Ctrl K" (laptop). Pencarian global boleh diimplementasikan belakangan; tampilan wajib ada.
+- Cari: petunjuk keyboard "Ctrl K" (laptop). Teks kotak mengikuti peran; lihat "Pencarian" di bawah.
 - Bantuan (`question`), lonceng (`bell`, titik kuning bila ada pemberitahuan), avatar + nama ("Pemilik toko") + peran ("Pemilik") + panah. Menu avatar berisi "Keluar".
 - HP: "Keluar" ada di dasar laci, di samping avatar dan nama.
+
+## Pencarian
+
+DIPUTUSKAN (pengguna, 1 Desember 2026), kecuali butir bertanda saran.
+
+| Kelompok | Dicari di | Pemilik | Pekerja | Dibuka ke |
+|---|---|---|---|---|
+| Barang | nama, barcode | ya | ya, tanpa harga | Riwayat barang |
+| Nota barang masuk | nomor nota, nama pemasok | ya | tidak | Halaman nota (`barang-masuk.md`) |
+| Pemasok | nama, nomor HP | ya | tidak | Ubah pemasok |
+| Pesanan online | nama pelanggan, kode | ya | ya | Detail pesanan |
+
+- **Server:** `GET /cari?q=` (`CariController`, `CariService`). Query nota dan pemasok tidak dijalankan untuk pekerja. Yang dikirim hanya judul, keterangan, dan alamat. Semua query memakai `TokoScope`.
+- **Batas:** paling banyak 5 hasil per kelompok, mulai dari 2 huruf, dengan jeda 300 ms setelah berhenti mengetik (angka jeda saran). `%` dan `_` dibaca sebagai huruf biasa. Nomor HP boleh ditulis dengan spasi, tanda hubung, atau awalan +62.
+- **Teks kotak:** pemilik "Cari barang, nota, pemasok, pesanan", pekerja "Cari barang atau pesanan".
+- **Tablet dan laptop:** hasil tampil di bawah kotak. Panah atas dan bawah berpindah hasil. Enter membuka hasil pertama, atau langsung mencari bila hasilnya belum tampil. Esc atau klik di luar menutup hasil.
+- **HP:** tombol `magnifying-glass` di header membuka panel selebar layar berisi kotak cari, tombol tutup, dan hasil (`offcanvas-md` Bootstrap, kotak yang sama dengan laptop). Tombol ini tidak ada di screenshot acuan.
 
 ## Laci (HP dan tablet)
 
@@ -51,6 +68,8 @@ Saran, bukan bagian desain. Pemilik mendarat di Beranda, pekerja di Catat jual.
 | Sisa stok | `/stok` | pemilik, pekerja |
 | Riwayat satu barang | `/stok/{barang}` | pemilik, pekerja |
 | Barang masuk | `/barang-masuk` | pemilik |
+| Nota barang masuk (baca saja) | `/barang-masuk/{nota}` | pemilik |
+| Pencarian (JSON) | `/cari` | pemilik, pekerja (hasil dibatasi) |
 | Pesan ke pemasok | `/pesan-pemasok` | pemilik |
 | Rekap harian | `/rekap` | pemilik |
 | Data barang | `/barang` | pemilik |
