@@ -11,7 +11,7 @@ use Illuminate\Validation\Validator;
 /**
  * Tambah dan ubah pemasok (layar/pemasok.md). Nama wajib, maks 120, unik per toko tanpa membedakan huruf
  * besar-kecil (pemasok yang sudah dihapus tidak dihitung). Nomor WhatsApp opsional; disimpan hanya angka
- * dengan awalan 62 diubah ke 0 (Pengguna::normalkanNoHp).
+ * dengan awalan 62 diubah ke 0 (Pengguna::normalkanNoHp). Jadwal kirim opsional, teks bebas (sama dengan Profil pemasok).
  */
 class SimpanPemasokRequest extends FormRequest
 {
@@ -33,6 +33,7 @@ class SimpanPemasokRequest extends FormRequest
         $this->merge([
             'nama' => $rapi($this->input('nama')),
             'no_whatsapp' => $rapi($this->input('no_whatsapp')) ?: null,
+            'jadwal_kirim' => $rapi($this->input('jadwal_kirim')) ?: null,
         ]);
     }
 
@@ -41,6 +42,7 @@ class SimpanPemasokRequest extends FormRequest
         return [
             'nama' => ['required', 'string', 'max:120'],
             'no_whatsapp' => ['nullable', 'string', 'max:20', new NomorHp('Nomor WhatsApp')],
+            'jadwal_kirim' => ['nullable', 'string', 'max:120'],
         ];
     }
 
@@ -50,6 +52,7 @@ class SimpanPemasokRequest extends FormRequest
             'nama.required' => 'Isi nama pemasok.',
             'nama.max' => 'Nama pemasok paling panjang 120 karakter.',
             'no_whatsapp.max' => 'Nomor WhatsApp harus 10 sampai 15 angka, diawali 08 atau 62.',
+            'jadwal_kirim.max' => 'Jadwal kirim paling panjang 120 karakter.',
         ];
     }
 
@@ -72,7 +75,7 @@ class SimpanPemasokRequest extends FormRequest
         }];
     }
 
-    /** @return array{nama: string, no_whatsapp: ?string} */
+    /** @return array{nama: string, no_whatsapp: ?string, jadwal_kirim: ?string} */
     public function dataPemasok(): array
     {
         $v = $this->validated();
@@ -80,6 +83,7 @@ class SimpanPemasokRequest extends FormRequest
         return [
             'nama' => $v['nama'],
             'no_whatsapp' => Pengguna::normalkanNoHp($v['no_whatsapp'] ?? null),
+            'jadwal_kirim' => $v['jadwal_kirim'] ?? null,
         ];
     }
 }

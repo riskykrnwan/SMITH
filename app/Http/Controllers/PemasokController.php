@@ -24,13 +24,16 @@ class PemasokController extends Controller
     {
         $barang = Barang::whereNotNull('pemasok_id')->orderBy('id')->get(['id', 'pemasok_id', 'nama'])->groupBy('pemasok_id');
 
-        $pemasok = Pemasok::orderBy('nama')->orderBy('id')->get()->values()->map(fn (Pemasok $p, int $i) => [
+        $pemasok = Pemasok::with('akun')->orderBy('nama')->orderBy('id')->get()->values()->map(fn (Pemasok $p, int $i) => [
             'pemasok' => $p,
             'nama' => $p->nama,
             'inisial' => PesanPemasok::inisial($p->nama),
             // Warna avatar bergantian: hijau muda, kuning muda.
             'warna' => $i % 2 === 0 ? 'hijau' : 'kuning',
             'nomor' => PesanPemasok::tampilNomor($p->no_whatsapp),
+            'jadwal' => $p->jadwal_kirim,
+            // Akun masuk pemasok (layar/pemasok-masuk.md): null = belum ada akun.
+            'akun' => $p->akun?->status,
             'barang' => $this->daftarBarang($barang->get($p->id, collect())->pluck('nama')->all()),
         ]);
 

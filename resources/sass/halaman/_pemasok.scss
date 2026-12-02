@@ -30,6 +30,30 @@
     white-space: nowrap;
   }
 
+  // Jadwal kirim di bawah nomor (diisi pemasok di Profil pemasok atau pemilik di Ubah pemasok).
+  &__jadwal {
+    display: block;
+    color: $teks-sekunder;
+    font-size: 14px;
+    white-space: normal;
+  }
+
+  // Status akun masuk + tautan Buat akun masuk / Atur akun (layar/pemasok-masuk.md).
+  &__akun {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: $target-sentuh;
+      color: $hijau;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  }
   &__lengkapi {
     color: $warn-teks;
     font-weight: 700;

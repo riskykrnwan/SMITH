@@ -6,15 +6,16 @@
     $pengguna = auth()->user();
     $pesan = $exception->getMessage();
     $khususPemilik = $pesan === '' || str_starts_with($pesan, 'Halaman ini khusus pemilik');
+    $bukanPeran = $pesan === \App\Http\Middleware\PastikanPeran::PESAN_PERAN;
     $layar = \App\Support\Menu::namaLayar(request()->route()?->getName());
 @endphp
 
 @if ($pengguna)
     <x-galat kode="403" judul="Akses ditolak" ikon="lock-key" catatan="Kode 403. Percobaan ini tercatat."
-        :judul-kartu="$khususPemilik ? 'Halaman ini khusus pemilik' : 'Tindakan ini tidak diizinkan'">
-        @if ($khususPemilik)
-            Akun Anda ({{ $pengguna->adalahPemilik() ? 'Pemilik' : 'Pekerja' }}) tidak punya akses ke
-            <strong>{{ $layar ?? 'halaman ini' }}</strong>. Bila perlu, minta pemilik toko membukakannya.
+        :judul-kartu="$khususPemilik ? 'Halaman ini khusus pemilik' : ($bukanPeran ? 'Halaman ini tidak tersedia' : 'Tindakan ini tidak diizinkan')">
+        @if ($khususPemilik || $bukanPeran)
+            Akun Anda ({{ $pengguna->labelPeran() }}) tidak punya akses ke
+            <strong>{{ $layar ?? 'halaman ini' }}</strong>.@if ($khususPemilik) Bila perlu, minta pemilik toko membukakannya.@endif
         @else
             {{ $pesan }}
         @endif

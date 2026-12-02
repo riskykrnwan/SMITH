@@ -23,6 +23,9 @@
                     :value="\App\Support\PesanPemasok::tampilNomor($pemasok?->no_whatsapp)" autocomplete="off"
                     keterangan="Tanpa nomor, pesan ke pemasok ini belum bisa dikirim lewat WhatsApp." />
 
+                <x-field label="Jadwal kirim" name="jadwal_kirim" :value="$pemasok?->jadwal_kirim" opsional maxlength="120" autocomplete="off"
+                    keterangan="Hari atau jam pemasok biasa mengirim. Pemasok yang punya akun masuk juga bisa mengisinya." />
+
                 @if ($ubah)
                     <div class="s-field">
                         <span class="s-field__label">Barang yang dipasok</span>

@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use App\Http\Requests\SimpanAkunPemasokRequest;
 use App\Http\Requests\SimpanPekerjaRequest;
+use App\Models\Pemasok;
 use App\Models\Pengguna;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
@@ -62,6 +64,30 @@ class AkunService
                 'nama_pendek' => 'Nama pengguna atau nomor HP ini baru saja dipakai akun lain. Coba lagi.',
             ]);
         }
+    }
+
+    /**
+     * Akun masuk untuk satu pemasok (layar/pemasok-masuk.md). Toko dan pemasok diambil dari pemasoknya, bukan dari
+     * isian. Nama akun mengikuti nama pemasok; tanpa nomor HP, jadi pemasok masuk dengan nama pengguna.
+     *
+     * @throws \Illuminate\Validation\ValidationException bila pemasok ini atau nama pengguna itu baru saja dipakai
+     */
+    public function buatPemasok(Pemasok $pemasok, SimpanAkunPemasokRequest $request): Pengguna
+    {
+        $akun = new Pengguna([
+            'toko_id' => $pemasok->toko_id,
+            'pemasok_id' => $pemasok->id,
+            'nama' => $pemasok->nama,
+            'nama_pengguna' => $request->namaPengguna(),
+            'kata_sandi' => $request->validated('kata_sandi'),
+            'peran' => Pengguna::PEMASOK,
+            'status' => 'aktif',
+        ]);
+        $this->simpan($akun);
+
+        Log::info('Akun pemasok dibuat', ['toko_id' => $akun->toko_id, 'pengguna_id' => $akun->id, 'oleh' => $request->user()->id]);
+
+        return $akun;
     }
 
     /** @param  string|null  $kecualiSesi  id sesi yang dibiarkan (perangkat yang sedang dipakai pemilik akun) */

@@ -1,0 +1,49 @@
+// Halaman pemasok yang masuk (layar/pemasok-masuk.md). Tabel, angka, dan form memakai kelas Riwayat, Sisa stok,
+// dan Pengaturan; di sini hanya susunan kartu nota di Riwayat kiriman.
+
+.s-kiriman {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  &__nota.s-kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__kepala {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px 20px;
+  }
+
+  &__total {
+    text-align: right;
+  }
+
+  &__buka {
+    margin: -6px -10px -8px;
+  }
+
+  &__halaman {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  &__posisi {
+    color: $teks-sekunder;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.s-profil-pemasok__nama {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}

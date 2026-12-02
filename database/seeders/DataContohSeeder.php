@@ -98,7 +98,7 @@ class DataContohSeeder extends Seeder
         $this->periksaHasil();
 
         $this->command?->info('Data contoh Toko Berkah Jaya dimuat (bukan data lapangan).');
-        $this->command?->line('  Masuk sebagai pemilik.berkah-jaya, kasir1.berkah-jaya, atau pelayan1.berkah-jaya');
+        $this->command?->line('  Masuk sebagai pemilik.berkah-jaya, kasir1.berkah-jaya, pelayan1.berkah-jaya, atau agen-sembako.berkah-jaya (pemasok)');
         $this->command?->line('  Kata sandi semua akun contoh: '.self::KATA_SANDI);
     }
 
@@ -141,6 +141,17 @@ class DataContohSeeder extends Seeder
         // Jelas bukan nomor nyata: 0812 0000 0001 dan 0812 0000 0002. Desain menyamarkannya sebagai "08xx xxxx xxxx".
         $this->pemasok['agen'] = Pemasok::create(['toko_id' => $this->toko->id, 'nama' => 'Agen Sembako Maju', 'no_whatsapp' => '081200000001']);
         $this->pemasok['minuman'] = Pemasok::create(['toko_id' => $this->toko->id, 'nama' => 'Distributor Minuman', 'no_whatsapp' => '081200000002']);
+
+        // Akun pemasok contoh (layar/pemasok-masuk.md): Agen Sembako Maju melihat sisa stok barangnya dan riwayat kirimannya.
+        Pengguna::create([
+            'toko_id' => $this->toko->id,
+            'pemasok_id' => $this->pemasok['agen']->id,
+            'nama' => 'Agen Sembako Maju',
+            'nama_pengguna' => Pengguna::namaPenggunaUntuk('agen-sembako', $this->toko),
+            'kata_sandi' => self::KATA_SANDI,
+            'peran' => Pengguna::PEMASOK,
+            'status' => 'aktif',
+        ]);
 
         $data = [
             'beras' => ['Beras', 'Sembako', 'karung', 25, 'kg', 14_000, 2, 'agen'],

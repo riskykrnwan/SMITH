@@ -9,7 +9,7 @@
             <x-slot:aksi><x-button :href="url('/')">Ke halaman awal</x-button></x-slot:aksi>
         </x-galat>
     catatan: kalimat kecil di bawah tombol, bawaan "Kode {kode}.".
-    Tanpa slot aksi: tombol kembali ke halaman awal peran (Beranda atau Catat jual), atau ke Masuk untuk tamu.
+    Tanpa slot aksi: tombol kembali ke halaman awal peran (Beranda, Catat jual, atau Sisa stok pemasok), atau ke Masuk untuk tamu.
     nada: warn (ubin kuning, bawaan) atau netral (ubin daun).
 --}}
 @props(['kode', 'judul', 'ikon', 'judulKartu', 'catatan' => null, 'kerangka' => true, 'nada' => 'warn', 'aksi' => null])
@@ -21,6 +21,7 @@
     $bawaan = match (true) {
         ! $pakaiBawaan => null,
         $pengguna?->adalahPemilik() => ['url' => route('beranda'), 'ikon' => 'squares-four', 'teks' => 'Kembali ke Beranda'],
+        $pengguna?->adalahPemasok() => ['url' => route('pemasok-saya.stok'), 'ikon' => 'package', 'teks' => 'Kembali ke Sisa stok'],
         $pengguna !== null => ['url' => route('jual'), 'ikon' => 'receipt', 'teks' => 'Kembali ke Catat jual'],
         default => ['url' => url('/'), 'ikon' => 'sign-in', 'teks' => 'Ke halaman masuk'],
     };

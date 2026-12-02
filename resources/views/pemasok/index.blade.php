@@ -1,6 +1,7 @@
 {{-- Pemasok (docs/desain/layar/pemasok.md). Khusus pemilik. --}}
 @php
-    $kolom = ['Nama', 'WhatsApp', 'Barang yang dipasok', ['label' => 'Aksi', 'tersembunyi' => true]];
+    $kolom = ['Nama', 'WhatsApp', 'Barang yang dipasok', 'Akun masuk', ['label' => 'Aksi', 'tersembunyi' => true]];
+    $labelAkun = ['aktif' => ['Aktif', 'ok'], 'nonaktif' => ['Nonaktif', 'netral']];
 @endphp
 
 <x-app-shell judul="Pemasok">
@@ -38,6 +39,9 @@
                                 @else
                                     <a href="{{ route('pemasok.edit', $p['pemasok']) }}" class="s-pemasok__lengkapi">Lengkapi nomor</a>
                                 @endif
+                                @if ($p['jadwal'])
+                                    <span class="s-pemasok__jadwal">Kirim {{ $p['jadwal'] }}</span>
+                                @endif
                             </td>
                             <td>
                                 @if ($p['barang'])
@@ -45,6 +49,17 @@
                                 @else
                                     <span class="s-tabel__redup">Belum ada barang</span>
                                 @endif
+                            </td>
+                            <td>
+                                <span class="s-pemasok__akun">
+                                    @if ($p['akun'])
+                                        <x-badge :varian="$labelAkun[$p['akun']][1]">{{ $labelAkun[$p['akun']][0] }}</x-badge>
+                                        <a href="{{ route('pemasok.akun', $p['pemasok']) }}" aria-label="Atur akun masuk {{ $p['nama'] }}">Atur akun</a>
+                                    @else
+                                        <span class="s-tabel__redup">Belum ada akun</span>
+                                        <a href="{{ route('pemasok.akun', $p['pemasok']) }}" aria-label="Buat akun masuk untuk {{ $p['nama'] }}">Buat akun masuk</a>
+                                    @endif
+                                </span>
                             </td>
                             <td class="s-tabel__aksi">
                                 <x-button varian="text" :href="route('pemasok.edit', $p['pemasok'])" aria-label="Ubah {{ $p['nama'] }}">Ubah</x-button>
@@ -64,6 +79,18 @@
                                         <a href="{{ route('pemasok.edit', $p['pemasok']) }}" class="s-pemasok__lengkapi">Lengkapi nomor</a>
                                     @endif
                                     <span>{{ $p['barang'] ?? 'Belum ada barang' }}</span>
+                                    @if ($p['jadwal'])
+                                        <span>Kirim {{ $p['jadwal'] }}</span>
+                                    @endif
+                                    <span class="s-pemasok__akun">
+                                        @if ($p['akun'])
+                                            <x-badge :varian="$labelAkun[$p['akun']][1]" :titik="false">Akun {{ Str::lower($labelAkun[$p['akun']][0]) }}</x-badge>
+                                            <a href="{{ route('pemasok.akun', $p['pemasok']) }}" aria-label="Atur akun masuk {{ $p['nama'] }}">Atur akun</a>
+                                        @else
+                                            <span>Belum ada akun</span>
+                                            <a href="{{ route('pemasok.akun', $p['pemasok']) }}" aria-label="Buat akun masuk untuk {{ $p['nama'] }}">Buat akun masuk</a>
+                                        @endif
+                                    </span>
                                 </span>
                                 <x-button varian="text" :href="route('pemasok.edit', $p['pemasok'])" aria-label="Ubah {{ $p['nama'] }}">Ubah</x-button>
                             </li>

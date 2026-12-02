@@ -1,6 +1,6 @@
 # Paket desain SMITH
 
-Acuan desain untuk membangun SMITH di Laravel. Dibuat dari desain responsif satu web (HP, tablet, laptop) dengan dua peran, pemilik dan pekerja.
+Acuan desain untuk membangun SMITH di Laravel. Dibuat dari desain responsif satu web (HP, tablet, laptop) dengan dua peran, pemilik dan pekerja. Peran ketiga, pemasok, ditambahkan 2 Desember 2026 tanpa desain visual (`layar/pemasok-masuk.md`).
 
 Mulai dari `../../CLAUDE.md` di root repositori, lalu `urutan-kerja.md`.
 
@@ -49,6 +49,7 @@ Mulai dari `../../CLAUDE.md` di root repositori, lalu `urutan-kerja.md`.
 | **Keamanan** (masuk terkunci, 403, sesi berakhir) | semua | `layar/keamanan.md` | `baru/MasukTerkunciHP`, `baru/AksesDitolakLaptop`, `baru/SesiBerakhirHP` |
 | **Pengaturan pesanan online** | pemilik | `layar/pengaturan.md` bagian Tambahan | `baru/PengaturanOnlineLaptop` |
 | **Menu dengan item baru** | semua | `layar/00-kerangka.md` | `baru/MenuBaruHPBuka`, `baru/MenuBaruPekerjaHPBuka` |
+| **Pemasok yang masuk** (Sisa stok, Riwayat kiriman, Profil pemasok) dan akun masuk pemasok | pemasok; akun dibuat pemilik | `layar/pemasok-masuk.md` | Tidak ada (dibangun dengan token dan komponen yang ada) |
 
 ## Hal yang perlu diketahui
 

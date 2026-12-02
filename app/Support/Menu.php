@@ -11,7 +11,8 @@ use Illuminate\Support\Facades\Route;
  * Isi menu per peran (docs/desain/layar/00-kerangka.md "Isi menu") dan nama layar per rute.
  *
  * Pemilik: grup Harian dan Kelola toko. Pekerja: Catat jual, Pesanan online, Sisa stok, Catatan toko,
- * tanpa judul grup dan tanpa lencana stok. Menu hanya tampilan; rute tetap dijaga middleware peran.
+ * tanpa judul grup dan tanpa lencana stok. Pemasok: Sisa stok, Riwayat kiriman, Profil pemasok (layar/pemasok-masuk.md),
+ * tanpa lencana dan pemberitahuan. Menu hanya tampilan; rute tetap dijaga middleware peran.
  */
 class Menu
 {
@@ -33,11 +34,20 @@ class Menu
         'pengaturan' => ['Pengaturan', 'pengaturan', 'gear-six', ['pengaturan']],
     ];
 
+    /** Menu pemasok. Kuncinya terpisah dari ITEM supaya tidak ikut pilihan "Terkait layar" di Catatan toko. */
+    private const ITEM_PEMASOK = [
+        'pemasok-stok' => ['Sisa stok', 'pemasok-saya.stok', 'package', ['pemasok-saya.stok']],
+        'pemasok-kiriman' => ['Riwayat kiriman', 'pemasok-saya.kiriman', 'truck', ['pemasok-saya.kiriman', 'pemasok-saya.nota']],
+        'pemasok-profil' => ['Profil pemasok', 'pemasok-saya.profil', 'identification-card', ['pemasok-saya.profil']],
+    ];
+
     /** Nama layar untuk rute yang bukan item menu (dipakai halaman 403). */
     private const NAMA_LAYAR = [
         'pesanan.show' => 'Detail pesanan',
         'stok.riwayat' => 'Riwayat',
         'barang-masuk.show' => 'Nota barang masuk',
+        'pemasok-saya.nota' => 'Nota kiriman',
+        'pemasok.akun' => 'Akun masuk pemasok',
         'barang.create' => 'Tambah barang',
         'barang.edit' => 'Ubah barang',
         'catatan.create' => 'Tulis catatan',
@@ -56,6 +66,10 @@ class Menu
      */
     public function grup(): array
     {
+        if ($this->pengguna->adalahPemasok()) {
+            return [['judul' => null, 'item' => $this->susun(array_keys(self::ITEM_PEMASOK), self::ITEM_PEMASOK)]];
+        }
+
         if ($this->pengguna->adalahPekerja()) {
             return [['judul' => null, 'item' => $this->susun(self::MENU_PEKERJA)]];
         }
@@ -109,7 +123,7 @@ class Menu
     /** Pekerja hanya membuka layar di menunya; pemilik semua. Sama dengan middleware peran di routes/web.php. */
     public static function bolehDibuka(string $kunci, Pengguna $pengguna): bool
     {
-        return $pengguna->adalahPemilik() || in_array($kunci, self::MENU_PEKERJA, true);
+        return $pengguna->adalahPemilik() || ($pengguna->adalahPekerja() && in_array($kunci, self::MENU_PEKERJA, true));
     }
 
     public static function namaLayar(?string $rute): ?string
@@ -118,7 +132,7 @@ class Menu
             return null;
         }
 
-        foreach (self::ITEM as [$label, $ruteItem]) {
+        foreach ([...array_values(self::ITEM), ...array_values(self::ITEM_PEMASOK)] as [$label, $ruteItem]) {
             if ($ruteItem === $rute) {
                 return $label;
             }
@@ -128,12 +142,12 @@ class Menu
     }
 
     /** @param  array<int, string>  $kunci */
-    private function susun(array $kunci): array
+    private function susun(array $kunci, array $sumber = self::ITEM): array
     {
         $lencana = $this->lencana();
 
-        return array_map(function (string $k) use ($lencana) {
-            [$label, $rute, $ikon, $pola] = self::ITEM[$k];
+        return array_map(function (string $k) use ($lencana, $sumber) {
+            [$label, $rute, $ikon, $pola] = $sumber[$k];
             $jumlah = $lencana[$k] ?? 0;
 
             return [
@@ -160,6 +174,10 @@ class Menu
      */
     private function lencana(): array
     {
+        if ($this->pengguna->adalahPemasok()) {
+            return $this->lencana ??= ['stok' => 0, 'pesanan' => 0];
+        }
+
         return $this->lencana ??= [
             'stok' => $this->pengguna->adalahPemilik()
                 ? Barang::where(fn ($q) => $q->whereRaw('stok_jual < batas_pesan * isi_per_satuan_beli')->orWhere('stok_jual', '<=', 0))->count()

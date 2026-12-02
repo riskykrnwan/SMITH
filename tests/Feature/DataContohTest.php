@@ -100,12 +100,23 @@ class DataContohTest extends TestCase
         $this->assertSame(312_000, (int) $online7Hari);
         $this->assertNotNull(Pesanan::where('status', 'dibatalkan')->value('alasan_batal'));
 
-        $this->assertSame(3, Pengguna::count());
+        $this->assertSame(4, Pengguna::count());
         $this->post('/masuk', ['nama_pengguna' => 'kasir1.berkah-jaya', 'kata_sandi' => DataContohSeeder::KATA_SANDI])
             ->assertRedirect('/jual');
         $this->post('/keluar');
         $this->post('/masuk', ['nama_pengguna' => 'pemilik.berkah-jaya', 'kata_sandi' => DataContohSeeder::KATA_SANDI])
             ->assertRedirect('/beranda');
+        $this->post('/keluar');
+
+        // Akun pemasok contoh untuk Agen Sembako Maju: hanya barang dan nota Agen Sembako Maju.
+        $agen = Pengguna::where('nama_pengguna', 'agen-sembako.berkah-jaya')->sole();
+        $this->assertSame([Pengguna::PEMASOK, 'Agen Sembako Maju'], [$agen->peran, $agen->pemasok->nama]);
+        $this->post('/masuk', ['nama_pengguna' => 'agen-sembako.berkah-jaya', 'kata_sandi' => DataContohSeeder::KATA_SANDI])
+            ->assertRedirect(route('pemasok-saya.stok'));
+        $this->get(route('pemasok-saya.stok'))->assertOk()
+            ->assertSeeText('4 barang')
+            ->assertSeeText('Minyak goreng')
+            ->assertDontSeeText('Air mineral');
     }
 
     public function test_toko_contoh_menerima_pesanan_online_dan_halaman_tokonya_terbuka(): void

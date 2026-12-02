@@ -1,6 +1,6 @@
 # Database SMITH
 
-Rancangan database untuk Laravel + MySQL. 15 tabel. Sumber ERD: `database/erd.svg` (dan `erd.png`). Bentuk lain dari skema yang sama: `database/smith.dbml` (tempel ke dbdiagram.io) dan diagram Mermaid di bawah.
+Rancangan database untuk Laravel + MySQL. 15 tabel. Sumber ERD: `database/erd.svg` (dan `erd.png`). Bentuk lain dari skema yang sama: `database/smith.dbml` (tempel ke dbdiagram.io) dan diagram Mermaid di bawah. **Catatan 2 Desember 2026:** `erd.svg` dan `erd.png` belum memuat `pengguna.pemasok_id` dan `pemasok.jadwal_kirim` (peran pemasok); `smith.dbml`, Mermaid, dan tabel di bawah sudah. Buat ulang gambarnya dari `smith.dbml`.
 
 Aturan baca: bagian **"saran"** dan **"keputusan terbuka"** tidak digambar di desain. Selebihnya diturunkan dari desain dan `data-contoh.md`. Bila ragu, tanyakan ke pengguna sebelum mengarang aturan.
 
@@ -17,10 +17,10 @@ Sebelas tabel memiliki `toko_id` (multi-toko): semua kecuali `toko`, `item_nota_
 | Tabel | Fungsi | Layar yang memakai |
 |---|---|---|
 | `toko` | Profil dan paket toko | Pengaturan, Panduan awal, semua (induk data) |
-| `pengguna` | Akun pemilik dan pekerja | Masuk, Daftar, Pengaturan, Panduan awal |
+| `pengguna` | Akun pemilik, pekerja, dan pemasok | Masuk, Daftar, Pengaturan, Panduan awal, Pemasok |
 | `kategori` | Kategori barang | Data barang, Catat jual (chip) |
 | `satuan` | Satuan beli dan jual | Tambah barang, Barang masuk, Panduan awal |
-| `pemasok` | Pemasok | Pemasok, Barang masuk, Pesan ke pemasok |
+| `pemasok` | Pemasok | Pemasok, Barang masuk, Pesan ke pemasok, halaman pemasok |
 | `barang` | Data barang dan sisa stok | Hampir semua layar |
 | `nota_masuk`, `item_nota_masuk` | Barang masuk dari pemasok | Barang masuk, Beranda, Rekap |
 | `penjualan`, `item_penjualan` | Catat jual | Catat jual, Beranda, Rekap |
@@ -55,23 +55,24 @@ Unik: `(slug)`.
 
 ### `pengguna`
 
-Akun masuk. Pemilik mendaftar sendiri, pekerja dibuat pemilik.
+Akun masuk. Pemilik mendaftar sendiri, pekerja dan pemasok dibuat pemilik.
 
 | Kolom | Tipe | Kunci | Catatan |
 |---|---|---|---|
 | `id` | bigint | PK |  |
 | `toko_id` | bigint | FK | toko.id |
-| `nama` | varchar(120) |  | Nama tampil, mis. Pemilik toko |
+| `pemasok_id` | bigint null | FK, unik | pemasok.id. Hanya untuk peran pemasok; satu pemasok paling banyak satu akun (2 Desember 2026, `layar/pemasok-masuk.md`) |
+| `nama` | varchar(120) |  | Nama tampil, mis. Pemilik toko. Akun pemasok memakai nama pemasoknya |
 | `nama_pengguna` | varchar(50) |  | Untuk masuk, mis. kasir1. Unik global; pekerja disimpan sebagai nama.kode-toko (lihat Keputusan 1) |
 | `no_hp` | varchar(20) null |  | Untuk masuk dan pemulihan akun (pemilik) |
 | `kata_sandi` | varchar(255) |  | Hash, minimal 8 karakter saat dibuat |
-| `peran` | enum |  | pemilik atau pekerja. Menentukan akses |
+| `peran` | enum |  | pemilik, pekerja, atau pemasok (2 Desember 2026). Menentukan akses |
 | `jabatan` | varchar(40) null |  | Kasir, Pelayan, atau teks bebas. Tidak mengubah hak akses |
 | `status` | enum |  | aktif (bawaan) atau nonaktif |
 | `remember_token` | varchar(100) null |  |  |
 | `created_at`, `updated_at` | timestamp | | |
 
-Unik: `(nama_pengguna)`; `(no_hp)`.
+Unik: `(nama_pengguna)`; `(no_hp)`; `(pemasok_id)`.
 
 ### `kategori`
 
@@ -109,7 +110,8 @@ Pemasok barang.
 | `id` | bigint | PK |  |
 | `toko_id` | bigint | FK | toko.id |
 | `nama` | varchar(120) |  |  |
-| `no_whatsapp` | varchar(20) null |  | Kosong bila pemasok ditambah lewat combobox |
+| `no_whatsapp` | varchar(20) null |  | Kosong bila pemasok ditambah lewat combobox. Bisa diubah pemasok sendiri di Profil pemasok |
+| `jadwal_kirim` | varchar(120) null |  | Teks bebas, mis. Senin dan Kamis pagi. Diisi pemasok di Profil pemasok atau pemilik di Ubah pemasok (2 Desember 2026) |
 | `deleted_at` | timestamp null |  | Soft delete: riwayat nota tetap utuh |
 | `created_at`, `updated_at` | timestamp | | |
 
@@ -300,6 +302,7 @@ erDiagram
   satuan ||--o{ barang : "satuan beli dan jual"
   pemasok ||--o{ barang : "memasok"
   pemasok ||--o{ nota_masuk : "menerbitkan"
+  pemasok ||--o| pengguna : "punya akun"
   nota_masuk ||--o{ item_nota_masuk : "berisi"
   barang ||--o{ item_nota_masuk : "masuk sebagai"
   penjualan ||--o{ item_penjualan : "berisi"
@@ -326,6 +329,7 @@ erDiagram
   pengguna {
     bigint id PK
     bigint toko_id FK
+    bigint pemasok_id FK
     varchar nama
     varchar nama_pengguna
     varchar no_hp
@@ -351,6 +355,7 @@ erDiagram
     bigint toko_id FK
     varchar nama
     varchar no_whatsapp
+    varchar jadwal_kirim
     timestamp deleted_at
   }
   barang {
@@ -546,6 +551,10 @@ Semua alur berjalan dalam satu `DB::transaction`. Baris `barang` dikunci (`lockF
 | Nota barang masuk (baca saja) | `nota_masuk`, `item_nota_masuk`, `pemasok`, `barang`, `satuan`, `pengguna` | |
 | Pencarian di header | `barang`, `satuan`, `pesanan`; pemilik juga `nota_masuk`, `pemasok` | |
 | Pesan ke pemasok | `barang`, `pemasok` | |
+| Akun masuk pemasok (pemilik) | `pemasok`, `pengguna` | `pengguna` (peran pemasok) |
+| Sisa stok pemasok | `barang`, `satuan`, `kategori`, `toko` (difilter `barang.pemasok_id`) | |
+| Riwayat kiriman pemasok | `nota_masuk`, `item_nota_masuk`, `barang`, `satuan` (difilter `nota_masuk.pemasok_id`) | |
+| Profil pemasok | `pemasok` | `pemasok.no_whatsapp`, `pemasok.jadwal_kirim` |
 | Rekap harian | `penjualan`, `item_penjualan`, `nota_masuk`, `barang` | |
 | Data barang, Tambah barang | `barang`, `kategori`, `satuan`, `pemasok` | `barang`, `kategori`, `satuan`, `pemasok` |
 | Retur dan penyesuaian | `penyesuaian`, `barang` | `penyesuaian`, `riwayat_stok`, `barang.stok_jual` |

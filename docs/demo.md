@@ -40,6 +40,7 @@ Kata sandi semua akun: `rahasia123`.
 | Pemilik | `pemilik.berkah-jaya` | Beranda |
 | Pekerja (Kasir) | `kasir1.berkah-jaya` | Catat jual |
 | Pekerja (Pelayan) | `pelayan1.berkah-jaya` | Catat jual |
+| Pemasok (Agen Sembako Maju) | `agen-sembako.berkah-jaya` | Sisa stok barang Agen Sembako Maju |
 
 Halaman toko untuk pembeli: `http://<IP laptop>:8000/toko/berkah-jaya` (tanpa akun).
 

@@ -5,11 +5,9 @@ namespace App\Http\Controllers;
 use App\Exceptions\AturanStokException;
 use App\Http\Requests\SimpanBarangMasukRequest;
 use App\Models\Barang;
-use App\Models\ItemNotaMasuk;
 use App\Models\NotaMasuk;
 use App\Models\Pemasok;
 use App\Services\StokService;
-use App\Support\Jumlah;
 use App\Support\Rupiah;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -66,12 +64,8 @@ class BarangMasukController extends Controller
 
         return view('barang-masuk.nota', [
             'nota' => $nota,
-            'baris' => $nota->item->map(fn (ItemNotaMasuk $i) => [
-                'nama' => $i->barang->nama,
-                'jumlah' => Jumlah::tampil($i->jumlah).' '.$i->satuan->nama,
-                'harga' => Rupiah::tampil($i->harga_satuan).' per '.$i->satuan->nama,
-                'subtotal' => Rupiah::tampil($i->subtotal),
-            ]),
+            'baris' => $nota->barisTampilan(),
+
         ]);
     }
 

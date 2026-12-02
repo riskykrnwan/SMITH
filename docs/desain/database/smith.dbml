@@ -21,11 +21,12 @@ Table toko {
 Table pengguna {
   id bigint [pk]
   toko_id bigint
+  pemasok_id bigint [null, note: 'Hanya peran pemasok; satu pemasok paling banyak satu akun']
   nama varchar(120) [note: 'Nama tampil, mis. Pemilik toko']
   nama_pengguna varchar(50) [note: 'Untuk masuk, mis. kasir1. Unik global; pekerja disimpan sebagai nama.kode-toko (lihat Keputusan 1)']
   no_hp varchar(20) [null, note: 'Untuk masuk dan pemulihan akun (pemilik)']
   kata_sandi varchar(255) [note: 'Hash, minimal 8 karakter saat dibuat']
-  peran varchar(20) [note: 'pemilik atau pekerja. Menentukan akses']
+  peran varchar(20) [note: 'pemilik, pekerja, atau pemasok. Menentukan akses']
   jabatan varchar(40) [null, note: 'Kasir, Pelayan, atau teks bebas. Tidak mengubah hak akses']
   status varchar(20) [note: 'aktif (bawaan) atau nonaktif']
   remember_token varchar(100) [null]
@@ -34,6 +35,7 @@ Table pengguna {
   indexes {
     nama_pengguna [unique]
     no_hp [unique]
+    pemasok_id [unique]
   }
 }
 
@@ -65,6 +67,7 @@ Table pemasok {
   toko_id bigint
   nama varchar(120)
   no_whatsapp varchar(20) [null, note: 'Kosong bila pemasok ditambah lewat combobox']
+  jadwal_kirim varchar(120) [null, note: 'Teks bebas, mis. Senin dan Kamis pagi']
   deleted_at timestamp [null, note: 'Soft delete: riwayat nota tetap utuh']
   created_at timestamp
   updated_at timestamp
@@ -215,6 +218,7 @@ Table pengetahuan {
 }
 
 Ref: pengguna.toko_id > toko.id
+Ref: pengguna.pemasok_id - pemasok.id
 Ref: kategori.toko_id > toko.id
 Ref: satuan.toko_id > toko.id
 Ref: pemasok.toko_id > toko.id

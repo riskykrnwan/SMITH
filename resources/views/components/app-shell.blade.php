@@ -11,7 +11,9 @@
     $menu = new \App\Support\Menu($pengguna);
     $grup = $menu->grup();
     $pemberitahuan = $menu->pemberitahuan();
-    $peran = $pengguna->adalahPemilik() ? 'Pemilik' : 'Pekerja';
+    $peran = $pengguna->labelPeran();
+    // Pemasok tidak memakai pencarian (rute cari menolak pemasok) dan tidak membuka Catatan toko.
+    $pemasok = $pengguna->adalahPemasok();
     // Teks kotak cari mengikuti yang boleh dicari tiap peran (CariService).
     $teksCari = $pengguna->adalahPemilik() ? 'Cari barang, nota, pemasok, pesanan' : 'Cari barang atau pesanan';
     $inisial = mb_strtoupper(mb_substr($pengguna->nama, 0, 1));
@@ -71,6 +73,7 @@
                 </a>
 
                 {{-- Pencarian (cari.js). Tablet dan laptop: kotak di header. HP: panel selebar layar dari tombol kaca pembesar. --}}
+                @unless ($pemasok)
                 <div id="panel-cari" class="offcanvas-md offcanvas-top s-cari-panel" tabindex="-1" aria-label="Pencarian"
                      data-bs-backdrop="false" data-s-cari-url="{{ route('cari') }}">
                     <div class="s-cari-panel__kepala">
@@ -86,14 +89,17 @@
                     <div class="s-cari-hasil" data-s-cari-hasil hidden></div>
                     <p class="visually-hidden" role="status" data-s-cari-status></p>
                 </div>
+                @endunless
 
                 <span class="s-topbar__jarak d-none d-md-block"></span>
 
-                <x-button varian="icon" ikon="question" gaya-ikon="regular" class="s-btn--bulat d-none d-md-inline-flex"
-                          :href="route('catatan.index')" aria-label="Bantuan: catatan toko" title="Bantuan" />
+                @unless ($pemasok)
+                    <x-button varian="icon" ikon="question" gaya-ikon="regular" class="s-btn--bulat d-none d-md-inline-flex"
+                              :href="route('catatan.index')" aria-label="Bantuan: catatan toko" title="Bantuan" />
 
-                <x-button varian="icon" ikon="magnifying-glass" gaya-ikon="regular" class="s-btn--bulat d-md-none"
-                          data-bs-toggle="offcanvas" data-bs-target="#panel-cari" aria-controls="panel-cari" aria-label="Cari" />
+                    <x-button varian="icon" ikon="magnifying-glass" gaya-ikon="regular" class="s-btn--bulat d-md-none"
+                              data-bs-toggle="offcanvas" data-bs-target="#panel-cari" aria-controls="panel-cari" aria-label="Cari" />
+                @endunless
 
                 <div class="dropdown">
                     <button type="button" class="s-btn s-btn--icon s-btn--bulat s-lonceng" data-bs-toggle="dropdown" aria-expanded="false"

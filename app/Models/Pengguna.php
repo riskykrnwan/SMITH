@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\MilikToko;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 /**
@@ -17,13 +18,16 @@ class Pengguna extends Authenticatable
 
     public const PEKERJA = 'pekerja';
 
+    /** Akun pemasok (layar/pemasok-masuk.md): terhubung ke satu pemasok lewat pemasok_id. */
+    public const PEMASOK = 'pemasok';
+
     protected $table = 'pengguna';
 
     /** Kolom kata sandi bukan "password". */
     protected $authPasswordName = 'kata_sandi';
 
     protected $fillable = [
-        'toko_id', 'nama', 'nama_pengguna', 'no_hp', 'kata_sandi', 'peran', 'jabatan', 'status',
+        'toko_id', 'pemasok_id', 'nama', 'nama_pengguna', 'no_hp', 'kata_sandi', 'peran', 'jabatan', 'status',
     ];
 
     protected $hidden = ['kata_sandi', 'remember_token'];
@@ -45,9 +49,32 @@ class Pengguna extends Authenticatable
         return $this->peran === self::PEKERJA;
     }
 
+    public function adalahPemasok(): bool
+    {
+        return $this->peran === self::PEMASOK;
+    }
+
+    /** "Pemilik", "Pekerja", atau "Pemasok". */
+    public function labelPeran(): string
+    {
+        return match ($this->peran) {
+            self::PEMILIK => 'Pemilik',
+            self::PEMASOK => 'Pemasok',
+            default => 'Pekerja',
+        };
+    }
+
+    /** Pemasok yang dihubungkan ke akun pemasok. Pemasok yang sudah dihapus tidak ikut. */
+    public function pemasok(): BelongsTo
+    {
+        return $this->belongsTo(Pemasok::class, 'pemasok_id');
+    }
+
+    /** Akun pemasok juga dianggap nonaktif bila pemasoknya tidak ada lagi (dihapus pemilik). */
     public function aktif(): bool
     {
-        return $this->status === 'aktif';
+        return $this->status === 'aktif'
+            && (! $this->adalahPemasok() || ($this->pemasok_id !== null && $this->pemasok()->exists()));
     }
 
     /** Nama pendek tanpa akhiran toko: "kasir1" dari "kasir1.berkah-jaya" (Keputusan 1). */
@@ -58,10 +85,16 @@ class Pengguna extends Authenticatable
         return str_ends_with($this->nama_pengguna, $akhiran) ? substr($this->nama_pengguna, 0, -strlen($akhiran)) : $this->nama_pengguna;
     }
 
-    /** Halaman pertama setelah masuk: pemilik ke Beranda, pekerja ke Catat jual. */
-    /** Pemilik ke Beranda, atau ke Panduan awal bila panduan belum selesai (layar/panduan-awal.md); pekerja ke Catat jual. */
+    /**
+     * Pemilik ke Beranda, atau ke Panduan awal bila panduan belum selesai (layar/panduan-awal.md); pekerja ke Catat jual;
+     * pemasok ke Sisa stok barangnya.
+     */
     public function halamanAwal(): string
     {
+        if ($this->adalahPemasok()) {
+            return route('pemasok-saya.stok');
+        }
+
         if (! $this->adalahPemilik()) {
             return route('jual');
         }

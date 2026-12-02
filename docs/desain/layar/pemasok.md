@@ -16,3 +16,12 @@ Judul "Pemasok", subjudul "Dipakai saat mencatat barang masuk dan mengirim pesan
 2. **Hapus pemasok** dari halaman Ubah dengan dialog konfirmasi. Soft delete; nota masuk lama tetap menunjuk pemasoknya; barang yang memakainya menjadi tanpa pemasok tetap (`barang.pemasok_id` = null) dalam transaksi yang sama.
 3. **Urutan**: pemasok urut nama; barang yang dipasok urut barang dibuat (seperti desain), hanya nama pertama berhuruf kapital.
 4. **Nomor yang bukan angka** (mis. `08xx xxxx xxxx` di data contoh) ditampilkan apa adanya, tetapi dianggap belum bisa dipakai untuk WhatsApp.
+
+## Akun masuk dan jadwal kirim (2 Desember 2026)
+
+Permintaan pengguna; rinci di `pemasok-masuk.md`.
+
+- Kolom baru **Akun masuk**: badge "Aktif" atau "Nonaktif", atau teks "Belum ada akun", dengan tautan "Atur akun" atau "Buat akun masuk" ke `/pemasok/{pemasok}/akun`. HP: baris yang sama di bawah daftar barang.
+- Di bawah nomor WhatsApp: "Kirim {jadwal kirim}" bila jadwal diisi pemasok atau pemilik.
+- Form Ubah pemasok punya kolom opsional **Jadwal kirim** (saran: pemilik juga boleh mengisinya).
+- Hapus pemasok juga menonaktifkan akun masuknya dan mengeluarkannya dari semua perangkat.

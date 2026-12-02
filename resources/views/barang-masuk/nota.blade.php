@@ -1,5 +1,10 @@
-{{-- Satu nota barang masuk, hanya dibaca (barang-masuk.md "Halaman nota"). Khusus pemilik karena memuat harga beli. --}}
+{{--
+    Satu nota barang masuk, hanya dibaca. Pemilik (barang-masuk.md "Halaman nota") dan pemasok untuk notanya sendiri
+    (pemasok-masuk.md "Riwayat kiriman"; tanpa nama pencatat).
+--}}
 @php
+    $kembali ??= ['url' => route('barang-masuk'), 'label' => 'Barang masuk'];
+    $tampilPencatat ??= true;
     $kolom = [
         'Barang',
         ['label' => 'Jumlah', 'kanan' => true],
@@ -11,13 +16,13 @@
 <x-app-shell :judul="$nota->judul()">
     <div class="s-riwayat">
         <x-page-head :judul="$nota->judul()" subjudul="Barang yang dicatat dari nota pemasok ini."
-            :kembali="['url' => route('barang-masuk'), 'label' => 'Barang masuk']" />
+            :kembali="$kembali" />
 
         <section class="s-kartu s-riwayat__ringkas" aria-label="Ringkasan nota">
             <div class="s-riwayat__barang">
                 <span class="s-riwayat__nama">
                     <strong>{{ $nota->pemasok->nama }}</strong>
-                    <span>{{ $nota->teksTanggal() }}, dicatat oleh {{ $nota->pencatat?->namaPendek() ?? '-' }}</span>
+                    <span>{{ $nota->teksTanggal() }}@if ($tampilPencatat), dicatat oleh {{ $nota->pencatat?->namaPendek() ?? '-' }}@endif</span>
                 </span>
             </div>
             <p class="s-riwayat__angka">

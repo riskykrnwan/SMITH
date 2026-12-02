@@ -39,6 +39,12 @@ class PenggunaFactory extends Factory
         return $this->state(['peran' => Pengguna::PEKERJA, 'jabatan' => 'Kasir']);
     }
 
+    /** Akun pemasok; isi toko_id dan pemasok_id dari pemasoknya. */
+    public function pemasok(): static
+    {
+        return $this->state(['peran' => Pengguna::PEMASOK, 'jabatan' => null]);
+    }
+
     public function nonaktif(): static
     {
         return $this->state(['status' => 'nonaktif']);
