@@ -1,6 +1,6 @@
 # SMITH — aturan proyek untuk Claude Code
 
-SMITH adalah aplikasi web pencatatan penjualan dan stok untuk toko kebutuhan harian, kelontong, sembako, dan minimarket. Pekerja mencatat penjualan dari HP, pemilik melihat sisa stok dan rekap dari mana saja. Satu web untuk HP, tablet, dan laptop. Dua peran: **pemilik** dan **pekerja**.
+SMITH adalah aplikasi web pencatatan penjualan dan stok untuk toko kebutuhan harian, kelontong, sembako, dan minimarket. Pekerja mencatat penjualan dari HP, pemilik melihat sisa stok dan rekap dari mana saja. Satu web untuk HP, tablet, dan laptop. Tiga peran yang punya akun: pemilik, pekerja, dan pemasok. Pelanggan memesan tanpa akun.
 
 Proyek ini dipakai untuk dua mata kuliah (MIS dan Kewirausahaan) dengan studi kasus yang sama. Implementasi memakai **Laravel + Blade + Bootstrap 5**.
 
@@ -54,6 +54,7 @@ Polanya sudah terpasang di kerangka global (`layouts/dasar.blade.php`, `x-app-sh
 
 - **Pemilik:** semua menu. Grup "Harian": Beranda, Catat jual, Pesanan online, Sisa stok, Barang masuk, Pesan ke pemasok, Rekap harian. Grup "Kelola toko": Data barang, Catatan toko, Retur dan penyesuaian, Pemasok, Pengaturan.
 - **Pekerja:** **Catat jual**, **Pesanan online** (lihat dan proses), **Sisa stok**, dan **Catatan toko** (baca saja), ditambah halaman **Riwayat** satu barang yang dibuka dari Sisa stok. Harga beli, data barang, rekap uang, dan pengaturan tidak terlihat dan rutenya ditolak di sisi server (middleware/policy), bukan hanya disembunyikan di menu. Setelah masuk, pemilik mendarat di Beranda dan pekerja di Catat jual.
+- **Pemasok:** akunnya dibuat pemilik dari halaman Pemasok (satu akun untuk satu pemasok di satu toko); pemilik bisa mengubah nama pengguna, kata sandi, dan status akunnya. Menunya hanya **Sisa stok** (barang yang pemasok langganannya adalah dia), **Riwayat kiriman** (nota barang masuk dari dia), dan **Profil pemasok** (hanya nomor WhatsApp dan jadwal kirim; nama diubah pemilik). Tidak melihat harga jual, penjualan, riwayat barang, atau data pemasok lain. Rute lain ditolak 403 di server, dan data difilter ke `pemasok_id` akunnya di server. Setelah masuk, pemasok mendarat di Sisa stok. Rinci di `docs/desain/layar/pemasok-masuk.md`.
 - **Pelanggan (tamu):** hanya halaman toko publik `/toko/{slug}` untuk memesan dan melihat status pesanannya (kode + nomor HP). Tidak punya akun.
 - Setiap penjualan tercatat atas nama pekerja yang menyimpannya. Penjualan yang salah bisa dibatalkan setelah disimpan (status "Dibatalkan", stok dikembalikan).
 
