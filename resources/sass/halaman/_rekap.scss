@@ -1,5 +1,6 @@
-// Rekap harian (layar/rekap.md) dan halaman cetaknya. Nilai dari sumber-canvas/App.src.html (onRekap).
-// Laptop dan tablet: tiga kartu statistik, lalu dua kartu sejajar yang membungkus. HP: semuanya bertumpuk.
+// Rekap harian sampai tahunan (layar/rekap.md) dan halaman cetaknya. Nilai dari sumber-canvas/App.src.html (onRekap).
+// Laptop dan tablet: tab periode dan tombol periode sebaris, empat kartu statistik, grafik, lalu kartu yang
+// membungkus. HP: semuanya bertumpuk; tab bisa digeser bila tidak muat.
 
 .s-rekap {
   &__isi,
@@ -18,7 +19,8 @@
   }
 
   &__laku,
-  &__perlu {
+  &__perlu,
+  &__pesanan {
     display: flex;
     flex: 1 1 340px;
     flex-direction: column;
@@ -27,6 +29,60 @@
 
   &__laku { gap: 14px; }
   &__perlu { gap: 12px; }
+
+  &__pesanan {
+    flex-basis: 260px;
+    gap: 12px;
+  }
+
+  // Paling laris: "30 botol, 2 transaksi" kecil di bawah bilah.
+  &__rincian {
+    color: $teks-sekunder;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Keterangan rentang pembanding kecil di bawah persentase (laptop dan tablet; HP memakai catatan berbaris x-stat).
+  @include media-breakpoint-up(md) {
+    &__stat .s-stat__catatan {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+  }
+
+  // Tab Harian sampai Tahunan dan tombol periode (sebelumnya, tanggal, berikutnya).
+  &__atur {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  &__tab {
+    min-width: 0;
+  }
+
+  &__grafik {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  // Empat kartu statistik: dua kolom di tablet (tidak tiga ditambah satu), empat kolom di laptop.
+  @include media-breakpoint-between(md, lg) {
+    &__stat.s-stat-grup {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @include media-breakpoint-up(lg) {
+    &__stat.s-stat-grup {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
 
   &__pesan {
     margin-bottom: 20px;
@@ -44,22 +100,30 @@
     }
   }
 
-  // Di HP tombol tanggal tetap tampil di bawah judul (tanggal harus bisa diganti); "Unduh rekap" hanya di
-  // laptop dan tablet, sesuai desain dan 00-kerangka.md.
+}
+
+// Tombol periode: panah sebelumnya, tombol tanggal (pemilih tanggal), panah berikutnya. HP: selebar layar.
+.s-rekap-periode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
   @include media-breakpoint-down(md) {
-    &__kepala {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 20px;
+    width: 100%;
+  }
 
-      .s-kepala-halaman__aksi {
-        display: flex;
+  &__pilih {
+    @include media-breakpoint-down(md) {
+      flex: 1;
+      min-width: 0;
+
+      .s-tombol-tanggal {
+        justify-content: center;
+        width: 100%;
+        padding: 0 10px;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
-    }
-
-    &__unduh {
-      display: none !important;
     }
   }
 }

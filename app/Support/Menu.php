@@ -26,7 +26,7 @@ class Menu
         'stok' => ['Sisa stok', 'stok.index', 'package', ['stok.*']],
         'barang-masuk' => ['Barang masuk', 'barang-masuk', 'tray-arrow-down', ['barang-masuk', 'barang-masuk.*']],
         'pesan-pemasok' => ['Pesan ke pemasok', 'pesan-pemasok', 'chat-circle-text', ['pesan-pemasok']],
-        'rekap' => ['Rekap harian', 'rekap', 'chart-bar', ['rekap']],
+        'rekap' => ['Rekap', 'rekap', 'chart-bar', ['rekap']],
         'barang' => ['Data barang', 'barang.index', 'tag', ['barang.*']],
         'catatan' => ['Catatan toko', 'catatan.index', 'book-open-text', ['catatan.*']],
         'penyesuaian' => ['Retur dan penyesuaian', 'penyesuaian', 'arrow-counter-clockwise', ['penyesuaian', 'penyesuaian.*']],

@@ -531,7 +531,8 @@ Semua alur berjalan dalam satu `DB::transaction`. Baris `barang` dikunci (`lockF
 - **Perlu dipesan** = barang dengan status `Menipis` atau `Habis`. Lencana menu "Sisa stok" dan kartu "Perlu dipesan" memakai hitungan ini.
 - **Pesan ke pemasok**: barang yang perlu dipesan, dikelompokkan menurut `pemasok_id`. Barang tanpa pemasok masuk kelompok "Tanpa pemasok".
 - **Penjualan hari ini** = jumlah `penjualan.total` berstatus `tersimpan` pada hari itu. **Barang masuk** = jumlah `nota_masuk.total` hari itu. **Selisih uang** = penjualan − barang masuk (bukan laba; teks "belum dikurangi sewa, listrik, gaji" wajib tampil).
-- **Rincian per metode bayar** (Beranda, Rekap harian, tahap 6) = jumlah `penjualan.total` dan banyak transaksi berstatus `tersimpan` pada hari itu, dikelompokkan menurut `metode_bayar` (Tunai, QRIS, Transfer; null = "Belum tercatat"). Jumlah semua kelompok = Penjualan hari itu.
+- **Rekap per periode** (`layar/rekap.md`): angka yang sama untuk harian, mingguan (Senin sampai Minggu), bulanan, dan tahunan, dihitung dengan SUM, COUNT, dan GROUP BY di database. Pesanan online selesai menurut `penjualan.waktu`, dibatalkan menurut `pesanan.updated_at`. Laba kotor tidak dihitung (Keputusan 8).
+- **Rincian per metode bayar** (Beranda, Rekap, tahap 6) = jumlah `penjualan.total` dan banyak transaksi berstatus `tersimpan` pada hari itu (Rekap: pada periode itu), dikelompokkan menurut `metode_bayar` (Tunai, QRIS, Transfer; null = "Belum tercatat"). Jumlah semua kelompok = Penjualan hari itu.
 - **Kembalian** = `uang_diterima` − `total` (hanya tunai; tidak disimpan).
 - **Grafik 7 hari** = penjualan `tersimpan` dikelompokkan per tanggal, tujuh hari terakhir.
 - **Paling sering dibeli** = jumlah penjualan `tersimpan` yang memuat barang itu, hari terpilih.
@@ -555,7 +556,7 @@ Semua alur berjalan dalam satu `DB::transaction`. Baris `barang` dikunci (`lockF
 | Sisa stok pemasok | `barang`, `satuan`, `kategori`, `toko` (difilter `barang.pemasok_id`) | |
 | Riwayat kiriman pemasok | `nota_masuk`, `item_nota_masuk`, `barang`, `satuan` (difilter `nota_masuk.pemasok_id`) | |
 | Profil pemasok | `pemasok` | `pemasok.no_whatsapp`, `pemasok.jadwal_kirim` |
-| Rekap harian | `penjualan`, `item_penjualan`, `nota_masuk`, `barang` | |
+| Rekap (harian sampai tahunan) | `penjualan`, `item_penjualan`, `nota_masuk`, `barang`, `pesanan` | |
 | Data barang, Tambah barang | `barang`, `kategori`, `satuan`, `pemasok` | `barang`, `kategori`, `satuan`, `pemasok` |
 | Retur dan penyesuaian | `penyesuaian`, `barang` | `penyesuaian`, `riwayat_stok`, `barang.stok_jual` |
 | Pemasok | `pemasok`, `barang` | `pemasok` |

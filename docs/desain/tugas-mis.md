@@ -12,7 +12,7 @@ Lihat `keamanan.md` (kontrol 1–5, enam risiko, kebijakan delapan butir) dan `l
 |---|---|---|
 | Master data | Data barang, Pemasok, Pengaturan (akun, toko, satuan, kategori), Catatan toko | `toko`, `pengguna`, `kategori`, `satuan`, `pemasok`, `barang`, `pengetahuan` |
 | Transaksi / operasional | Catat jual, Barang masuk, Retur dan penyesuaian, Pesanan online, Pesan ke pemasok | `penjualan`, `item_penjualan`, `nota_masuk`, `item_nota_masuk`, `penyesuaian`, `pesanan`, `item_pesanan`, `riwayat_stok` |
-| Pelaporan | Beranda (dasbor), Rekap harian, Sisa stok, Riwayat barang | dibaca dari tabel transaksi + `barang` |
+| Pelaporan | Beranda (dasbor), Rekap (harian, mingguan, bulanan, tahunan), Sisa stok, Riwayat barang | dibaca dari tabel transaksi + `barang` |
 
 Semua modul memakai satu database MySQL. Perubahan stok hanya lewat `StokService`.
 
@@ -33,7 +33,7 @@ flowchart LR
   L[(riwayat_stok + barang.stok_jual)]
   subgraph Laporan
     D[Beranda dasbor]
-    K[Rekap harian]
+    K[Rekap harian sampai tahunan]
     T[Sisa stok dan Riwayat]
     Q[Pesan ke pemasok]
   end

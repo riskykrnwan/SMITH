@@ -242,7 +242,7 @@ class PembayaranTest extends TestCase
         $this->assertCount(3, $kemarin); // tanpa "Belum tercatat" bila tidak ada
 
         $this->actingAs($this->toko['pemilik'])->get(route('rekap.cetak'))->assertOk()
-            ->assertSeeInOrder(['Ringkasan uang', 'Pembayaran', 'Tunai', 'Rp46.000', 'QRIS', 'Rp36.000', 'Transfer', 'Rp14.000', 'Belum tercatat', 'Rp42.000', 'Paling sering dibeli']);
+            ->assertSeeInOrder(['Ringkasan uang', 'Pembayaran', 'Tunai', 'Rp46.000', 'QRIS', 'Rp36.000', 'Transfer', 'Rp14.000', 'Belum tercatat', 'Rp42.000', 'Paling laris']);
     }
 
     public function test_beranda_menampilkan_pembayaran_hari_ini(): void

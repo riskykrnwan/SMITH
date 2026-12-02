@@ -122,7 +122,7 @@ class PemasokMasukTest extends TestCase
         return [
             'Catat jual' => ['get', '/jual'],
             'Simpan penjualan' => ['post', '/jual'],
-            'Rekap harian' => ['get', '/rekap'],
+            'Rekap' => ['get', '/rekap'],
             'Beranda' => ['get', '/beranda'],
             'Pengaturan' => ['get', '/pengaturan'],
             'Ubah akun pemilik' => ['put', '/pengaturan/akun'],
@@ -163,7 +163,7 @@ class PemasokMasukTest extends TestCase
         $this->sebagaiAgen()->get('/rekap')->assertForbidden()
             ->assertSeeText('Halaman ini tidak tersedia')
             ->assertSeeText('Akun Anda (Pemasok) tidak punya akses ke')
-            ->assertSee('<strong>Rekap harian</strong>', false)
+            ->assertSee('<strong>Rekap</strong>', false)
             ->assertSeeText('Kembali ke Sisa stok')
             ->assertSee('href="'.route('pemasok-saya.kiriman').'"', false);
     }

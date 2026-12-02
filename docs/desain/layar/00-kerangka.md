@@ -15,7 +15,7 @@ Logo di sidebar: `aset/logo-smith.svg` 36px + teks "SMITH" 18px/800, spasi huruf
 
 ## Isi menu
 
-Grup **Harian**: Beranda, Catat jual, **Pesanan online** (lencana jumlah pesanan Baru, `shopping-bag`), Sisa stok (lencana 3), Barang masuk, Pesan ke pemasok, Rekap harian.
+Grup **Harian**: Beranda, Catat jual, **Pesanan online** (lencana jumlah pesanan Baru, `shopping-bag`), Sisa stok (lencana 3), Barang masuk, Pesan ke pemasok, Rekap (dulu "Rekap harian"; sejak 2 Desember 2026 berisi tab Harian, Mingguan, Bulanan, Tahunan, `rekap.md`).
 Grup **Kelola toko**: Data barang, **Catatan toko** (`book-open-text`), Retur dan penyesuaian, Pemasok, Pengaturan.
 
 Pekerja: Catat jual, Pesanan online (dengan lencana), Sisa stok, Catatan toko (tanpa judul grup, tanpa lencana stok, tanpa kartu "Masa uji coba"). Halaman Riwayat dapat dibuka dari Sisa stok.
@@ -73,7 +73,7 @@ Saran, bukan bagian desain. Pemilik mendarat di Beranda, pekerja di Catat jual.
 | Nota barang masuk (baca saja) | `/barang-masuk/{nota}` | pemilik |
 | Pencarian (JSON) | `/cari` | pemilik, pekerja (hasil dibatasi) |
 | Pesan ke pemasok | `/pesan-pemasok` | pemilik |
-| Rekap harian | `/rekap` | pemilik |
+| Rekap (harian, mingguan, bulanan, tahunan) | `/rekap?periode=...&tanggal=...`, cetak `/rekap/cetak` | pemilik |
 | Data barang | `/barang` | pemilik |
 | Tambah / ubah barang | `/barang/tambah`, `/barang/{id}/ubah` | pemilik |
 | Retur dan penyesuaian | `/penyesuaian` | pemilik |

@@ -26,7 +26,7 @@ class KerangkaTest extends TestCase
         $respons = $this->actingAs($this->toko['pemilik'])->get('/beranda')->assertOk();
 
         $respons->assertSeeInOrder(['Harian', 'Beranda', 'Catat jual', 'Pesanan online', 'Sisa stok', 'Barang masuk',
-            'Pesan ke pemasok', 'Rekap harian', 'Kelola toko', 'Data barang', 'Catatan toko', 'Retur dan penyesuaian',
+            'Pesan ke pemasok', 'Rekap', 'Kelola toko', 'Data barang', 'Catatan toko', 'Retur dan penyesuaian',
             'Pemasok', 'Pengaturan']);
         $respons->assertSee('href="'.route('rekap').'"', false);
     }
@@ -123,7 +123,7 @@ class KerangkaTest extends TestCase
             ->assertSee('Akses ditolak')
             ->assertSee('Halaman ini khusus pemilik')
             ->assertSee('Akun Anda (Pekerja) tidak punya akses ke', false)
-            ->assertSee('<strong>Rekap harian</strong>', false)
+            ->assertSee('<strong>Rekap</strong>', false)
             ->assertSee('Kembali ke Catat jual')
             ->assertSee('Kode 403. Percobaan ini tercatat.')
             ->assertSee('Catatan toko'); // menu pekerja tetap tampil

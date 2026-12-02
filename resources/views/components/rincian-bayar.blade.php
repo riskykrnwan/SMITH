@@ -1,6 +1,6 @@
 {{--
     Rincian penjualan per metode bayar (tahap 6): Tunai, QRIS, Transfer, dan "Belum tercatat" bila ada.
-    Data dari BerandaService::penjualanPerMetode() (dipakai Beranda dan Rekap harian, satu rumus).
+    Data dari BerandaService::penjualanPerMetode() (dipakai Beranda dan Rekap, satu rumus: penjualanPerMetodeAntara).
     Laptop dan tablet: kotak sebaris; HP: dua kolom.
     Contoh:
         <x-rincian-bayar :rincian="$perMetode" judul="Pembayaran hari ini" />

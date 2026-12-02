@@ -59,7 +59,7 @@ Siapkan tiga jendela: **pemilik** di laptop, **pembeli** di jendela Incognito at
 9. **Pemilik, Pesan ke pemasok**: ubah jumlah, isi pesan ikut berubah, tekan "Kirim lewat WhatsApp" (membuka wa.me ke nomor contoh; pesan tidak terkirim sendiri).
 10. **Pemilik, Barang masuk**: catat nota 2 karton Minyak goreng, lihat stok bertambah 24 botol.
 11. **Pemilik, Retur dan penyesuaian**: retur 1 botol bocor, tunjukkan kotak "Stok berubah dari X menjadi Y".
-12. **Pemilik, Rekap harian**: penjualan (termasuk pesanan online dan penjualan kasir), barang masuk, selisih uang, rincian metode bayar, lalu "Unduh rekap" (halaman cetak, simpan sebagai PDF).
+12. **Pemilik, Rekap**: tab Harian, lalu Mingguan, Bulanan, dan Tahunan. Penjualan dan transaksi dengan perbandingan ke periode sebelumnya, grafik, barang masuk, selisih uang, rincian metode bayar, pesanan online, lalu "Unduh rekap" (halaman cetak periode itu, simpan sebagai PDF).
 
 Bonus: Daftar toko baru dari `/daftar` untuk menunjukkan Panduan awal empat langkah (perhatikan batas 3 pendaftaran per jam per IP).
 
@@ -78,7 +78,7 @@ Bonus: Daftar toko baru dari `/daftar` untuk menunjukkan Panduan awal empat lang
 | Catatan toko | Pemilik tulis, pekerja baca | SOP dan tanya jawab, cari dan saring |
 | Barang masuk | Pemilik | Nota pemasok, konversi satuan beli ke jual |
 | Pesan ke pemasok | Pemilik | Barang di bawah batas per pemasok, pesan WhatsApp |
-| Rekap harian | Pemilik | Uang dan barang per hari, metode bayar, cetak |
+| Rekap | Pemilik | Uang dan barang per hari, minggu, bulan, atau tahun, metode bayar, grafik, cetak |
 | Data barang | Pemilik | Tambah, ubah, hapus barang; ikon otomatis per kategori |
 | Retur dan penyesuaian | Pemilik | Retur, rusak, hitung ulang |
 | Pemasok | Pemilik | Tambah, ubah, hapus pemasok |

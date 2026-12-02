@@ -1,6 +1,6 @@
-// Rekap harian: tombol tanggal dan halaman cetak (docs/desain/layar/rekap.md keputusan 2 dan 3).
+// Rekap: tombol periode (pemilih tanggal) dan halaman cetak (docs/desain/layar/rekap.md keputusan 2 dan 3).
 
-// Tombol tanggal membuka pemilih tanggal peramban. Begitu tanggal dipilih, rekap tanggal itu dimuat
+// Tombol periode membuka pemilih tanggal peramban. Begitu tanggal dipilih, rekap periode yang memuat tanggal itu dimuat
 // (form GET; keadaan memuat dari komponen.js dan bilah muat dari kerangka.js).
 document.querySelectorAll('[data-s-pilih-tanggal]').forEach((form) => {
     const tombol = form.querySelector('[data-s-pilih-tanggal-buka]');

@@ -10,6 +10,19 @@
     --s-jarak: 8px;
   }
 
+  // Lebih dari 12 batang (Rekap: 24 jam, 31 tanggal): jarak rapat; label dijarangkan di data dan boleh melebar.
+  &--rapat {
+    --s-jarak: 4px;
+
+    @include media-breakpoint-down(md) {
+      --s-jarak: 2px;
+    }
+  }
+
+  &--rapat &__label span {
+    overflow: visible;
+  }
+
   &__area {
     position: relative;
     height: 260px;

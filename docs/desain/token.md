@@ -77,7 +77,7 @@ Hampir tanpa bayangan. Kartu dibedakan dari latar lewat warna, bukan bayangan.
 
 Phosphor Icons. Ikon menu, ubin kartu, dan tombol aksi memakai gaya **duotone** 20–24px. Panah, chevron, plus, silang, dan tombol menu memakai gaya **bold** 16–20px. Ikon alat di top bar (`bell`, `question`) dan `barcode` di kolom cari memakai gaya **regular**. Warna ikon mengikuti `currentColor`.
 
-Ikon menu (duotone): Beranda `squares-four`, Catat jual `receipt`, Sisa stok `package`, Barang masuk `tray-arrow-down`, Pesan ke pemasok `chat-circle-text`, Rekap harian `chart-bar`, Data barang `tag`, Retur dan penyesuaian `arrow-counter-clockwise`, Pemasok `truck`, Pengaturan `gear-six`.
+Ikon menu (duotone): Beranda `squares-four`, Catat jual `receipt`, Sisa stok `package`, Barang masuk `tray-arrow-down`, Pesan ke pemasok `chat-circle-text`, Rekap `chart-bar`, Data barang `tag`, Retur dan penyesuaian `arrow-counter-clockwise`, Pemasok `truck`, Pengaturan `gear-six`.
 
 Ikon lain yang dipakai: `download-simple` (Unduh rekap), `paper-plane-tilt` (Kirim lewat WhatsApp), `info` (kotak penjelasan), `shopping-bag`, `money` (kartu Penjualan), `scales` (kartu Selisih uang), `calendar-blank` (tombol tanggal), `magnifying-glass`, `caret-down`, `caret-left`, `caret-double-left`, `caret-double-right`, `list`, `plus`, `x`, `check`, `storefront`, `warning`. Nama persisnya bisa dicari di `sumber-canvas/*.src.html` (cari `__ICD_` untuk duotone dan `<!--IC:` untuk gaya lain).
 

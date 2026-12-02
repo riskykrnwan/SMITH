@@ -46,7 +46,7 @@ import './penyesuaian';
 import './panduan';
 import './landing';
 
-// Layar Rekap harian dan halaman cetaknya.
+// Layar Rekap (harian sampai tahunan) dan halaman cetaknya.
 import './rekap';
 
 // Masuk (hitung mundur keadaan terkunci) dan lembar "Sesi berakhir".

@@ -18,8 +18,8 @@ use Illuminate\Support\Str;
  *
  * - Hanya penjualan berstatus tersimpan yang dihitung (kecuali daftar "Penjualan terakhir", yang menampilkan statusnya).
  * - "Hari ini" dan tujuh hari terakhir dihitung dalam zona waktu aplikasi (Asia/Jakarta, Keputusan 16).
- * - "Hari ini" bisa diganti lewat konstruktor: Rekap harian (RekapService) memakai kelas ini dengan tanggal terpilih,
- *   supaya rumus penjualan, barang masuk, perlu dipesan, dan paling sering dibeli hanya ditulis sekali.
+ * - "Hari ini" bisa diganti lewat konstruktor. Rekap (RekapService) memakai rumus per metode bayar
+ *   (penjualanPerMetodeAntara) dan daftar perlu dipesan dari kelas ini.
  * - Setiap query dibatasi toko_id secara eksplisit, selain global scope, supaya data toko lain tidak ikut terhitung.
  */
 class BerandaService
@@ -79,11 +79,22 @@ class BerandaService
      */
     public function penjualanPerMetode(): array
     {
+        return self::penjualanPerMetodeAntara($this->tokoId, $this->hariIni, $this->besok);
+    }
+
+    /**
+     * Rincian per metode bayar untuk rentang waktu mana pun ($mulai ikut, $selesai tidak), satu query GROUP BY.
+     * Dipakai Beranda (hari ini) dan Rekap (harian sampai tahunan).
+     *
+     * @return array<int, array{kunci: string, label: string, total: int, transaksi: int}>
+     */
+    public static function penjualanPerMetodeAntara(int $tokoId, Carbon $mulai, Carbon $selesai): array
+    {
         $per = Penjualan::query()
-            ->where('penjualan.toko_id', $this->tokoId)
+            ->where('penjualan.toko_id', $tokoId)
             ->where('status', Penjualan::TERSIMPAN)
-            ->where('waktu', '>=', $this->hariIni)
-            ->where('waktu', '<', $this->besok)
+            ->where('waktu', '>=', $mulai)
+            ->where('waktu', '<', $selesai)
             ->selectRaw('metode_bayar, SUM(total) as jumlah, COUNT(*) as transaksi')
             ->groupBy('metode_bayar')
             ->get()
@@ -206,7 +217,7 @@ class BerandaService
 
     /**
      * Jumlah penjualan tersimpan berbeda yang memuat barang itu, dalam $hari hari yang berakhir pada "hari ini"
-     * (Beranda: 7 hari; Rekap harian: 1 hari). Terbanyak dulu, lalu nama.
+     * (Beranda: 7 hari). Terbanyak dulu, lalu nama. Rekap memakai RekapService::palingSeringDibeli (menurut jumlah).
      * Barang yang sudah dihapus tidak ditampilkan (sama dengan tabel analisis).
      *
      * @return Collection<int, array{barang: Barang, transaksi: int}>

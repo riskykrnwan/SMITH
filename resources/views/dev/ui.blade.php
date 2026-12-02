@@ -48,7 +48,7 @@
         ['package', 'Sisa stok'],
         ['tray-arrow-down', 'Barang masuk'],
         ['chat-circle-text', 'Pesan ke pemasok'],
-        ['chart-bar', 'Rekap harian'],
+        ['chart-bar', 'Rekap'],
         ['tag', 'Data barang'],
         ['arrow-counter-clockwise', 'Retur dan penyesuaian'],
         ['truck', 'Pemasok'],

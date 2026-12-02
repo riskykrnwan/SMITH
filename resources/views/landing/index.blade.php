@@ -94,7 +94,7 @@
                             <span class="s-landing-layar__menu">Sisa stok<b class="s-landing-layar__lencana">3</b></span>
                             <span class="s-landing-layar__menu">Barang masuk</span>
                             <span class="s-landing-layar__menu">Pesan ke pemasok</span>
-                            <span class="s-landing-layar__menu">Rekap harian</span>
+                            <span class="s-landing-layar__menu">Rekap</span>
                         </div>
                         <div class="s-landing-layar__isi">
                             <span class="s-landing-layar__sapa">Selamat pagi</span>

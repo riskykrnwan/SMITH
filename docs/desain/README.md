@@ -34,7 +34,7 @@ Mulai dari `../../CLAUDE.md` di root repositori, lalu `urutan-kerja.md`.
 | Riwayat satu barang | pemilik, pekerja | `layar/riwayat.md` | `RiwayatHP`, `RiwayatTablet`, `RiwayatLaptop` |
 | Barang masuk | pemilik | `layar/barang-masuk.md` | `BarangMasukHP`, `BarangMasukTablet`, `BarangMasukLaptop`, `PemasokBaruHP` |
 | Pesan ke pemasok | pemilik | `layar/pesan-pemasok.md` | `PesanHP`, `PesanTablet`, `PesanLaptop` |
-| Rekap harian | pemilik | `layar/rekap.md` | `RekapHP`, `RekapTablet`, `RekapLaptop` |
+| Rekap (harian, mingguan, bulanan, tahunan) | pemilik | `layar/rekap.md` | `RekapHP`, `RekapTablet`, `RekapLaptop` (desain awal: harian saja) |
 | Data barang, Tambah barang | pemilik | `layar/data-barang.md` | `BarangHP`, `BarangTablet`, `BarangLaptop`, `TambahBarangHP`, `TambahBarangTablet`, `TambahBarangLaptop`, `TambahSatuanLaptop` |
 | Retur dan penyesuaian | pemilik | `layar/retur-penyesuaian.md` | `ReturHP`, `ReturTablet`, `ReturLaptop` |
 | Pemasok | pemilik | `layar/pemasok.md` | `PemasokHP`, `PemasokTablet`, `PemasokLaptop` |
