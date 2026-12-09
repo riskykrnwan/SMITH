@@ -1,58 +1,65 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SMITH
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Sistem Manajemen Informasi Toko Harian.** Aplikasi web untuk mencatat stok dan penjualan toko kebutuhan harian (kelontong, sembako, minimarket kecil). Satu tampilan responsif yang bisa dipakai di HP, tablet, dan laptop.
 
-## About Laravel
+Studi kasus: Toko Harian Mutia, Pasar Tuah Sarumpun KM 4, Perawang, Kab. Siak, Riau.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Proyek ini dikerjakan untuk mata kuliah Sistem Informasi Manajemen (SIM), Kewirausahaan TI, dan Manajemen Basis Data (MBD), UIN Sultan Syarif Kasim Riau.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Stok barang**: sisa stok, riwayat stok, barang dengan stok menipis, foto barang dan kategori.
+- **Barang masuk**: pencatatan belanja dari pemasok.
+- **Kasir**: pencatatan penjualan, pilihan metode bayar, hitung kembalian, cetak struk, dan pindai barcode lewat kamera.
+- **Rekap**: ringkasan harian, mingguan, bulanan, dan tahunan.
+- **Pemasok**: login sendiri untuk melihat sisa stok barangnya, riwayat kiriman, dan profil; kiriman barang dari pemasok dicatat dan diterima oleh toko.
+- **Pemberitahuan**: peringatan saat stok menipis.
+- **Katalog dan pesanan online** untuk pembeli.
+- **Catatan** untuk pengetahuan internal toko.
+- **Keamanan**: login berperan, pembatasan percobaan kata sandi, sesi berakhir otomatis, halaman 403 dan 404.
 
-## Learning Laravel
+## Teknologi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Laravel, Blade, Bootstrap 5, Sass, Vite, dan MySQL.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Menjalankan di laptop
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Syarat: PHP, Composer, Node.js, dan MySQL (cara termudah: Laragon di Windows).
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```powershell
+git clone https://github.com/riskykrnwan/SMITH.git
+cd SMITH
+composer install
+copy .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buat database kosong di MySQL, lalu atur `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di file `.env` milik sendiri (file ini tidak ikut ke GitHub). Setelah itu:
 
-## Contributing
+```powershell
+php artisan migrate
+npm install
+npm run dev
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Buka aplikasi lewat alamat yang dilayani server lokal (di Laragon biasanya `smith.test`).
 
-## Code of Conduct
+Menjalankan pengujian:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```powershell
+php artisan test
+```
 
-## Security Vulnerabilities
+## Dokumentasi
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Folder | Isi |
+|---|---|
+| `docs/desain/` | Desain sistem: database, keamanan, dan rancangan tiap layar |
+| `docs/mbd/` | Tugas besar MBD: database `db_smith`, file SQL, ERD, dan flowchart |
+| `docs/laporan/` | Bahan laporan tugas |
 
-## License
+## Bekerja bareng
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Jangan commit file `.env`, password, atau token.
+- Kerjakan perubahan di branch sendiri (`git checkout -b nama-fitur`), lalu buka pull request ke `main`.
+- Sebelum mulai kerja, jalankan `git pull`.
