@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\KabariOtomatisRequest;
 use App\Http\Requests\SimpanPemasokRequest;
 use App\Models\Barang;
 use App\Models\Pemasok;
@@ -34,6 +35,7 @@ class PemasokController extends Controller
             'jadwal' => $p->jadwal_kirim,
             // Akun masuk pemasok (layar/pemasok-masuk.md): null = belum ada akun.
             'akun' => $p->akun?->status,
+            'kabari' => $p->kabari_otomatis,
             'barang' => $this->daftarBarang($barang->get($p->id, collect())->pluck('nama')->all()),
         ]);
 
@@ -80,6 +82,25 @@ class PemasokController extends Controller
         $kabar = "{$pemasok->nama} dihapus. Nota barang masuk lama tetap tersimpan.";
         if ($barang > 0) {
             $kabar .= " {$barang} barang sekarang belum punya pemasok tetap; pilih pemasoknya di Data barang.";
+        }
+
+        return redirect()->route('pemasok')->with('pemasok_kabar', $kabar);
+    }
+
+    /**
+     * Sakelar "Kabari otomatis saat stok menipis" (layar/pemasok.md). Bawaan mati. Pemasok baru benar-benar dikabari
+     * bila sakelar menyala dan akun masuknya aktif (PemberitahuanService::stokTurun).
+     */
+    public function kabari(KabariOtomatisRequest $request, Pemasok $pemasok): RedirectResponse
+    {
+        Gate::authorize('kelola', $pemasok);
+        $pemasok->forceFill(['kabari_otomatis' => $request->nyala()])->save();
+
+        $kabar = $pemasok->kabari_otomatis
+            ? "{$pemasok->nama} akan dikabari otomatis saat stok barangnya menipis atau habis."
+            : "{$pemasok->nama} tidak lagi dikabari otomatis.";
+        if ($pemasok->kabari_otomatis && ! $pemasok->akun?->aktif()) {
+            $kabar .= ' Pemberitahuan baru sampai setelah pemasok punya akun masuk yang aktif.';
         }
 
         return redirect()->route('pemasok')->with('pemasok_kabar', $kabar);

@@ -9,9 +9,12 @@ use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\CariController;
 use App\Http\Controllers\CatatanController;
 use App\Http\Controllers\JualController;
+use App\Http\Controllers\KirimanMasukController;
+use App\Http\Controllers\KirimBarangController;
 use App\Http\Controllers\PanduanController;
 use App\Http\Controllers\PemasokController;
 use App\Http\Controllers\PemasokSayaController;
+use App\Http\Controllers\PemberitahuanController;
 use App\Http\Controllers\PenyesuaianController;
 use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\PesananController;
@@ -69,6 +72,12 @@ Route::prefix('/toko/{toko:slug}')->name('toko.')->controller(TokoPublikControll
 Route::middleware(['auth', 'auth.session', 'aktif'])->group(function () {
     Route::post('/keluar', [MasukController::class, 'destroy'])->name('keluar');
 
+    // Pemberitahuan tersimpan (layar/pemberitahuan.md): semua peran, hanya milik pengguna yang masuk.
+    Route::get('/pemberitahuan', [PemberitahuanController::class, 'index'])->name('pemberitahuan');
+    Route::post('/pemberitahuan/baca-semua', [PemberitahuanController::class, 'bacaSemua'])->name('pemberitahuan.baca-semua');
+    Route::post('/pemberitahuan/{pemberitahuan}/buka', [PemberitahuanController::class, 'buka'])
+        ->whereNumber('pemberitahuan')->name('pemberitahuan.buka');
+
     // Pemasok (docs/desain/layar/pemasok-masuk.md): hanya tiga halaman ini dan Keluar. Data difilter ke pemasoknya
     // sendiri di PemasokSayaController, di atas global scope toko.
     Route::middleware('peran:pemasok')->prefix('/pemasok-saya')->name('pemasok-saya.')
@@ -78,6 +87,17 @@ Route::middleware(['auth', 'auth.session', 'aktif'])->group(function () {
             Route::get('/kiriman/{nota}', 'nota')->whereNumber('nota')->name('nota');
             Route::get('/profil', 'profil')->name('profil');
             Route::put('/profil', 'simpanProfil')->name('profil.simpan');
+        });
+
+    // Kirim barang (layar/kirim-barang.md): pemasok membuat, mengubah, dan membatalkan kirimannya sendiri.
+    Route::middleware('peran:pemasok')->prefix('/pemasok-saya/kirim')->name('pemasok-saya.kirim')
+        ->controller(KirimBarangController::class)->group(function () {
+            Route::get('/', 'create');
+            Route::post('/', 'store')->name('.simpan');
+            Route::get('/{kiriman}', 'show')->whereNumber('kiriman')->name('.show');
+            Route::get('/{kiriman}/ubah', 'edit')->whereNumber('kiriman')->name('.ubah');
+            Route::put('/{kiriman}', 'update')->whereNumber('kiriman')->name('.perbarui');
+            Route::post('/{kiriman}/batal', 'batal')->whereNumber('kiriman')->name('.batal');
         });
 
     // Pemilik dan pekerja. Pemasok ditolak 403 di semua rute ini.
@@ -102,6 +122,12 @@ Route::middleware(['auth', 'auth.session', 'aktif'])->group(function () {
         Route::get('/stok', [StokController::class, 'index'])->name('stok.index');
         Route::get('/stok/{barang}', [StokController::class, 'riwayat'])->name('stok.riwayat');
         Route::get('/catatan', [CatatanController::class, 'index'])->name('catatan.index');
+
+        // Kiriman masuk (layar/kiriman-masuk.md): pemilik dan pekerja. Koreksi harga hanya pemilik (TerimaKirimanRequest).
+        Route::get('/kiriman-masuk', [KirimanMasukController::class, 'index'])->name('kiriman-masuk.index');
+        Route::get('/kiriman-masuk/{kiriman}', [KirimanMasukController::class, 'show'])->whereNumber('kiriman')->name('kiriman-masuk.show');
+        Route::post('/kiriman-masuk/{kiriman}/terima', [KirimanMasukController::class, 'terima'])->whereNumber('kiriman')->name('kiriman-masuk.terima');
+        Route::post('/kiriman-masuk/{kiriman}/tolak', [KirimanMasukController::class, 'tolak'])->whereNumber('kiriman')->name('kiriman-masuk.tolak');
 
         // Khusus pemilik. Ditolak 403 di server untuk pekerja.
         Route::middleware('peran:pemilik')->group(function () {
@@ -136,6 +162,7 @@ Route::middleware(['auth', 'auth.session', 'aktif'])->group(function () {
             Route::get('/pemasok/{pemasok}/ubah', [PemasokController::class, 'edit'])->whereNumber('pemasok')->name('pemasok.edit');
             Route::put('/pemasok/{pemasok}', [PemasokController::class, 'update'])->whereNumber('pemasok')->name('pemasok.update');
             Route::delete('/pemasok/{pemasok}', [PemasokController::class, 'destroy'])->whereNumber('pemasok')->name('pemasok.destroy');
+            Route::put('/pemasok/{pemasok}/kabari', [PemasokController::class, 'kabari'])->whereNumber('pemasok')->name('pemasok.kabari');
             Route::controller(AkunPemasokController::class)->prefix('/pemasok/{pemasok}/akun')->whereNumber('pemasok')
                 ->name('pemasok.akun')->group(function () {
                     Route::get('/', 'edit');

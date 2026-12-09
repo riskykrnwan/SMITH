@@ -50,6 +50,9 @@ Mulai dari `../../CLAUDE.md` di root repositori, lalu `urutan-kerja.md`.
 | **Pengaturan pesanan online** | pemilik | `layar/pengaturan.md` bagian Tambahan | `baru/PengaturanOnlineLaptop` |
 | **Menu dengan item baru** | semua | `layar/00-kerangka.md` | `baru/MenuBaruHPBuka`, `baru/MenuBaruPekerjaHPBuka` |
 | **Pemasok yang masuk** (Sisa stok, Riwayat kiriman, Profil pemasok) dan akun masuk pemasok | pemasok; akun dibuat pemilik | `layar/pemasok-masuk.md` | Tidak ada (dibangun dengan token dan komponen yang ada) |
+| **Kirim barang** (kiriman dari pemasok) | pemasok | `layar/kirim-barang.md` | Tidak ada (pola Barang masuk) |
+| **Kiriman masuk** (terima atau tolak kiriman) | pemilik, pekerja (tanpa harga) | `layar/kiriman-masuk.md` | Tidak ada (pola Pesanan online dan Riwayat) |
+| **Pemberitahuan** (lonceng, daftar, stok menipis otomatis, Kabari otomatis di Pemasok) | semua | `layar/pemberitahuan.md` | Tidak ada |
 
 ## Hal yang perlu diketahui
 

@@ -1,6 +1,6 @@
 {{-- Pemasok (docs/desain/layar/pemasok.md). Khusus pemilik. --}}
 @php
-    $kolom = ['Nama', 'WhatsApp', 'Barang yang dipasok', 'Akun masuk', ['label' => 'Aksi', 'tersembunyi' => true]];
+    $kolom = ['Nama', 'WhatsApp', 'Barang yang dipasok', 'Akun masuk', 'Kabari otomatis', ['label' => 'Aksi', 'tersembunyi' => true]];
     $labelAkun = ['aktif' => ['Aktif', 'ok'], 'nonaktif' => ['Nonaktif', 'netral']];
 @endphp
 
@@ -61,6 +61,9 @@
                                     @endif
                                 </span>
                             </td>
+                            <td>
+                                @include('pemasok._kabari', ['p' => $p])
+                            </td>
                             <td class="s-tabel__aksi">
                                 <x-button varian="text" :href="route('pemasok.edit', $p['pemasok'])" aria-label="Ubah {{ $p['nama'] }}">Ubah</x-button>
                             </td>
@@ -91,6 +94,7 @@
                                             <a href="{{ route('pemasok.akun', $p['pemasok']) }}" aria-label="Buat akun masuk untuk {{ $p['nama'] }}">Buat akun masuk</a>
                                         @endif
                                     </span>
+                                    @include('pemasok._kabari', ['p' => $p])
                                 </span>
                                 <x-button varian="text" :href="route('pemasok.edit', $p['pemasok'])" aria-label="Ubah {{ $p['nama'] }}">Ubah</x-button>
                             </li>

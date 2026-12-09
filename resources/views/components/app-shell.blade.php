@@ -11,6 +11,8 @@
     $menu = new \App\Support\Menu($pengguna);
     $grup = $menu->grup();
     $pemberitahuan = $menu->pemberitahuan();
+    $belumDibaca = $menu->belumDibaca();
+    $tersimpan = $menu->terbaru();
     $peran = $pengguna->labelPeran();
     // Pemasok tidak memakai pencarian (rute cari menolak pemasok) dan tidak membuka Catatan toko.
     $pemasok = $pengguna->adalahPemasok();
@@ -101,23 +103,62 @@
                               data-bs-toggle="offcanvas" data-bs-target="#panel-cari" aria-controls="panel-cari" aria-label="Cari" />
                 @endunless
 
+                {{--
+                    Lonceng (layar/pemberitahuan.md): angka = pemberitahuan tersimpan yang belum dibaca; titik bila hanya ada
+                    hitungan (kiriman menunggu, pesanan baru, perlu dipesan). Membuka satu pemberitahuan = form POST yang
+                    menandainya sudah dibaca lalu membuka tujuannya.
+                --}}
                 <div class="dropdown">
+                    @php
+                        $ariaLonceng = collect([
+                            $belumDibaca > 0 ? $belumDibaca.' pemberitahuan belum dibaca' : null,
+                            ...collect($pemberitahuan)->pluck('teks'),
+                        ])->filter()->implode(', ');
+                    @endphp
                     <button type="button" class="s-btn s-btn--icon s-btn--bulat s-lonceng" data-bs-toggle="dropdown" aria-expanded="false"
-                            aria-label="{{ $pemberitahuan ? 'Pemberitahuan: '.collect($pemberitahuan)->pluck('teks')->implode(', ') : 'Pemberitahuan: belum ada' }}" title="Pemberitahuan">
+                            aria-label="Pemberitahuan: {{ $ariaLonceng ?: ($tersimpan->isEmpty() ? 'belum ada' : 'tidak ada yang baru') }}" title="Pemberitahuan">
                         <i class="ph ph-bell" aria-hidden="true"></i>
-                        @if ($pemberitahuan)
+                        @if ($belumDibaca > 0)
+                            <span class="s-lonceng__angka" aria-hidden="true" data-s-lonceng-angka>{{ $belumDibaca > 99 ? '99+' : $belumDibaca }}</span>
+                        @elseif ($pemberitahuan)
                             <span class="s-lonceng__titik" aria-hidden="true"></span>
                         @endif
                     </button>
-                    <div class="dropdown-menu dropdown-menu-end s-tarik">
+                    <div class="dropdown-menu dropdown-menu-end s-tarik s-tarik--lonceng">
                         <p class="s-tarik__kepala">Pemberitahuan</p>
-                        @forelse ($pemberitahuan as $p)
+                        @foreach ($pemberitahuan as $p)
                             <a class="dropdown-item s-tarik__item" href="{{ $p['url'] }}">
                                 <i class="ph-duotone ph-{{ $p['ikon'] }}" aria-hidden="true"></i>{{ $p['teks'] }}
                             </a>
-                        @empty
+                        @endforeach
+                        @if ($pemberitahuan && $tersimpan->isNotEmpty())
+                            <hr class="s-tarik__garis">
+                        @endif
+                        @foreach ($tersimpan as $t)
+                            <form method="POST" action="{{ route('pemberitahuan.buka', $t->id) }}">
+                                @csrf
+                                <button type="submit" @class(['dropdown-item', 's-tarik__kabar', 'is-baru' => ! $t->sudahDibaca()]) data-s-memuat-diam>
+                                    <i class="ph-duotone ph-{{ $t->ikon() }}" aria-hidden="true"></i>
+                                    <span class="s-tarik__kabar-teks">
+                                        <b>{{ $t->judul }}</b>
+                                        <span>{{ $t->isi }}</span>
+                                        <small>{{ $t->teksWaktu() }}@unless ($t->sudahDibaca()), belum dibaca @endunless</small>
+                                    </span>
+                                </button>
+                            </form>
+                        @endforeach
+                        @if (! $pemberitahuan && $tersimpan->isEmpty())
                             <p class="s-tarik__kosong">Belum ada pemberitahuan.</p>
-                        @endforelse
+                        @endif
+                        <div class="s-tarik__kaki">
+                            <a href="{{ route('pemberitahuan') }}" class="s-tarik__tautan">Lihat semua</a>
+                            @if ($belumDibaca > 0)
+                                <form method="POST" action="{{ route('pemberitahuan.baca-semua') }}">
+                                    @csrf
+                                    <button type="submit" class="s-tarik__tautan">Tandai semua sudah dibaca</button>
+                                </form>
+                            @endif
+                        </div>
                     </div>
                 </div>
 

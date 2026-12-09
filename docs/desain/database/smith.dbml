@@ -68,6 +68,7 @@ Table pemasok {
   nama varchar(120)
   no_whatsapp varchar(20) [null, note: 'Kosong bila pemasok ditambah lewat combobox']
   jadwal_kirim varchar(120) [null, note: 'Teks bebas, mis. Senin dan Kamis pagi']
+  kabari_otomatis boolean [note: 'Kabari otomatis saat stok menipis. Bawaan false, hanya pemilik']
   deleted_at timestamp [null, note: 'Soft delete: riwayat nota tetap utuh']
   created_at timestamp
   updated_at timestamp
@@ -86,6 +87,7 @@ Table barang {
   harga_jual bigint [note: 'unsigned']
   batas_pesan decimal(12,3) [note: 'Dalam satuan beli ("Pesan ulang kalau sisa")']
   stok_jual decimal(12,3) [note: 'CACHE sisa stok dalam satuan jual. Boleh negatif (lihat Keputusan 3). Hanya diubah oleh layanan stok']
+  status_diberitahukan varchar(10) [null, note: 'menipis, habis, atau null. Status stok terakhir yang sudah diberitahukan; hanya StokService']
   tampil_di_kasir boolean [note: 'Bawaan true']
   tampil_online boolean [note: 'Bawaan false. Bila true dan stok ada, barang tampil di halaman toko publik (Tugas 10)']
   foto_path varchar(255) [null, note: 'Kosong = ikon otomatis dari kategori']
@@ -217,6 +219,60 @@ Table pengetahuan {
   updated_at timestamp
 }
 
+Table kiriman {
+  id bigint [pk]
+  toko_id bigint
+  pemasok_id bigint
+  dikirim_oleh bigint [note: 'Akun pemasok']
+  nomor_surat_jalan varchar(60) [note: 'Menjadi nota_masuk.nomor_nota saat diterima']
+  tanggal_kirim date
+  catatan varchar(500) [null]
+  status varchar(20) [note: 'dikirim, diterima, sebagian, ditolak, dibatalkan']
+  alasan_tolak varchar(255) [null]
+  diproses_oleh bigint [null]
+  diproses_pada timestamp [null]
+  nota_masuk_id bigint [null, unique]
+  created_at timestamp
+  updated_at timestamp
+  indexes {
+    (toko_id, status)
+    (pemasok_id, tanggal_kirim)
+  }
+}
+
+Table item_kiriman {
+  id bigint [pk]
+  kiriman_id bigint
+  barang_id bigint
+  jumlah decimal(12,3) [note: 'Satuan beli']
+  harga_pemasok bigint [note: 'unsigned, per satuan beli, dari pemasok']
+  jumlah_diterima decimal(12,3) [null]
+  harga_dipakai bigint [null, note: 'unsigned, harga di nota (koreksi pemilik)']
+  created_at timestamp
+  updated_at timestamp
+  indexes {
+    (kiriman_id, barang_id) [unique]
+  }
+}
+
+Table pemberitahuan {
+  id bigint [pk]
+  toko_id bigint
+  pengguna_id bigint [note: 'Penerima']
+  jenis varchar(30) [note: 'stok_menipis, stok_habis, kiriman_baru, kiriman_diterima, kiriman_sebagian, kiriman_ditolak']
+  judul varchar(150)
+  isi varchar(500)
+  barang_id bigint [null]
+  kiriman_id bigint [null]
+  dibaca_pada timestamp [null]
+  created_at timestamp
+  updated_at timestamp
+  indexes {
+    (pengguna_id, dibaca_pada)
+    (toko_id, created_at)
+  }
+}
+
 Ref: pengguna.toko_id > toko.id
 Ref: pengguna.pemasok_id - pemasok.id
 Ref: kategori.toko_id > toko.id
@@ -252,3 +308,14 @@ Ref: item_pesanan.barang_id > barang.id
 Ref: pengetahuan.toko_id > toko.id
 Ref: pengetahuan.dibuat_oleh > pengguna.id
 Ref: pengetahuan.diubah_oleh > pengguna.id
+Ref: kiriman.toko_id > toko.id
+Ref: kiriman.pemasok_id > pemasok.id
+Ref: kiriman.dikirim_oleh > pengguna.id
+Ref: kiriman.diproses_oleh > pengguna.id
+Ref: kiriman.nota_masuk_id - nota_masuk.id
+Ref: item_kiriman.kiriman_id > kiriman.id
+Ref: item_kiriman.barang_id > barang.id
+Ref: pemberitahuan.toko_id > toko.id
+Ref: pemberitahuan.pengguna_id > pengguna.id
+Ref: pemberitahuan.barang_id > barang.id
+Ref: pemberitahuan.kiriman_id > kiriman.id

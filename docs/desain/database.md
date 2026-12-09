@@ -1,6 +1,6 @@
 # Database SMITH
 
-Rancangan database untuk Laravel + MySQL. 15 tabel. Sumber ERD: `database/erd.svg` (dan `erd.png`). Bentuk lain dari skema yang sama: `database/smith.dbml` (tempel ke dbdiagram.io) dan diagram Mermaid di bawah. **Catatan 2 Desember 2026:** `erd.svg` dan `erd.png` belum memuat `pengguna.pemasok_id` dan `pemasok.jadwal_kirim` (peran pemasok); `smith.dbml`, Mermaid, dan tabel di bawah sudah. Buat ulang gambarnya dari `smith.dbml`.
+Rancangan database untuk Laravel + MySQL. 18 tabel (15 awal, ditambah `kiriman`, `item_kiriman`, dan `pemberitahuan` pada 2 Desember 2026). Sumber ERD: `database/erd.svg` (dan `erd.png`). Bentuk lain dari skema yang sama: `database/smith.dbml` (tempel ke dbdiagram.io) dan diagram Mermaid di bawah. **Catatan 2 Desember 2026:** `erd.svg` dan `erd.png` belum memuat `pengguna.pemasok_id` dan `pemasok.jadwal_kirim` (peran pemasok); `smith.dbml`, Mermaid, dan tabel di bawah sudah. Buat ulang gambarnya dari `smith.dbml`. Gambar itu juga belum memuat `kiriman`, `item_kiriman`, `pemberitahuan`, `pemasok.kabari_otomatis`, dan `barang.status_diberitahukan` (kiriman dari pemasok dan pemberitahuan stok, 2 Desember 2026).
 
 Aturan baca: bagian **"saran"** dan **"keputusan terbuka"** tidak digambar di desain. Selebihnya diturunkan dari desain dan `data-contoh.md`. Bila ragu, tanyakan ke pengguna sebelum mengarang aturan.
 
@@ -10,7 +10,7 @@ Aturan baca: bagian **"saran"** dan **"keputusan terbuka"** tidak digambar di de
 
 `erd.svg` dan `erd.png` diperbarui tahap 9 untuk kolom `toko.panduan_selesai_pada` (SVG disunting langsung, PNG dirender dengan Playwright dan font Plus Jakarta Sans lokal).
 
-Sebelas tabel memiliki `toko_id` (multi-toko): semua kecuali `toko`, `item_nota_masuk`, `item_penjualan`, dan `item_pesanan`. Tabel item mengikuti induknya. `dicatat_oleh`, `dibatalkan_oleh`, `ditangani_oleh`, `dibuat_oleh`, `diubah_oleh`, dan `pengguna_id` menunjuk ke `pengguna.id`. `riwayat_stok.sumber_tipe` dan `sumber_id` menunjuk polimorfik ke `item_penjualan`, `item_nota_masuk`, atau `penyesuaian`.
+Tiga belas tabel memiliki `toko_id` (multi-toko): semua kecuali `toko`, `item_nota_masuk`, `item_penjualan`, `item_pesanan`, dan `item_kiriman`. Tabel item mengikuti induknya. `dicatat_oleh`, `dibatalkan_oleh`, `ditangani_oleh`, `dibuat_oleh`, `diubah_oleh`, `dikirim_oleh`, `diproses_oleh`, dan `pengguna_id` menunjuk ke `pengguna.id`. `riwayat_stok.sumber_tipe` dan `sumber_id` menunjuk polimorfik ke `item_penjualan`, `item_nota_masuk`, atau `penyesuaian`.
 
 ## Ringkasan tabel
 
@@ -28,6 +28,8 @@ Sebelas tabel memiliki `toko_id` (multi-toko): semua kecuali `toko`, `item_nota_
 | `riwayat_stok` | Buku besar stok | Riwayat, Sisa stok |
 | `pesanan`, `item_pesanan` | Pesanan online dari pelanggan | Halaman toko publik, Pesanan masuk |
 | `pengetahuan` | SOP dan FAQ toko | Catatan toko |
+| `kiriman`, `item_kiriman` | Kiriman yang dibuat pemasok lewat akunnya, lalu diterima atau ditolak toko | Kirim barang, Riwayat kiriman (pemasok), Kiriman masuk |
+| `pemberitahuan` | Pemberitahuan tersimpan per penerima (stok menipis dan habis, kiriman) | Lonceng di header, Pemberitahuan |
 
 ## Spesifikasi tabel
 
@@ -112,6 +114,7 @@ Pemasok barang.
 | `nama` | varchar(120) |  |  |
 | `no_whatsapp` | varchar(20) null |  | Kosong bila pemasok ditambah lewat combobox. Bisa diubah pemasok sendiri di Profil pemasok |
 | `jadwal_kirim` | varchar(120) null |  | Teks bebas, mis. Senin dan Kamis pagi. Diisi pemasok di Profil pemasok atau pemilik di Ubah pemasok (2 Desember 2026) |
+| `kabari_otomatis` | boolean |  | "Kabari otomatis saat stok menipis" di halaman Pemasok. Bawaan false. Hanya pemilik yang mengubah (2 Desember 2026, `layar/pemberitahuan.md`) |
 | `deleted_at` | timestamp null |  | Soft delete: riwayat nota tetap utuh |
 | `created_at`, `updated_at` | timestamp | | |
 
@@ -133,6 +136,7 @@ Data barang. Stok disimpan dalam satuan jual.
 | `harga_jual` | unsigned bigint |  | Rupiah per satuan jual |
 | `batas_pesan` | decimal(12,3) |  | Dalam satuan beli ("Pesan ulang kalau sisa") |
 | `stok_jual` | decimal(12,3) |  | CACHE sisa stok dalam satuan jual. Boleh negatif (lihat Keputusan 3). Hanya diubah oleh layanan stok |
+| `status_diberitahukan` | varchar(10) null |  | Status stok terakhir yang sudah diberitahukan: `menipis`, `habis`, atau null (aman). Hanya diubah `StokService` saat baris barang terkunci, supaya pemberitahuan stok tidak dobel. Migrasi mengisi barang lama dengan statusnya saat itu (2 Desember 2026) |
 | `tampil_di_kasir` | boolean |  | Bawaan true |
 | `tampil_online` | boolean |  | Bawaan false. Bila true dan stok ada, barang tampil di halaman toko publik (Tugas 10) |
 | `foto_path` | varchar(255) null |  | Kosong = ikon otomatis dari kategori |
@@ -291,6 +295,64 @@ Catatan toko: SOP dan FAQ yang bisa dicari (Tugas 11).
 | `diubah_oleh` | bigint null | FK | pengguna.id |
 | `created_at`, `updated_at` | timestamp | | |
 
+### `kiriman`
+
+Kiriman yang dibuat pemasok lewat akunnya (`layar/kirim-barang.md`), diterima atau ditolak toko di Kiriman masuk (`layar/kiriman-masuk.md`). 2 Desember 2026.
+
+| Kolom | Tipe | Kunci | Catatan |
+|---|---|---|---|
+| `id` | bigint | PK |  |
+| `toko_id` | bigint | FK | toko.id. Selalu toko akun pemasok yang mengirim, tidak dari isian |
+| `pemasok_id` | bigint | FK | pemasok.id. Selalu pemasok akun yang mengirim |
+| `dikirim_oleh` | bigint | FK | pengguna.id (akun pemasok) |
+| `nomor_surat_jalan` | varchar(60) |  | Wajib. Menjadi `nota_masuk.nomor_nota` saat diterima |
+| `tanggal_kirim` | date |  | Wajib, tidak setelah hari ini |
+| `catatan` | varchar(500) null |  |  |
+| `status` | varchar(20) |  | `dikirim` (awal), `diterima`, `sebagian` (diterima sebagian), `ditolak`, `dibatalkan`. Hanya `dikirim` yang bisa diubah, dibatalkan, diterima, atau ditolak |
+| `alasan_tolak` | varchar(255) null |  | Wajib saat ditolak. "Semua jumlah diterima 0." bila diterima dengan semua jumlah 0 |
+| `diproses_oleh` | bigint null | FK | pengguna.id: yang menerima atau menolak (atau akun pemasok yang membatalkan) |
+| `diproses_pada` | timestamp null |  |  |
+| `nota_masuk_id` | bigint null, unik | FK | nota_masuk.id: nota yang dibuat dari kiriman ini saat diterima. Unik, jadi satu kiriman paling banyak satu nota |
+| `created_at`, `updated_at` | timestamp | | |
+
+Indeks: `(toko_id, status)`, `(pemasok_id, tanggal_kirim)`.
+
+### `item_kiriman`
+
+Baris kiriman. Jumlah dan harga selalu dalam satuan beli barang.
+
+| Kolom | Tipe | Kunci | Catatan |
+|---|---|---|---|
+| `id` | bigint | PK |  |
+| `kiriman_id` | bigint | FK | kiriman.id (hapus ikut induk; kiriman sendiri tidak pernah dihapus, baris diganti saat pemasok mengubah kiriman) |
+| `barang_id` | bigint | FK | barang.id. Harus barang yang `pemasok_id`-nya pemasok pengirim |
+| `jumlah` | decimal(12,3) |  | Dikirim, satuan beli, lebih dari 0 |
+| `harga_pemasok` | unsigned bigint |  | Harga per satuan beli yang ditulis pemasok |
+| `jumlah_diterima` | decimal(12,3) null |  | Diisi saat diterima: 0 sampai `jumlah` |
+| `harga_dipakai` | unsigned bigint null |  | Harga yang dipakai di nota: sama dengan `harga_pemasok`, atau koreksi pemilik |
+| `created_at`, `updated_at` | timestamp | | |
+
+Unik: `(kiriman_id, barang_id)`.
+
+### `pemberitahuan`
+
+Pemberitahuan tersimpan untuk satu penerima (`layar/pemberitahuan.md`). Bukan notifikasi bawaan Laravel. 2 Desember 2026.
+
+| Kolom | Tipe | Kunci | Catatan |
+|---|---|---|---|
+| `id` | bigint | PK |  |
+| `toko_id` | bigint | FK | toko.id. Ikut global scope toko |
+| `pengguna_id` | bigint | FK | pengguna.id: penerima. Hanya penerima yang bisa melihat dan menandai dibaca |
+| `jenis` | varchar(30) |  | `stok_menipis`, `stok_habis`, `kiriman_baru`, `kiriman_diterima`, `kiriman_sebagian`, `kiriman_ditolak` |
+| `judul` | varchar(150) |  | Teks saat dibuat, mis. nama toko (untuk pemasok) atau "Stok menipis" |
+| `isi` | varchar(500) |  | Teks saat dibuat, mis. "Minyak goreng menipis, sisa 6 botol (0,5 karton). Disarankan kirim 5 karton (batas pesan toko)." |
+| `barang_id` | bigint null | FK | barang.id (pemberitahuan stok) |
+| `kiriman_id` | bigint null | FK | kiriman.id (pemberitahuan kiriman) |
+| `dibaca_pada` | timestamp null |  | Null = belum dibaca (angka di lonceng) |
+| `created_at`, `updated_at` | timestamp | | |
+
+Indeks: `(pengguna_id, dibaca_pada)`, `(toko_id, created_at)`. Tautan tujuan tidak disimpan; dihitung dari `jenis`, `barang_id`, `kiriman_id`, dan peran penerima saat ditampilkan.
+
 ## Diagram Mermaid
 
 Dirender otomatis di GitHub dan VS Code (ekstensi Markdown Preview Mermaid). Tipe disederhanakan.
@@ -312,6 +374,11 @@ erDiagram
   penjualan ||--o| pesanan : "berasal dari"
   pesanan ||--o{ item_pesanan : "berisi"
   barang ||--o{ item_pesanan : "dipesan sebagai"
+  pemasok ||--o{ kiriman : "mengirim"
+  kiriman ||--o{ item_kiriman : "berisi"
+  barang ||--o{ item_kiriman : "dikirim sebagai"
+  kiriman |o--o| nota_masuk : "menjadi saat diterima"
+  pengguna ||--o{ pemberitahuan : "menerima"
   toko {
     bigint id PK
     varchar nama
@@ -356,6 +423,7 @@ erDiagram
     varchar nama
     varchar no_whatsapp
     varchar jadwal_kirim
+    boolean kabari_otomatis
     timestamp deleted_at
   }
   barang {
@@ -474,6 +542,40 @@ erDiagram
     bigint dibuat_oleh FK
     bigint diubah_oleh FK
   }
+  kiriman {
+    bigint id PK
+    bigint toko_id FK
+    bigint pemasok_id FK
+    bigint dikirim_oleh FK
+    varchar nomor_surat_jalan
+    date tanggal_kirim
+    varchar catatan
+    varchar status
+    varchar alasan_tolak
+    bigint diproses_oleh FK
+    timestamp diproses_pada
+    bigint nota_masuk_id FK
+  }
+  item_kiriman {
+    bigint id PK
+    bigint kiriman_id FK
+    bigint barang_id FK
+    decimal jumlah
+    ubigint harga_pemasok
+    decimal jumlah_diterima
+    ubigint harga_dipakai
+  }
+  pemberitahuan {
+    bigint id PK
+    bigint toko_id FK
+    bigint pengguna_id FK
+    varchar jenis
+    varchar judul
+    varchar isi
+    bigint barang_id FK
+    bigint kiriman_id FK
+    timestamp dibaca_pada
+  }
 ```
 
 ## Aturan integritas
@@ -520,6 +622,25 @@ Semua alur berjalan dalam satu `DB::transaction`. Baris `barang` dikunci (`lockF
 - Urutan status: `baru` → `diproses` → `siap` → `selesai`. `dibatalkan` boleh dari `baru`, `diproses`, atau `siap`, dan tidak menyentuh stok. Isi `ditangani_oleh` setiap status berubah.
 - **Selesai** menjalankan alur Simpan penjualan: buat `penjualan` (`dicatat_oleh` = pengguna yang menyelesaikan) dan `item_penjualan` dari `item_pesanan` dengan harga snapshot pesanan, isi `pesanan.penjualan_id`, lalu `StokService` mengurangi stok dan menulis `riwayat_stok` (`terjual`). Bila stok kurang, tampil peringatan seperti di Catat jual (Keputusan 3). Dengan begitu pesanan online muncul di Beranda, Rekap, dan Riwayat tanpa kode tambahan.
 
+**Kirim barang** (pemasok, `layar/kirim-barang.md`). Tidak mengubah stok.
+1. Toko dan pemasok diambil dari akun pemasok yang masuk (aktif), tidak dari isian. Setiap barang harus barang yang `pemasok_id`-nya pemasok itu, di toko itu.
+2. Buat `kiriman` (status `dikirim`) dan `item_kiriman` (jumlah dan harga per satuan beli), lalu `pemberitahuan` `kiriman_baru` untuk pemilik dan pekerja aktif toko itu (tanpa harga).
+3. Selama `dikirim`, pemasok boleh mengubah (baris diganti) atau membatalkan (`dibatalkan`). Baris kiriman dikunci dan statusnya diperiksa di dalam transaksi.
+
+**Terima kiriman** (Kiriman masuk, pemilik atau pekerja). Satu transaksi, lewat `StokService::terimaKiriman`:
+1. Kunci baris `kiriman` (`lockForUpdate`) dan pastikan statusnya masih `dikirim`. Permintaan kedua (klik ganda atau dua orang bersamaan) membaca status yang sudah berubah dan ditolak, jadi stok tidak bertambah dua kali.
+2. Isi `jumlah_diterima` (0 sampai `jumlah`) dan `harga_dipakai` per baris. Hanya pemilik yang boleh mengirim harga koreksi; pekerja selalu memakai `harga_pemasok` (permintaan pekerja yang memuat harga ditolak).
+3. Bila semua jumlah diterima 0: status `ditolak` ("Semua jumlah diterima 0."), stok dan nota tidak dibuat.
+4. Selain itu jalankan alur Simpan barang masuk untuk baris yang diterima: `nota_masuk` (`nomor_nota` = nomor surat jalan, `pemasok_id` = pengirim, `dicatat_oleh` = penerima, `tanggal` = hari diterima), `item_nota_masuk` dalam satuan beli, `stok_jual` bertambah `jumlah_diterima` × `isi_per_satuan_beli`, `riwayat_stok` `masuk` dengan `pengguna_id` = penerima dan keterangan "Kiriman SJ-1 dari Agen X, diterima oleh kasir1".
+5. Status `diterima` (semua penuh) atau `sebagian` (ada yang kurang), isi `nota_masuk_id`, `diproses_oleh`, `diproses_pada`, lalu `pemberitahuan` untuk akun pemasok pengirim.
+
+**Tolak kiriman**: alasan wajib, kunci dan pemeriksaan status sama dengan Terima, stok tidak berubah, status `ditolak`, pemasok dikabari.
+
+**Pemberitahuan stok** (setiap perubahan stok di `StokService`, saat baris barang terkunci)
+1. Hitung status sesudah perubahan (Aman, Menipis, Habis). Bila stok **turun** dan status itu lebih buruk dari `barang.status_diberitahukan` (urutan aman < menipis < habis), buat `pemberitahuan` `stok_menipis` atau `stok_habis`. Yang diperiksa: penjualan, pesanan online selesai, retur, rusak, dan hitung ulang yang mengurangi stok.
+2. `status_diberitahukan` selalu disamakan dengan status sekarang. Penjualan yang tidak mengubah status tidak membuat pemberitahuan; stok yang naik (barang masuk, batal jual, hitung ulang) memulai siklus dari keadaan barunya, jadi Habis yang naik ke Menipis lalu habis lagi diberitahukan lagi.
+3. Penerima: semua pemilik aktif toko itu, dan akun pemasok langganan barang itu bila `pemasok.kabari_otomatis` = true dan akunnya aktif. Pemilik mendapat "Agen X sudah dikabari" bila pemasok ikut dikabari. Barang tanpa pemasok: hanya pemilik. Pekerja tidak. Tidak ada WhatsApp otomatis.
+
 **Catatan toko** (SOP dan FAQ)
 - Pemilik membuat, mengubah, dan menghapus `pengetahuan`; pekerja hanya membaca. Isi `dibuat_oleh` saat dibuat dan `diubah_oleh` saat diubah.
 - Pencarian dan penyaringan memakai `jenis`, `kategori`, serta kata kunci pada `judul` dan `isi`.
@@ -537,6 +658,9 @@ Semua alur berjalan dalam satu `DB::transaction`. Baris `barang` dikunci (`lockF
 - **Grafik 7 hari** = penjualan `tersimpan` dikelompokkan per tanggal, tujuh hari terakhir.
 - **Paling sering dibeli** = jumlah penjualan `tersimpan` yang memuat barang itu, hari terpilih.
 - **Riwayat satu barang** = `riwayat_stok` barang itu, terbaru dulu, dengan nama pengguna dari `pengguna_id`.
+- **Saran jumlah kirim** (pemberitahuan stok untuk pemasok, form Kirim barang) = `batas_pesan` dalam satuan beli (1 bila batas pesan 0), ditulis "Disarankan kirim 5 karton (batas pesan toko)" (Keputusan 18).
+- **Sisa di pemberitahuan** = satuan jual lalu satuan beli: "6 botol (0,5 karton)", "36 botol (3 karton)", "40 botol (3 karton 4 botol)", "5 botol (kurang dari 1 karton)".
+- **Lencana Kiriman masuk** = kiriman berstatus `dikirim`. **Angka lonceng** = `pemberitahuan` milik pengguna dengan `dibaca_pada` null.
 
 ## Peta layar ke tabel
 
@@ -554,19 +678,22 @@ Semua alur berjalan dalam satu `DB::transaction`. Baris `barang` dikunci (`lockF
 | Pesan ke pemasok | `barang`, `pemasok` | |
 | Akun masuk pemasok (pemilik) | `pemasok`, `pengguna` | `pengguna` (peran pemasok) |
 | Sisa stok pemasok | `barang`, `satuan`, `kategori`, `toko` (difilter `barang.pemasok_id`) | |
-| Riwayat kiriman pemasok | `nota_masuk`, `item_nota_masuk`, `barang`, `satuan` (difilter `nota_masuk.pemasok_id`) | |
+| Riwayat kiriman pemasok | `kiriman`, `item_kiriman`, `nota_masuk`, `item_nota_masuk`, `barang`, `satuan` (difilter `pemasok_id`; nota yang punya kiriman tidak ditampilkan dua kali) | |
+| Kirim barang, Ubah kiriman (pemasok) | `barang`, `satuan`, `kiriman`, `item_kiriman`, `item_nota_masuk` (harga terakhir pemasok ini) | `kiriman`, `item_kiriman`, `pemberitahuan` |
+| Kiriman masuk (pemilik, pekerja) | `kiriman`, `item_kiriman`, `barang`, `satuan`, `pemasok`, `pengguna` | saat Terima: `kiriman`, `item_kiriman`, `nota_masuk`, `item_nota_masuk`, `riwayat_stok`, `barang.stok_jual`, `pemberitahuan`; saat Tolak: `kiriman`, `pemberitahuan` |
+| Pemberitahuan, lonceng (semua peran) | `pemberitahuan`, `kiriman`, `pesanan`, `barang` | `pemberitahuan.dibaca_pada` |
 | Profil pemasok | `pemasok` | `pemasok.no_whatsapp`, `pemasok.jadwal_kirim` |
 | Rekap (harian sampai tahunan) | `penjualan`, `item_penjualan`, `nota_masuk`, `barang`, `pesanan` | |
 | Data barang, Tambah barang | `barang`, `kategori`, `satuan`, `pemasok` | `barang`, `kategori`, `satuan`, `pemasok` |
 | Retur dan penyesuaian | `penyesuaian`, `barang` | `penyesuaian`, `riwayat_stok`, `barang.stok_jual` |
-| Pemasok | `pemasok`, `barang` | `pemasok` |
+| Pemasok | `pemasok`, `barang`, `pengguna` | `pemasok` (termasuk `kabari_otomatis`) |
 | Pengaturan | `toko`, `pengguna` | `toko`, `pengguna` |
 | Halaman toko publik (pelanggan) | `toko`, `barang` | `pesanan`, `item_pesanan` |
 | Pesanan masuk | `pesanan`, `item_pesanan`, `barang` | `pesanan`, lalu `penjualan`, `item_penjualan`, `riwayat_stok`, `barang.stok_jual` saat Selesai |
 | Catatan toko | `pengetahuan` | `pengetahuan` (pemilik) |
 | Beranda (dasbor) | `penjualan`, `item_penjualan`, `nota_masuk`, `pesanan`, `barang` | |
 
-Layar baru (halaman toko publik, Pesanan masuk, Catatan toko) berasal dari tugas MIS 10 dan 11 dan belum ada di desain visual awal. Tidak ada tabel untuk lonceng pemberitahuan, pencarian di header (membaca tabel yang ada, lihat `layar/00-kerangka.md`), "Minta dibantu" di Panduan awal (hanya tautan WhatsApp), dan pembatasan fitur per paket. Selain pencarian, semuanya belum dirancang di desain.
+Layar baru (halaman toko publik, Pesanan masuk, Catatan toko) berasal dari tugas MIS 10 dan 11 dan belum ada di desain visual awal. Lonceng memakai tabel `pemberitahuan` (2 Desember 2026) ditambah hitungan langsung (pesanan baru, perlu dipesan, kiriman menunggu). Tidak ada tabel untuk pencarian di header (membaca tabel yang ada, lihat `layar/00-kerangka.md`), "Minta dibantu" di Panduan awal (hanya tautan WhatsApp), dan pembatasan fitur per paket. Selain pencarian, semuanya belum dirancang di desain.
 
 ## Seeder
 
@@ -593,3 +720,6 @@ Isi dari `data-contoh.md`: satu `toko` (Toko Berkah Jaya, `paket` = `uji_coba`),
 15. **Alasan pembatalan pesanan online. DIPUTUSKAN (pengguna, tahap 2).** Kolom `pesanan.alasan_batal` varchar(255) null menyimpan alasan singkat dari dialog "Batalkan" di Pesanan online. Boleh kosong. Pembatalan tetap tidak menyentuh stok.
 16. **Zona waktu. DIPUTUSKAN (pengguna, tahap 2).** Aplikasi memakai `Asia/Jakarta` (WIB). "Hari ini" di Beranda dan Rekap, dan batas "hari yang sama" untuk pembatalan oleh pekerja (Keputusan 5), dihitung dalam WIB.
 17. **Seeder data contoh. DIPUTUSKAN (pengguna, tahap 2).** Angka di `data-contoh.md` tidak semuanya bisa cocok bersamaan. Seeder mengutamakan Sisa stok, Beranda, dan Rekap hari ini (penjualan, 4 penjualan terakhir, 2 nota hari ini, grafik 7 hari, paling sering dibeli, pesanan). Riwayat minyak goreng dan analisis 7 hari per barang hanya mendekati (barang masuk minyak goreng tercatat hari ini, bukan kemarin). Tanggal mengikuti hari seeder dijalankan.
+18. **Saran jumlah kirim. DIPUTUSKAN (pengguna, 2 Desember 2026).** Sama dengan `barang.batas_pesan` dalam satuan beli (1 bila batas pesan 0), sama dengan jumlah awal di Pesan ke pemasok. Ditulis "Disarankan kirim X karton (batas pesan toko)". Tidak memakai rata-rata penjualan.
+19. **Riwayat kiriman pemasok. DIPUTUSKAN (pengguna, 2 Desember 2026).** Satu daftar gabungan terbaru dulu: kiriman dari pemasok dengan statusnya, ditambah nota barang masuk yang dicatat pemilik sendiri berlabel "Dicatat toko". Kiriman yang sudah diterima tampil sekali saja (notanya tidak tampil lagi).
+20. **Kiriman dan pemberitahuan. DIPUTUSKAN (pengguna, 2 Desember 2026).** Penurunan stok yang diperiksa: penjualan, pesanan online selesai, retur, rusak, dan hitung ulang yang mengurangi. Status terakhir disimpan di `barang.status_diberitahukan` dan diubah di dalam `StokService` saat baris terkunci; stok yang naik memperbaruinya. Teks sisa "6 botol (0,5 karton)". Nomor surat jalan dan tanggal kirim wajib. Jumlah kiriman pecahan sampai 3 desimal, sama dengan Barang masuk (Keputusan 4 tetap terbuka). Tabel `pemberitahuan` punya `toko_id` dan ikut TokoScope; notifikasi bawaan Laravel tidak dipakai. Lonceng lama tetap ada, ditambah pemberitahuan tersimpan dengan angka belum dibaca. Nota dari kiriman bertanggal hari diterima, jadi ikut Rekap dan Beranda pada hari itu.

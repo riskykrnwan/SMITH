@@ -9,11 +9,16 @@
         <section class="s-kartu s-stok__daftar" aria-labelledby="judul-barang-pemasok">
             <div class="s-stok__kepala">
                 <h2 id="judul-barang-pemasok" class="s-stok__judul">{{ $baris->count() }} barang</h2>
-                @if ($hubungi)
-                    <x-button varian="secondary" ikon="whatsapp-logo" :href="$hubungi" target="_blank" rel="noopener">Hubungi toko</x-button>
-                @else
-                    <x-button varian="secondary" ikon="whatsapp-logo" disabled aria-describedby="ket-hubungi-toko">Hubungi toko</x-button>
-                @endif
+                <span class="s-stok__tombol">
+                    @if ($hubungi)
+                        <x-button varian="secondary" ikon="whatsapp-logo" :href="$hubungi" target="_blank" rel="noopener">Hubungi toko</x-button>
+                    @else
+                        <x-button varian="secondary" ikon="whatsapp-logo" disabled aria-describedby="ket-hubungi-toko">Hubungi toko</x-button>
+                    @endif
+                    @if ($baris->isNotEmpty())
+                        <x-button ikon="paper-plane-tilt" :href="route('pemasok-saya.kirim')">Kirim barang</x-button>
+                    @endif
+                </span>
             </div>
             @unless ($hubungi)
                 <p id="ket-hubungi-toko" class="s-kartu__catatan">Nomor WhatsApp toko belum diisi pemilik, jadi tombol Hubungi toko belum bisa dipakai.</p>

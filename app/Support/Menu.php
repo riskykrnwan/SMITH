@@ -3,6 +3,8 @@
 namespace App\Support;
 
 use App\Models\Barang;
+use App\Models\Kiriman;
+use App\Models\Pemberitahuan;
 use App\Models\Pengguna;
 use App\Models\Pesanan;
 use Illuminate\Support\Facades\Route;
@@ -10,9 +12,11 @@ use Illuminate\Support\Facades\Route;
 /**
  * Isi menu per peran (docs/desain/layar/00-kerangka.md "Isi menu") dan nama layar per rute.
  *
- * Pemilik: grup Harian dan Kelola toko. Pekerja: Catat jual, Pesanan online, Sisa stok, Catatan toko,
- * tanpa judul grup dan tanpa lencana stok. Pemasok: Sisa stok, Riwayat kiriman, Profil pemasok (layar/pemasok-masuk.md),
- * tanpa lencana dan pemberitahuan. Menu hanya tampilan; rute tetap dijaga middleware peran.
+ * Pemilik: grup Harian dan Kelola toko. Pekerja: Catat jual, Pesanan online, Sisa stok, Kiriman masuk, Catatan toko,
+ * tanpa judul grup dan tanpa lencana stok. Pemasok: Sisa stok, Kirim barang, Riwayat kiriman, Profil pemasok
+ * (layar/pemasok-masuk.md, layar/kirim-barang.md), tanpa lencana. Lonceng: jumlah hitungan (pesanan baru, perlu
+ * dipesan, kiriman menunggu) dan pemberitahuan tersimpan milik pengguna (layar/pemberitahuan.md).
+ * Menu hanya tampilan; rute tetap dijaga middleware peran.
  */
 class Menu
 {
@@ -24,6 +28,7 @@ class Menu
         'jual' => ['Catat jual', 'jual', 'receipt', ['jual']],
         'pesanan' => ['Pesanan online', 'pesanan.index', 'shopping-bag', ['pesanan.*']],
         'stok' => ['Sisa stok', 'stok.index', 'package', ['stok.*']],
+        'kiriman' => ['Kiriman masuk', 'kiriman-masuk.index', 'truck-trailer', ['kiriman-masuk.*']],
         'barang-masuk' => ['Barang masuk', 'barang-masuk', 'tray-arrow-down', ['barang-masuk', 'barang-masuk.*']],
         'pesan-pemasok' => ['Pesan ke pemasok', 'pesan-pemasok', 'chat-circle-text', ['pesan-pemasok']],
         'rekap' => ['Rekap', 'rekap', 'chart-bar', ['rekap']],
@@ -37,7 +42,8 @@ class Menu
     /** Menu pemasok. Kuncinya terpisah dari ITEM supaya tidak ikut pilihan "Terkait layar" di Catatan toko. */
     private const ITEM_PEMASOK = [
         'pemasok-stok' => ['Sisa stok', 'pemasok-saya.stok', 'package', ['pemasok-saya.stok']],
-        'pemasok-kiriman' => ['Riwayat kiriman', 'pemasok-saya.kiriman', 'truck', ['pemasok-saya.kiriman', 'pemasok-saya.nota']],
+        'pemasok-kirim' => ['Kirim barang', 'pemasok-saya.kirim', 'paper-plane-tilt', ['pemasok-saya.kirim', 'pemasok-saya.kirim.ubah']],
+        'pemasok-kiriman' => ['Riwayat kiriman', 'pemasok-saya.kiriman', 'truck', ['pemasok-saya.kiriman', 'pemasok-saya.nota', 'pemasok-saya.kirim.show']],
         'pemasok-profil' => ['Profil pemasok', 'pemasok-saya.profil', 'identification-card', ['pemasok-saya.profil']],
     ];
 
@@ -47,6 +53,10 @@ class Menu
         'stok.riwayat' => 'Riwayat',
         'barang-masuk.show' => 'Nota barang masuk',
         'pemasok-saya.nota' => 'Nota kiriman',
+        'pemasok-saya.kirim.show' => 'Detail kiriman',
+        'pemasok-saya.kirim.ubah' => 'Ubah kiriman',
+        'kiriman-masuk.show' => 'Detail kiriman',
+        'pemberitahuan' => 'Pemberitahuan',
         'pemasok.akun' => 'Akun masuk pemasok',
         'barang.create' => 'Tambah barang',
         'barang.edit' => 'Ubah barang',
@@ -58,6 +68,8 @@ class Menu
     ];
 
     private ?array $lencana = null;
+
+    private ?int $belumDibaca = null;
 
     public function __construct(private readonly Pengguna $pengguna) {}
 
@@ -75,17 +87,20 @@ class Menu
         }
 
         return [
-            ['judul' => 'Harian', 'item' => $this->susun(['beranda', 'jual', 'pesanan', 'stok', 'barang-masuk', 'pesan-pemasok', 'rekap'])],
+            ['judul' => 'Harian', 'item' => $this->susun(['beranda', 'jual', 'pesanan', 'stok', 'kiriman', 'barang-masuk', 'pesan-pemasok', 'rekap'])],
             ['judul' => 'Kelola toko', 'item' => $this->susun(['barang', 'catatan', 'penyesuaian', 'pemasok', 'pengaturan'])],
         ];
     }
 
-    /** Jumlah untuk lonceng: perlu dipesan (pemilik) dan pesanan baru. */
+    /** Jumlah hitungan untuk lonceng: kiriman menunggu, pesanan baru, dan perlu dipesan (pemilik). */
     public function pemberitahuan(): array
     {
         $lencana = $this->lencana();
         $daftar = [];
 
+        if ($lencana['kiriman'] > 0) {
+            $daftar[] = ['teks' => "{$lencana['kiriman']} kiriman menunggu diterima", 'url' => route('kiriman-masuk.index'), 'ikon' => 'truck-trailer'];
+        }
         if ($lencana['pesanan'] > 0) {
             $daftar[] = ['teks' => "{$lencana['pesanan']} pesanan online baru", 'url' => route('pesanan.index'), 'ikon' => 'shopping-bag'];
         }
@@ -96,8 +111,26 @@ class Menu
         return $daftar;
     }
 
+    /** Pemberitahuan tersimpan milik pengguna ini yang belum dibaca (angka di lonceng). */
+    public function belumDibaca(): int
+    {
+        return $this->belumDibaca ??= Pemberitahuan::untuk($this->pengguna)->belumDibaca()->count();
+    }
+
+    /**
+     * Pemberitahuan tersimpan terbaru untuk daftar di lonceng.
+     *
+     * @return \Illuminate\Support\Collection<int, Pemberitahuan>
+     */
+    public function terbaru(int $batas = self::JUMLAH_LONCENG): \Illuminate\Support\Collection
+    {
+        return Pemberitahuan::untuk($this->pengguna)->latest()->orderByDesc('id')->limit($batas)->get();
+    }
+
+    public const JUMLAH_LONCENG = 5;
+
     /** Item menu pekerja (yang juga boleh dibuka pekerja). */
-    private const MENU_PEKERJA = ['jual', 'pesanan', 'stok', 'catatan'];
+    private const MENU_PEKERJA = ['jual', 'pesanan', 'stok', 'kiriman', 'catatan'];
 
     /**
      * Layar yang bisa dipilih sebagai "Terkait layar" di Catatan toko (semua item menu kecuali Catatan toko).
@@ -160,6 +193,7 @@ class Menu
                 'aria' => match (true) {
                     $jumlah > 0 && $k === 'stok' => "{$label}, {$jumlah} perlu dipesan",
                     $jumlah > 0 && $k === 'pesanan' => "{$label}, {$jumlah} pesanan baru",
+                    $jumlah > 0 && $k === 'kiriman' => "{$label}, {$jumlah} menunggu diterima",
                     default => $label,
                 },
             ];
@@ -168,14 +202,15 @@ class Menu
 
     /**
      * Lencana menu. Sisa stok (hanya pemilik): barang yang perlu dipesan, yaitu sisa kurang dari batas pesan
-     * atau habis. Pesanan online: pesanan berstatus Baru. Query memakai global scope toko.
+     * atau habis. Pesanan online: pesanan berstatus Baru. Kiriman masuk: kiriman berstatus Dikirim.
+     * Query memakai global scope toko.
      *
-     * @return array{stok: int, pesanan: int}
+     * @return array{stok: int, pesanan: int, kiriman: int}
      */
     private function lencana(): array
     {
         if ($this->pengguna->adalahPemasok()) {
-            return $this->lencana ??= ['stok' => 0, 'pesanan' => 0];
+            return $this->lencana ??= ['stok' => 0, 'pesanan' => 0, 'kiriman' => 0];
         }
 
         return $this->lencana ??= [
@@ -183,6 +218,7 @@ class Menu
                 ? Barang::where(fn ($q) => $q->whereRaw('stok_jual < batas_pesan * isi_per_satuan_beli')->orWhere('stok_jual', '<=', 0))->count()
                 : 0,
             'pesanan' => Route::has('pesanan.index') ? Pesanan::where('status', Pesanan::BARU)->count() : 0,
+            'kiriman' => Kiriman::where('status', Kiriman::DIKIRIM)->count(),
         ];
     }
 }

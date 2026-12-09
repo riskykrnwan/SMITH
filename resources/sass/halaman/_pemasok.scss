@@ -54,6 +54,20 @@
       white-space: nowrap;
     }
   }
+
+  // Sakelar "Kabari otomatis saat stok menipis" dan keadaannya (layar/pemasok.md).
+  &__kabari {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: $target-sentuh;
+  }
+
+  &__kabari-teks {
+    color: $teks-sekunder;
+    font-size: 14px;
+  }
+
   &__lengkapi {
     color: $warn-teks;
     font-weight: 700;

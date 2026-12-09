@@ -582,6 +582,25 @@
     border-radius: 50%;
     background: $kuning;
   }
+
+  // Jumlah pemberitahuan belum dibaca (layar/pemberitahuan.md), sama dengan lencana menu.
+  &__angka {
+    position: absolute;
+    top: 3px;
+    right: 2px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border: 2px solid $kartu;
+    border-radius: $radius-pil;
+    background: $kuning;
+    color: $teks;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 16px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 .s-avatar {
@@ -692,6 +711,106 @@
     i {
       color: $hijau;
       font-size: 20px;
+    }
+  }
+
+  // Lonceng: daftar pemberitahuan tersimpan di bawah hitungan.
+  &--lonceng {
+    width: min(360px, calc(100vw - 32px));
+    max-height: min(560px, calc(100vh - 96px));
+    overflow-y: auto;
+  }
+
+  &__garis {
+    margin: 6px 4px;
+    border: 0;
+    border-top: 1px solid $garis-sangat-halus;
+    opacity: 1;
+  }
+
+  &__kabar {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    min-height: $target-sentuh;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: $radius-tombol-ikon-kecil;
+    background: transparent;
+    color: $teks;
+    font-family: inherit;
+    text-align: left;
+    white-space: normal;
+
+    i {
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: $teks-sekunder;
+      font-size: 20px;
+    }
+
+    &.is-baru {
+      background: $krem;
+
+      i {
+        color: $hijau;
+      }
+    }
+  }
+
+  &__kabar-teks {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.4;
+
+    b {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    small {
+      color: $teks-sekunder;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__kaki {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-top: 6px;
+    padding: 6px 4px 0;
+    border-top: 1px solid $garis-sangat-halus;
+
+    form {
+      margin: 0;
+    }
+  }
+
+  &__tautan {
+    display: inline-flex;
+    align-items: center;
+    min-height: $target-sentuh;
+    padding: 0 8px;
+    border: 0;
+    border-radius: $radius-tombol-ikon-kecil;
+    background: transparent;
+    color: $hijau;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    @include s-tekan;
+
+    &:hover {
+      background: $latar-halaman;
     }
   }
 }

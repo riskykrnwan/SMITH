@@ -25,3 +25,11 @@ Permintaan pengguna; rinci di `pemasok-masuk.md`.
 - Di bawah nomor WhatsApp: "Kirim {jadwal kirim}" bila jadwal diisi pemasok atau pemilik.
 - Form Ubah pemasok punya kolom opsional **Jadwal kirim** (saran: pemilik juga boleh mengisinya).
 - Hapus pemasok juga menonaktifkan akun masuknya dan mengeluarkannya dari semua perangkat.
+
+## Kabari otomatis (2 Desember 2026, DIPUTUSKAN)
+
+Permintaan pengguna; rinci di `pemberitahuan.md`.
+
+- Kolom baru **Kabari otomatis** (laptop dan tablet; HP: di bawah baris akun): sakelar per pemasok "Kabari {nama} otomatis saat stok menipis", dengan teks "Mati", "Nyala", atau "Nyala, perlu akun aktif". Bawaan mati (`pemasok.kabari_otomatis`).
+- Hanya pemilik (`PUT /pemasok/{pemasok}/kabari`, `KabariOtomatisRequest`); pekerja dan pemasok 403, pemasok toko lain 404. Kolom ini tidak ikut form Ubah pemasok.
+- Pemasok dikabari hanya bila sakelar menyala **dan** akun masuknya aktif. Pemilik selalu dikabari, dengan "Agen X sudah dikabari" bila pemasok ikut dikabari.

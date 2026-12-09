@@ -15,12 +15,12 @@ Logo di sidebar: `aset/logo-smith.svg` 36px + teks "SMITH" 18px/800, spasi huruf
 
 ## Isi menu
 
-Grup **Harian**: Beranda, Catat jual, **Pesanan online** (lencana jumlah pesanan Baru, `shopping-bag`), Sisa stok (lencana 3), Barang masuk, Pesan ke pemasok, Rekap (dulu "Rekap harian"; sejak 2 Desember 2026 berisi tab Harian, Mingguan, Bulanan, Tahunan, `rekap.md`).
+Grup **Harian**: Beranda, Catat jual, **Pesanan online** (lencana jumlah pesanan Baru, `shopping-bag`), Sisa stok (lencana 3), **Kiriman masuk** (lencana jumlah kiriman Dikirim, `truck-trailer`, 2 Desember 2026, `kiriman-masuk.md`), Barang masuk, Pesan ke pemasok, Rekap (dulu "Rekap harian"; sejak 2 Desember 2026 berisi tab Harian, Mingguan, Bulanan, Tahunan, `rekap.md`).
 Grup **Kelola toko**: Data barang, **Catatan toko** (`book-open-text`), Retur dan penyesuaian, Pemasok, Pengaturan.
 
-Pekerja: Catat jual, Pesanan online (dengan lencana), Sisa stok, Catatan toko (tanpa judul grup, tanpa lencana stok, tanpa kartu "Masa uji coba"). Halaman Riwayat dapat dibuka dari Sisa stok.
+Pekerja: Catat jual, Pesanan online (dengan lencana), Sisa stok, Kiriman masuk (dengan lencana), Catatan toko (tanpa judul grup, tanpa lencana stok, tanpa kartu "Masa uji coba"). Halaman Riwayat dapat dibuka dari Sisa stok.
 
-Pemasok (peran baru, 2 Desember 2026, `pemasok-masuk.md`): Sisa stok, Riwayat kiriman, Profil pemasok, tanpa judul grup, tanpa lencana dan pemberitahuan. Top bar tanpa kotak cari, tombol cari HP, dan tombol bantuan.
+Pemasok (peran baru, 2 Desember 2026, `pemasok-masuk.md`): Sisa stok, Kirim barang (`kirim-barang.md`), Riwayat kiriman, Profil pemasok, tanpa judul grup dan tanpa lencana. Lonceng berisi pemberitahuan tersimpan miliknya. Top bar tanpa kotak cari, tombol cari HP, dan tombol bantuan.
 
 Menu baru (Pesanan online, Catatan toko) ditambahkan untuk tugas MIS 10 dan 11; acuan: `screenshot/baru/MenuBaruHPBuka.png`, `MenuBaruPekerjaHPBuka.png`, dan sidebar di papan laptop baru. Dengan 12 item, sidebar laptop setinggi 800px tidak muat bersama kartu "Masa uji coba": daftar menu boleh digulir (overflow-y auto) dan kartu tetap di dasar.
 
@@ -31,7 +31,7 @@ Item aktif mengikuti halaman. Riwayat menandai "Sisa stok" aktif, Tambah barang 
 ## Top bar
 
 - Cari: petunjuk keyboard "Ctrl K" (laptop). Teks kotak mengikuti peran; lihat "Pencarian" di bawah.
-- Bantuan (`question`), lonceng (`bell`, titik kuning bila ada pemberitahuan), avatar + nama ("Pemilik toko") + peran ("Pemilik") + panah. Menu avatar berisi "Keluar".
+- Bantuan (`question`), lonceng (`bell`; angka kuning = pemberitahuan tersimpan yang belum dibaca, titik kuning bila hanya ada hitungan; isi dan perilaku di `pemberitahuan.md`), avatar + nama ("Pemilik toko") + peran ("Pemilik") + panah. Menu avatar berisi "Keluar".
 - HP: "Keluar" ada di dasar laci, di samping avatar dan nama.
 
 ## Pencarian

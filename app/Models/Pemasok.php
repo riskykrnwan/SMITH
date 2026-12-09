@@ -16,6 +16,12 @@ class Pemasok extends Model
 
     protected $fillable = ['toko_id', 'nama', 'no_whatsapp', 'jadwal_kirim'];
 
+    protected function casts(): array
+    {
+        // kabari_otomatis sengaja tidak di $fillable: hanya diubah pemilik lewat PemasokController::kabari.
+        return ['kabari_otomatis' => 'boolean'];
+    }
+
     /** Akun masuk pemasok ini (paling banyak satu), atau null. */
     public function akun(): HasOne
     {
@@ -25,6 +31,11 @@ class Pemasok extends Model
     public function barang(): HasMany
     {
         return $this->hasMany(Barang::class, 'pemasok_id');
+    }
+
+    public function kiriman(): HasMany
+    {
+        return $this->hasMany(Kiriman::class, 'pemasok_id');
     }
 
     public function notaMasuk(): HasMany

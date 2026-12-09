@@ -2,11 +2,14 @@
 
 namespace App\Services;
 
+use App\Enums\StatusStok;
 use App\Exceptions\AturanStokException;
 use App\Exceptions\StokKurangException;
 use App\Exceptions\UangKurangException;
 use App\Models\Barang;
+use App\Models\ItemKiriman;
 use App\Models\ItemNotaMasuk;
+use App\Models\Kiriman;
 use App\Models\ItemPenjualan;
 use App\Models\NotaMasuk;
 use App\Models\Pemasok;
@@ -29,9 +32,19 @@ use Illuminate\Support\Facades\DB;
  * supaya tidak saling mengunci) sebelum stok diubah, dan setiap perubahan stok selalu menulis satu
  * baris riwayat_stok dalam transaksi yang sama. Akibatnya stok_jual selalu sama dengan sisa_setelah
  * pada riwayat terbaru barang itu.
+ *
+ * Setiap perubahan stok juga memeriksa status stok barang (Aman, Menipis, Habis) terhadap status terakhir yang
+ * sudah diberitahukan (barang.status_diberitahukan), selagi baris barang terkunci. Stok yang turun menjadi lebih
+ * buruk dari status itu membuat pemberitahuan sekali (PemberitahuanService::stokTurun); stok yang naik menurunkan
+ * status itu, jadi siklusnya mulai lagi (layar/pemberitahuan.md).
  */
 class StokService
 {
+    /** Tingkat status untuk dibandingkan: aman (null) 0, menipis 1, habis 2. */
+    private const TINGKAT = ['menipis' => 1, 'habis' => 2];
+
+    public function __construct(private readonly PemberitahuanService $pemberitahuan = new PemberitahuanService) {}
+
     /**
      * Simpan penjualan (Catat jual).
      *
@@ -145,49 +158,172 @@ class StokService
 
             $barang = $this->kunciBarang($oleh->toko_id, array_unique(array_column($baris, 'barang_id')));
 
-            $nota = NotaMasuk::create([
-                'toko_id' => $oleh->toko_id,
-                'pemasok_id' => $pemasok->id,
-                'dicatat_oleh' => $oleh->id,
-                'nomor_nota' => $nomorNota,
-                'tanggal' => $tanggal,
-                'total' => 0,
-            ]);
+            return $this->catatNota($oleh, $pemasok, $tanggal, $nomorNota, $barang, $baris, "Masuk dari {$pemasok->nama}");
+        });
+    }
 
-            $total = 0;
-            foreach ($baris as $b) {
-                $brg = $barang[$b['barang_id']];
-                $jumlah = Jumlah::normal($b['jumlah']);
+    /**
+     * Terima kiriman pemasok (layar/kiriman-masuk.md). Dalam satu transaksi: kunci baris kiriman dan pastikan masih
+     * berstatus dikirim (kiriman hanya bisa diterima sekali, termasuk dua permintaan bersamaan), buat nota barang masuk
+     * dari jumlah diterima dan harga akhir (nomor nota = nomor surat jalan, pemasok = pengirim, tanggal = hari
+     * diterima), tambah stok (satuan beli x isi), catat penerimanya di riwayat, lalu kabari pemasok.
+     * Semua jumlah diterima 0 sama dengan ditolak: stok tidak berubah dan tidak ada nota.
+     *
+     * @param  array<int, string|int|float>  $diterima  item_kiriman.id => jumlah diterima (satuan beli), 0 sampai jumlah
+     *                                                  dikirim. Item yang tidak disebut dianggap diterima penuh.
+     * @param  array<int, int>  $harga  item_kiriman.id => harga per satuan beli. Hanya pemilik; pekerja memakai harga
+     *                                  dari pemasok dan ditolak bila mengirim harga.
+     */
+    public function terimaKiriman(Kiriman $kiriman, Pengguna $oleh, array $diterima, array $harga = []): Kiriman
+    {
+        if (! $oleh->adalahPemilik() && $harga !== []) {
+            throw new AturanStokException('Hanya pemilik yang boleh mengoreksi harga.');
+        }
 
-                $jumlahJual = match ((int) $b['satuan_id']) {
-                    (int) $brg->satuan_beli_id => Jumlah::kali($jumlah, $brg->isi_per_satuan_beli),
-                    (int) $brg->satuan_jual_id => $jumlah,
-                    default => throw new AturanStokException(
-                        "Satuan untuk {$brg->nama} harus satuan beli atau satuan jual barang itu."
-                    ),
-                };
+        return DB::transaction(function () use ($kiriman, $oleh, $diterima, $harga) {
+            $terkunci = $this->kunciKiriman($kiriman, $oleh);
 
-                $harga = (int) $b['harga_satuan'];
-                $subtotal = Jumlah::rupiah($jumlah, $harga);
-                $total += $subtotal;
-
-                $item = ItemNotaMasuk::create([
-                    'nota_masuk_id' => $nota->id,
-                    'barang_id' => $brg->id,
-                    'satuan_id' => (int) $b['satuan_id'],
-                    'jumlah' => $jumlah,
-                    'harga_satuan' => $harga,
-                    'jumlah_jual' => $jumlahJual,
-                    'subtotal' => $subtotal,
-                ]);
-
-                $this->ubahStok($brg, $oleh, 'masuk', $jumlahJual, $item, "Masuk dari {$pemasok->nama}");
+            $baris = [];
+            foreach ($terkunci->item()->get() as $i) {
+                $jumlah = $diterima[$i->id] ?? $i->jumlah;
+                if (! preg_match('/^\d+(\.\d{1,3})?$/', trim((string) $jumlah)) || Jumlah::banding($jumlah, $i->jumlah) > 0) {
+                    throw new AturanStokException('Jumlah diterima harus 0 sampai jumlah yang dikirim, paling banyak 3 angka desimal.');
+                }
+                $hargaAkhir = array_key_exists($i->id, $harga) ? (int) $harga[$i->id] : (int) $i->harga_pemasok;
+                if ($hargaAkhir < 0) {
+                    throw new AturanStokException('Harga tidak boleh kurang dari 0.');
+                }
+                $i->forceFill(['jumlah_diterima' => Jumlah::normal($jumlah), 'harga_dipakai' => $hargaAkhir])->save();
+                $baris[] = $i;
             }
 
-            $nota->forceFill(['total' => $total])->save();
+            $ada = array_values(array_filter($baris, fn (ItemKiriman $i) => Jumlah::banding($i->jumlah_diterima, '0') > 0));
 
-            return $nota;
+            if ($ada === []) {
+                return $this->selesaikanKiriman($terkunci, $oleh, $baris, Kiriman::DITOLAK, alasan: 'Semua jumlah diterima 0.');
+            }
+
+            $pemasok = $terkunci->pemasok;
+            $barang = $this->kunciBarang($oleh->toko_id, array_values(array_unique(array_map(fn (ItemKiriman $i) => (int) $i->barang_id, $ada))));
+
+            $nota = $this->catatNota($oleh, $pemasok, Carbon::today(), $terkunci->nomor_surat_jalan, $barang,
+                array_map(fn (ItemKiriman $i) => [
+                    'barang_id' => (int) $i->barang_id,
+                    'satuan_id' => (int) $barang[$i->barang_id]->satuan_beli_id,
+                    'jumlah' => $i->jumlah_diterima,
+                    'harga_satuan' => (int) $i->harga_dipakai,
+                ], $ada),
+                "Kiriman {$terkunci->nomor_surat_jalan} dari {$pemasok->nama}, diterima oleh {$oleh->namaPendek()}");
+
+            $sebagian = collect($baris)->contains(fn (ItemKiriman $i) => $i->kurang());
+
+            return $this->selesaikanKiriman($terkunci, $oleh, $baris, $sebagian ? Kiriman::SEBAGIAN : Kiriman::DITERIMA, nota: $nota);
         });
+    }
+
+    /**
+     * Tolak kiriman (layar/kiriman-masuk.md): alasan wajib, stok tidak berubah. Ditaruh di sini supaya pemeriksaan
+     * "hanya sekali" memakai kunci baris yang sama dengan Terima.
+     */
+    public function tolakKiriman(Kiriman $kiriman, Pengguna $oleh, string $alasan): Kiriman
+    {
+        $alasan = trim(preg_replace('/\s+/u', ' ', $alasan));
+        if ($alasan === '' || mb_strlen($alasan) > 255) {
+            throw new AturanStokException('Tulis alasan menolak, paling banyak 255 huruf.');
+        }
+
+        return DB::transaction(function () use ($kiriman, $oleh, $alasan) {
+            $terkunci = $this->kunciKiriman($kiriman, $oleh);
+
+            return $this->selesaikanKiriman($terkunci, $oleh, $terkunci->item()->get()->all(), Kiriman::DITOLAK, alasan: $alasan);
+        });
+    }
+
+    /** Kunci baris kiriman milik toko pengguna dan pastikan masih berstatus dikirim. */
+    private function kunciKiriman(Kiriman $kiriman, Pengguna $oleh): Kiriman
+    {
+        $terkunci = Kiriman::withoutGlobalScope(TokoScope::class)
+            ->whereKey($kiriman->getKey())
+            ->lockForUpdate()
+            ->first();
+
+        if (! $terkunci || (int) $terkunci->toko_id !== (int) $oleh->toko_id || $oleh->adalahPemasok()) {
+            throw new AturanStokException('Kiriman tidak ditemukan.');
+        }
+
+        if (! $terkunci->terbuka()) {
+            throw new AturanStokException('Kiriman ini sudah '.mb_strtolower($terkunci->label()).'. Tidak bisa diproses lagi.');
+        }
+
+        return $terkunci;
+    }
+
+    /** @param  array<int, ItemKiriman>  $item */
+    private function selesaikanKiriman(Kiriman $kiriman, Pengguna $oleh, array $item, string $status, ?NotaMasuk $nota = null, ?string $alasan = null): Kiriman
+    {
+        $kiriman->forceFill([
+            'status' => $status,
+            'alasan_tolak' => $alasan,
+            'nota_masuk_id' => $nota?->id,
+            'diproses_oleh' => $oleh->id,
+            'diproses_pada' => Carbon::now(),
+        ])->save();
+
+        $kiriman->setRelation('item', collect($item)->values());
+        $this->pemberitahuan->kirimanDiproses($kiriman);
+
+        return $kiriman;
+    }
+
+    /**
+     * Buat nota_masuk dan item_nota_masuk, lalu tambah stok tiap baris. Barang harus sudah dikunci dalam transaksi ini.
+     *
+     * @param  array<int, array{barang_id:int, satuan_id:int, jumlah:string|int|float, harga_satuan:int}>  $baris
+     */
+    private function catatNota(Pengguna $oleh, Pemasok $pemasok, Carbon|string $tanggal, ?string $nomorNota, Collection $barang, array $baris, string $keterangan): NotaMasuk
+    {
+        $nota = NotaMasuk::create([
+            'toko_id' => $oleh->toko_id,
+            'pemasok_id' => $pemasok->id,
+            'dicatat_oleh' => $oleh->id,
+            'nomor_nota' => $nomorNota,
+            'tanggal' => $tanggal,
+            'total' => 0,
+        ]);
+
+        $total = 0;
+        foreach ($baris as $b) {
+            $brg = $barang[$b['barang_id']];
+            $jumlah = Jumlah::normal($b['jumlah']);
+
+            $jumlahJual = match ((int) $b['satuan_id']) {
+                (int) $brg->satuan_beli_id => Jumlah::kali($jumlah, $brg->isi_per_satuan_beli),
+                (int) $brg->satuan_jual_id => $jumlah,
+                default => throw new AturanStokException(
+                    "Satuan untuk {$brg->nama} harus satuan beli atau satuan jual barang itu."
+                ),
+            };
+
+            $harga = (int) $b['harga_satuan'];
+            $subtotal = Jumlah::rupiah($jumlah, $harga);
+            $total += $subtotal;
+
+            $item = ItemNotaMasuk::create([
+                'nota_masuk_id' => $nota->id,
+                'barang_id' => $brg->id,
+                'satuan_id' => (int) $b['satuan_id'],
+                'jumlah' => $jumlah,
+                'harga_satuan' => $harga,
+                'jumlah_jual' => $jumlahJual,
+                'subtotal' => $subtotal,
+            ]);
+
+            $this->ubahStok($brg, $oleh, 'masuk', $jumlahJual, $item, $keterangan);
+        }
+
+        $nota->forceFill(['total' => $total])->save();
+
+        return $nota;
     }
 
     /**
@@ -405,7 +541,27 @@ class StokService
     ): void {
         $sisa = Jumlah::tambah($barang->stok_jual, $perubahan);
 
-        $barang->forceFill(['stok_jual' => $sisa])->save();
+        $barang->forceFill(['stok_jual' => $sisa]);
+
+        // Pemberitahuan stok (layar/pemberitahuan.md). Barang sudah terkunci, jadi penjualan bersamaan diperiksa
+        // berurutan dan status yang sama tidak diberitahukan dua kali. Hanya stok yang turun ke status yang lebih
+        // buruk dari yang tercatat yang diberitahukan. Status tercatat selalu disamakan dengan status sekarang,
+        // jadi stok yang naik (barang masuk, batal jual, stok awal) memulai siklus dari keadaan barunya.
+        $status = $barang->statusStok();
+        $nilai = $status === StatusStok::Aman ? null : $status->value;
+        $tingkatKini = self::TINGKAT[$nilai] ?? 0;
+        $tingkatTercatat = self::TINGKAT[$barang->status_diberitahukan] ?? 0;
+        $beritahu = Jumlah::banding($perubahan, '0') < 0 && $tingkatKini > $tingkatTercatat;
+
+        if ($tingkatKini !== $tingkatTercatat) {
+            $barang->forceFill(['status_diberitahukan' => $nilai]);
+        }
+
+        $barang->save();
+
+        if ($beritahu) {
+            $this->pemberitahuan->stokTurun($barang, $status);
+        }
 
         RiwayatStok::create([
             'toko_id' => $barang->toko_id,
@@ -430,7 +586,7 @@ class StokService
     private function kunciBarang(int $tokoId, array $ids, bool $denganTerhapus = false): Collection
     {
         $query = Barang::withoutGlobalScope(TokoScope::class)
-            ->with('satuanJual')
+            ->with(['satuanJual', 'satuanBeli'])
             ->where('toko_id', $tokoId)
             ->whereIn('id', $ids)
             ->orderBy('id')
