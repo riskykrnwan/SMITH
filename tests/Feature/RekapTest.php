@@ -720,7 +720,7 @@ class RekapTest extends TestCase
         $respons = $this->cetak(array_filter(['periode' => $periode, 'tanggal' => $tanggal]));
 
         $this->assertSame($penjualan, $this->stat($respons)['Penjualan']['nilai']);
-        $respons->assertSee('<title>'.$judul.' | SMITH</title>', false)
+        $respons->assertSee('<title>'.$judul.' | WarungKita</title>', false)
             ->assertSee('<h1>'.$judul.'</h1>', false)
             ->assertSeeText($this->toko['toko']->nama)
             ->assertSeeInOrder(['Ringkasan uang', 'Penjualan', $penjualan, 'Transaksi', 'Barang masuk', 'Selisih uang',

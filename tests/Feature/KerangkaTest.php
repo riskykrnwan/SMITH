@@ -33,7 +33,7 @@ class KerangkaTest extends TestCase
 
     public function test_kartu_paket_tersembunyi_secara_bawaan(): void
     {
-        $this->assertFalse(config('smith.tampil_paket'));
+        $this->assertFalse(config('warungkita.tampil_paket'));
 
         $this->actingAs($this->toko['pemilik'])->get('/beranda')->assertOk()
             ->assertDontSee('Masa uji coba')
@@ -42,7 +42,7 @@ class KerangkaTest extends TestCase
 
     public function test_kartu_paket_tampil_bila_config_dinyalakan(): void
     {
-        config(['smith.tampil_paket' => true]);
+        config(['warungkita.tampil_paket' => true]);
 
         $this->actingAs($this->toko['pemilik'])->get('/beranda')->assertOk()
             ->assertSee('class="s-promo"', false)

@@ -7,7 +7,7 @@
     $barang = fn (string $nama) => asset('aset/barang-'.$nama.'.svg');
 
     $hari = [
-        ['07.00', 'Toko buka', 'Pekerja masuk ke SMITH dari HP masing-masing.', 'storefront', false],
+        ['07.00', 'Toko buka', 'Pekerja masuk ke WarungKita dari HP masing-masing.', 'storefront', false],
         ['10.00', 'Pembeli ramai', 'Setiap penjualan dicatat dengan beberapa ketukan.', 'receipt', false],
         ['13.20', 'Minyak menipis', 'Minyak goreng masuk daftar barang yang perlu dipesan.', 'warning', true],
         ['15.00', 'Pesan ke pemasok', 'Pemilik mengirim pesanan lewat WhatsApp dari daftar itu.', 'chat-circle-text', false],
@@ -27,7 +27,7 @@
     ];
 
     $tanya = [
-        ['Apakah SMITH bisa dipakai di HP?', 'Bisa. SMITH dibuka lewat browser dan tampilannya menyesuaikan HP, tablet, maupun laptop. Tidak perlu memasang aplikasi dari Play Store.'],
+        ['Apakah WarungKita bisa dipakai di HP?', 'Bisa. WarungKita dibuka lewat browser dan tampilannya menyesuaikan HP, tablet, maupun laptop. Tidak perlu memasang aplikasi dari Play Store.'],
         ['Bagaimana kalau barang dibeli per karton tapi dijual per botol?', 'Atur isi satu karton di data barang. Setelah itu barang masuk dicatat per karton, penjualan per botol, dan sisa stok dihitung otomatis.'],
         ['Siapa yang membuat akun pekerja?', 'Pemilik, dari halaman Pengaturan. Pekerja hanya melihat Catat jual, Pesanan online, Sisa stok, dan Catatan toko.'],
         ['Data barang saya banyak. Harus diketik satu per satu?', 'Impor dari Excel sedang dikembangkan; untuk sekarang barang ditambah lewat Data barang.'],
@@ -37,14 +37,14 @@
 
 <x-layouts.dasar class="s-badan-landing">
     <x-slot:kepala>
-        <meta name="description" content="SMITH membantu toko kebutuhan harian, kelontong, sembako, dan minimarket mencatat penjualan dan sisa stok dari HP.">
+        <meta name="description" content="WarungKita membantu toko kebutuhan harian, kelontong, sembako, dan minimarket mencatat penjualan dan sisa stok dari HP.">
     </x-slot:kepala>
 
     <header class="s-landing-atas">
         <div class="s-landing__wadah s-landing-atas__isi">
-            <a href="{{ route('awal') }}" class="s-landing-merek" aria-label="SMITH, halaman depan">
-                <img src="{{ asset('aset/logo-smith.svg') }}" alt="" width="40" height="40">
-                <span>SMITH</span>
+            <a href="{{ route('awal') }}" class="s-landing-merek" aria-label="WarungKita, halaman depan">
+                <img src="{{ asset('aset/logo-warungkita.svg') }}" alt="" width="40" height="40">
+                <span>WarungKita</span>
             </a>
             <nav aria-label="Bagian halaman" class="s-landing-atas__nav">
                 <a href="#fitur">Fitur</a>
@@ -64,7 +64,7 @@
         <section class="s-landing-hero" aria-labelledby="judul-hero">
             <div class="s-landing__wadah s-landing-hero__teks">
                 <h1 id="judul-hero" class="s-landing-hero__judul">Catat jualan, stok toko terhitung sendiri</h1>
-                <p class="s-landing-hero__lead">SMITH membantu toko kebutuhan harian, kelontong, sembako, dan minimarket. Pekerja mencatat penjualan dari HP, pemilik melihat sisa stok dan rekap dari mana saja.</p>
+                <p class="s-landing-hero__lead">WarungKita membantu toko kebutuhan harian, kelontong, sembako, dan minimarket. Pekerja mencatat penjualan dari HP, pemilik melihat sisa stok dan rekap dari mana saja.</p>
                 <div class="s-landing-hero__aksi">
                     <x-button besar :href="route('daftar')">Daftar toko gratis</x-button>
                     <x-button besar varian="secondary" href="#cara-kerja">Lihat cara kerja</x-button>
@@ -88,7 +88,7 @@
                 <div class="s-landing-layar" role="img" aria-label="Contoh beranda pemilik: penjualan hari ini, grafik tujuh hari, dan stok menipis">
                     <div class="s-landing-layar__dalam" aria-hidden="true">
                         <div class="s-landing-layar__samping">
-                            <span class="s-landing-layar__merek"><img src="{{ asset('aset/logo-smith.svg') }}" alt="" width="28" height="28"><b>SMITH</b></span>
+                            <span class="s-landing-layar__merek"><img src="{{ asset('aset/logo-warungkita.svg') }}" alt="" width="28" height="28"><b>WarungKita</b></span>
                             <span class="s-landing-layar__menu s-landing-layar__menu--aktif">Beranda</span>
                             <span class="s-landing-layar__menu">Catat jual</span>
                             <span class="s-landing-layar__menu">Sisa stok<b class="s-landing-layar__lencana">3</b></span>
@@ -130,11 +130,11 @@
             </div>
         </section>
 
-        {{-- Yang dikerjakan SMITH setiap hari --}}
+        {{-- Yang dikerjakan WarungKita setiap hari --}}
         <section id="fitur" class="s-landing-fitur" aria-labelledby="judul-fitur">
             <div class="s-landing__wadah">
                 <div class="s-landing__kepala">
-                    <h2 id="judul-fitur" class="s-landing__h2">Yang dikerjakan SMITH setiap hari</h2>
+                    <h2 id="judul-fitur" class="s-landing__h2">Yang dikerjakan WarungKita setiap hari</h2>
                     <p class="s-landing__sub">Empat pekerjaan yang biasanya dicatat di buku atau diingat-ingat, sekarang tersimpan di satu tempat.</p>
                 </div>
 
@@ -329,7 +329,7 @@ Terima kasih.</span>
         <section class="s-landing__wadah s-landing-ajak" aria-labelledby="judul-ajak">
             <div class="s-landing-ajak__kotak">
                 <div class="s-landing-ajak__teks">
-                    <h2 id="judul-ajak" class="s-landing-ajak__judul">Coba SMITH di toko Anda selama masa uji coba</h2>
+                    <h2 id="judul-ajak" class="s-landing-ajak__judul">Coba WarungKita di toko Anda selama masa uji coba</h2>
                     <p>Daftarkan toko, isi beberapa barang, lalu bagikan akses ke pekerja.</p>
                     <div class="s-landing-ajak__aksi">
                         <a href="{{ route('daftar') }}" class="s-landing-ajak__tombol s-landing-ajak__tombol--kuning">Daftar toko gratis</a>
@@ -344,15 +344,15 @@ Terima kasih.</span>
     <footer class="s-landing-bawah">
         <div class="s-landing__wadah s-landing-bawah__isi">
             <span class="s-landing-merek s-landing-merek--kecil">
-                <img src="{{ asset('aset/logo-smith.svg') }}" alt="" width="30" height="30">
-                <span>SMITH</span>
+                <img src="{{ asset('aset/logo-warungkita.svg') }}" alt="" width="30" height="30">
+                <span>WarungKita</span>
             </span>
             <nav aria-label="Tautan bawah" class="s-landing-bawah__nav">
                 <a href="#fitur">Fitur</a>
                 <a href="#paket">Paket</a>
                 <a href="{{ route('masuk') }}">Masuk</a>
             </nav>
-            <span>© 2026 SMITH</span>
+            <span>© 2026 WarungKita</span>
         </div>
     </footer>
 </x-layouts.dasar>

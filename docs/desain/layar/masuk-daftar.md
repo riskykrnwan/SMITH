@@ -4,7 +4,7 @@ Screenshot: `Auth.png` (laptop, tab Masuk), `AuthHP.png` (HP, tab Masuk), `Dafta
 
 ## Laptop
 
-Dua panel berdampingan. Kiri: panel krem `#FCF5E9` radius 24px (margin 16px) berisi logo + SMITH, judul "Toko Anda, tercatat rapi setiap hari" (hijau tua, 800), paragraf "Pekerja mencatat penjualan dari HP. Sisa stok terhitung sendiri. Pemilik melihat rekap dari mana saja.", dan ilustrasi toko di dasar panel (`aset/ilustrasi-toko.svg`). Kanan: tautan "Halaman depan" (`caret-left`) di pojok atas, lalu form selebar sekitar 420px yang dipusatkan vertikal.
+Dua panel berdampingan. Kiri: panel krem `#FCF5E9` radius 24px (margin 16px) berisi logo + WarungKita, judul "Toko Anda, tercatat rapi setiap hari" (hijau tua, 800), paragraf "Pekerja mencatat penjualan dari HP. Sisa stok terhitung sendiri. Pemilik melihat rekap dari mana saja.", dan ilustrasi toko di dasar panel (`aset/ilustrasi-toko.svg`). Kanan: tautan "Halaman depan" (`caret-left`) di pojok atas, lalu form selebar sekitar 420px yang dipusatkan vertikal.
 
 ## Tab Masuk
 
@@ -31,7 +31,7 @@ Setelah mendaftar, pengguna masuk ke Panduan awal (`panduan-awal.md`).
 
 ## HP
 
-Tanpa panel krem. Baris atas: logo + SMITH di kiri, tautan "Halaman depan" di kanan. Form di bawahnya (masuk: dipusatkan vertikal; daftar: mulai dari atas). Tab, kolom, dan tombol selebar penuh. Padding samping 24px.
+Tanpa panel krem. Baris atas: logo + WarungKita di kiri, tautan "Halaman depan" di kanan. Form di bawahnya (masuk: dipusatkan vertikal; daftar: mulai dari atas). Tab, kolom, dan tombol selebar penuh. Padding samping 24px.
 
 ## Perilaku
 
@@ -43,7 +43,7 @@ Tanpa panel krem. Baris atas: logo + SMITH di kiri, tautan "Halaman depan" di ka
 
 Diputuskan pemilik proyek, 28 November 2026 (tahap 5b).
 
-1. **"Lupa kata sandi?" membuka keterangan singkat, DIPUTUSKAN.** Dialog: pekerja minta pemilik toko mengganti kata sandi di Pengaturan; pemilik menghubungi admin SMITH. Belum ada pemulihan otomatis (tautan atau kode lewat WhatsApp).
+1. **"Lupa kata sandi?" membuka keterangan singkat, DIPUTUSKAN.** Dialog: pekerja minta pemilik toko mengganti kata sandi di Pengaturan; pemilik menghubungi admin WarungKita. Belum ada pemulihan otomatis (tautan atau kode lewat WhatsApp).
 2. **Tautan "Halaman depan" disembunyikan, DIPUTUSKAN,** sampai layar Landing dibangun. Logo di HP tidak menjadi tautan dulu. *Tahap 8: Landing sudah dibangun; tautan "Halaman depan" dan logo HP kembali menuju `/`.*
 3. **Kotak isian tanpa contoh data, DIPUTUSKAN** (pengguna, 1 Desember 2026). Placeholder contoh nama toko, nama orang, nama pengguna, lokasi, pemasok, dan nomor HP dihapus dari Masuk, Daftar, Panduan awal (langkah Toko dan Pekerja), Pengaturan (akun pekerja, profil toko), dan form Pemasok. Teks bantuan di bawah kotak tetap ada. Screenshot acuan masih menampilkan contoh lama; aturan ini yang berlaku.
 
@@ -59,7 +59,7 @@ Butir bertanda DIPUTUSKAN sudah disetujui pengguna; sisanya saran yang belum dik
 6. DIPUTUSKAN (disetujui pengguna, 29 November 2026). **Batas pendaftaran: 3 pendaftaran berhasil per jam per alamat IP.** Angkanya saran; percobaan yang gagal validasi tidak dihitung. Saat terlampaui, form menampilkan "Terlalu banyak pendaftaran dari jaringan ini. Coba lagi dalam N menit."
 7. DIPUTUSKAN (disetujui pengguna, 29 November 2026). **Isi toko baru:** `jenis` kosong (dipilih di Panduan awal), `paket` uji coba, `uji_coba_sampai` kosong (lama uji coba belum diputuskan), `terima_pesanan_online` mati. Kategori dan satuan dari `data-contoh.md` "Daftar pilihan awal" (`App\Support\PilihanAwal`, dipakai juga oleh seeder).
 8. **Setelah mendaftar** pemilik langsung masuk (sesi baru, tanpa "tetap masuk") dan mendarat di Panduan awal langkah 1 (tahap 8; sebelumnya Beranda).
-9. **"Sesi berakhir" muncul di tiga keadaan:** (a) di dalam aplikasi setelah 120 menit tanpa aktivitas di semua tab peramban itu (waktu aktivitas terakhir dibagi lewat localStorage), tidak dipasang bila "Tetap masuk" dipakai; (b) saat membuka halaman aplikasi setelah sesi habis, halaman Masuk dibuka dengan lembar itu (cookie penanda `smith_pernah_masuk`, dipasang saat masuk dan dihapus saat keluar); (c) saat form terkirim setelah sesi habis (419), tidak ada yang disimpan dan setelah masuk lagi pengguna kembali ke halaman tadi. Form Masuk atau Daftar yang terlalu lama terbuka kembali ke form dengan pesan "Halaman sudah terlalu lama terbuka. Silakan coba lagi."
+9. **"Sesi berakhir" muncul di tiga keadaan:** (a) di dalam aplikasi setelah 120 menit tanpa aktivitas di semua tab peramban itu (waktu aktivitas terakhir dibagi lewat localStorage), tidak dipasang bila "Tetap masuk" dipakai; (b) saat membuka halaman aplikasi setelah sesi habis, halaman Masuk dibuka dengan lembar itu (cookie penanda `warungkita_pernah_masuk`, dipasang saat masuk dan dihapus saat keluar); (c) saat form terkirim setelah sesi habis (419), tidak ada yang disimpan dan setelah masuk lagi pengguna kembali ke halaman tadi. Form Masuk atau Daftar yang terlalu lama terbuka kembali ke form dengan pesan "Halaman sudah terlalu lama terbuka. Silakan coba lagi."
 10. DIPUTUSKAN (disetujui pengguna, 29 November 2026). **Tombol Masuk nonaktif saat terkunci** memakai gaya nonaktif bawaan komponen (memudar, `komponen.md`), bukan abu `#B9C4BC` dari `layar/keamanan.md`, karena warna itu tidak ada di `token.md`.
 
 ## Sisa pekerjaan

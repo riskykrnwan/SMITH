@@ -1,6 +1,8 @@
-# SMITH — aturan proyek untuk Claude Code
+# WarungKita — aturan proyek untuk Claude Code
 
-SMITH adalah aplikasi web pencatatan penjualan dan stok untuk toko kebutuhan harian, kelontong, sembako, dan minimarket. Pekerja mencatat penjualan dari HP, pemilik melihat sisa stok dan rekap dari mana saja. Satu web untuk HP, tablet, dan laptop. Tiga peran yang punya akun: pemilik, pekerja, dan pemasok. Pelanggan memesan tanpa akun.
+> **Catatan cabang:** cabang `warungkita` memakai nama **WarungKita** untuk mata kuliah Analisis Sistem Informasi. Cabang `main` masih bernama SMITH. Nama database `db_smith` (dan `smith_test` untuk tes), folder `docs/mbd/`, `docs/laporan/`, `docs/desain/sumber-canvas/`, dan `database/smith.dbml` sengaja tidak diubah.
+
+WarungKita adalah aplikasi web pencatatan penjualan dan stok untuk toko kebutuhan harian, kelontong, sembako, dan minimarket. Pekerja mencatat penjualan dari HP, pemilik melihat sisa stok dan rekap dari mana saja. Satu web untuk HP, tablet, dan laptop. Tiga peran yang punya akun: pemilik, pekerja, dan pemasok. Pelanggan memesan tanpa akun.
 
 Proyek ini dipakai untuk dua mata kuliah (MIS dan Kewirausahaan) dengan studi kasus yang sama. Implementasi memakai **Laravel + Blade + Bootstrap 5**.
 

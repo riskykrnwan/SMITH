@@ -1,4 +1,4 @@
-// SMITH: Bootstrap 5.3 lewat Sass, ditimpa dengan token desain.
+// WarungKita: Bootstrap 5.3 lewat Sass, ditimpa dengan token desain.
 // Bootstrap dipakai untuk grid, utilitas, dan perilaku (collapse, offcanvas, modal, dropdown, tooltip),
 // bukan untuk tampilan. Tampilan komponen ditulis sendiri di folder komponen/.
 
@@ -15,7 +15,7 @@
 @import 'bootstrap/scss/utilities';
 
 // 3. Bagian Bootstrap yang dipakai. Tombol, badge, kartu, tabel, alert, dan sejenisnya
-//    sengaja tidak dimuat karena SMITH punya komponen sendiri.
+//    sengaja tidak dimuat karena WarungKita punya komponen sendiri.
 @import 'bootstrap/scss/root';
 @import 'bootstrap/scss/reboot';
 @import 'bootstrap/scss/type';
@@ -32,7 +32,7 @@
 @import 'bootstrap/scss/helpers';
 @import 'bootstrap/scss/utilities/api';
 
-// 4. SMITH
+// 4. WarungKita
 @import 'dasar';
 @import 'gerak';
 @import 'komponen/tombol';

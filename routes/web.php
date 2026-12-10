@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Route;
 // (pemilik Beranda, atau Panduan awal bila belum selesai; pekerja Catat jual).
 Route::get('/', fn (Request $request) => $request->user()
     ? redirect($request->user()->halamanAwal())
-    : view('landing.index', ['whatsappTim' => PanduanController::urlTim('Halo tim SMITH, saya ingin bertanya tentang paket Pendampingan.')]))
+    : view('landing.index', ['whatsappTim' => PanduanController::urlTim('Halo tim WarungKita, saya ingin bertanya tentang paket Pendampingan.')]))
     ->name('awal');
 
 // Halaman uji tampilan (token dan komponen). Hanya bila APP_ENV=local dan APP_DEBUG=true (tidak terdaftar saat demo).

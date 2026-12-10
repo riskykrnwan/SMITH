@@ -7,11 +7,11 @@ Screenshot: `App.png` (master laptop), `MenuLaptopCiut.png`, `MenuTabletBuka.png
 | | Laptop ≥ 1180px | Tablet 700–1179px | HP < 700px |
 |---|---|---|---|
 | Menu | Sidebar 264px dengan label. Tombol `caret-double-left` menciutkannya jadi rel 88px (tombol berubah `caret-double-right`) | Rel ikon 88px permanen. Tombol `list` di top bar membuka laci 292px di atas rel | Tanpa sidebar. Tombol `list` membuka laci 292px dari kiri |
-| Top bar | 76px: cari, bantuan, lonceng, menu avatar | 76px: tombol menu, cari, bantuan, lonceng, avatar | 64px: tombol menu, logo + SMITH (di bawah 360px hanya gambar logo), tombol cari, lonceng, avatar |
+| Top bar | 76px: cari, bantuan, lonceng, menu avatar | 76px: tombol menu, cari, bantuan, lonceng, avatar | 64px: tombol menu, logo + WarungKita (di bawah 360px hanya gambar logo), tombol cari, lonceng, avatar |
 | Panel isi | Latar `#F3F5F1`, radius 24px, margin kanan dan bawah 16px, padding `28px 32px 40px` | Sama, padding `24px 24px 36px` | Penuh lebar, tanpa radius, padding `20px 16px 28px`, h1 24px |
 | Aksi halaman | Tombol di kanan judul | Tombol di kanan judul | Tidak ada di kepala halaman. Aksi dipindah ke dalam isi atau bilah bawah |
 
-Logo di sidebar: `aset/logo-smith.svg` 36px + teks "SMITH" 18px/800, spasi huruf 0,06em.
+Logo di sidebar: `aset/logo-warungkita.svg` 36px + teks "WarungKita" 18px/800, spasi huruf 0,06em.
 
 ## Isi menu
 
@@ -24,7 +24,7 @@ Pemasok (peran baru, 2 Desember 2026, `pemasok-masuk.md`): Sisa stok, Kirim bara
 
 Menu baru (Pesanan online, Catatan toko) ditambahkan untuk tugas MIS 10 dan 11; acuan: `screenshot/baru/MenuBaruHPBuka.png`, `MenuBaruPekerjaHPBuka.png`, dan sidebar di papan laptop baru. Dengan 12 item, sidebar laptop setinggi 800px tidak muat bersama kartu "Masa uji coba": daftar menu boleh digulir (overflow-y auto) dan kartu tetap di dasar.
 
-**Kartu "Masa uji coba" disembunyikan (tahap 10)** sampai fitur langganan dibuat. Kartu hanya tampil bila `config('smith.tampil_paket')` bernilai true (env `SMITH_TAMPIL_PAKET`, bawaan `false`), dan tetap hanya untuk pemilik toko berpaket uji coba. Kolom `toko.paket` tetap ada dan tetap diisi; bagian Paket di Pengaturan tidak berubah.
+**Kartu "Masa uji coba" disembunyikan (tahap 10)** sampai fitur langganan dibuat. Kartu hanya tampil bila `config('warungkita.tampil_paket')` bernilai true (env `WARUNGKITA_TAMPIL_PAKET`, bawaan `false`), dan tetap hanya untuk pemilik toko berpaket uji coba. Kolom `toko.paket` tetap ada dan tetap diisi; bagian Paket di Pengaturan tidak berubah.
 
 Item aktif mengikuti halaman. Riwayat menandai "Sisa stok" aktif, Tambah barang menandai "Data barang" aktif. Laptop: item aktif punya garis hijau 4px (radius kanan 4px) di tepi kiri sidebar.
 

@@ -44,7 +44,7 @@ if (tombolTunggu) {
 // Semua tab di peramban ini berbagi satu sesi (cookie yang sama), jadi waktu aktivitas terakhir disimpan di
 // localStorage: tab yang diam tidak menampilkan lembar selama tab lain masih dipakai.
 const lembarSesi = document.querySelector('[data-s-sesi]');
-const KUNCI_AKTIVITAS = 'smith.aktivitas';
+const KUNCI_AKTIVITAS = 'warungkita.aktivitas';
 
 export function catatAktivitas() {
     try {

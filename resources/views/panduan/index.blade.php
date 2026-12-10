@@ -23,8 +23,8 @@
     <header class="s-panduan-atas">
         <div class="s-panduan-atas__isi">
             <span class="s-panduan-atas__merek">
-                <img src="{{ asset('aset/logo-smith.svg') }}" alt="" width="40" height="40">
-                <span>SMITH</span>
+                <img src="{{ asset('aset/logo-warungkita.svg') }}" alt="" width="40" height="40">
+                <span>WarungKita</span>
             </span>
             <span class="s-panduan-atas__pil">Langkah {{ $nomor }} dari 4</span>
         </div>

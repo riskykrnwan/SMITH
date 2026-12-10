@@ -119,7 +119,7 @@ Terakhir dicatat: Retur minyak goreng, kemarin, botol bocor (−1 botol). Hitung
 
 ## Pesanan online (layar baru, tugas MIS 10)
 
-Alamat halaman toko: `smith.id/toko/berkah-jaya` (slug `berkah-jaya`). Semua barang `tampil_online` = true; air mineral tidak tampil karena stok 0.
+Alamat halaman toko: `warungkita.id/toko/berkah-jaya` (slug `berkah-jaya`). Semua barang `tampil_online` = true; air mineral tidak tampil karena stok 0.
 
 | Kode | Pelanggan | Nomor HP | Cara terima | Barang | Total | Status | Masuk |
 |---|---|---|---|---|---|---|---|

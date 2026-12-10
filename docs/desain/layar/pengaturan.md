@@ -25,7 +25,7 @@ Pada `PengaturanHP.png` tabel Akun pekerja terpotong di tepi kanan (kolom "Ubah"
 
 Screenshot: `screenshot/baru/PengaturanOnlineLaptop.png` (hanya kartu baru; letakkan di bawah kartu yang sudah ada).
 
-- Kartu **Pesanan online** (`shopping-bag`, sakelar di kanan): penjelasan singkat; "Alamat halaman toko" = awalan abu `smith.id/toko/` + slug yang bisa diubah, tombol "Salin" (`copy`) dan "Bagikan" (`whatsapp-logo`); bantuan "Huruf kecil dan tanda hubung. Mengubah alamat membuat tautan lama tidak berlaku." Slug unik; validasi `^[a-z0-9-]{3,60}$`.
+- Kartu **Pesanan online** (`shopping-bag`, sakelar di kanan): penjelasan singkat; "Alamat halaman toko" = awalan abu `warungkita.id/toko/` + slug yang bisa diubah, tombol "Salin" (`copy`) dan "Bagikan" (`whatsapp-logo`); bantuan "Huruf kecil dan tanda hubung. Mengubah alamat membuat tautan lama tidak berlaku." Slug unik; validasi `^[a-z0-9-]{3,60}$`.
 - Kartu **Barang yang tampil di halaman toko**: tabel Barang, Sisa, sakelar "Tampil online" (`barang.tampil_online`). Barang dengan sisa 0 tetap bisa disetel tetapi tidak tampil ("0 botol, tidak tampil"). Catatan: "Barang dengan sisa 0 otomatis disembunyikan dan muncul lagi setelah barang masuk."
 - Saran: sakelar "Tampil online" juga ada di form Tambah/ubah barang.
 
@@ -37,7 +37,7 @@ Permintaan pengguna untuk tahap ini, yang menggantikan sebagian isi di atas:
 - **Alamat halaman toko (slug) tidak bisa diubah** di Pengaturan, karena tautan toko sudah tersebar. Ini menggantikan isian slug yang bisa diubah di bagian "Tambahan: pesanan online".
 - **Kartu Pesanan online** berisi sakelar terima pesanan online, alamat halaman toko sebenarnya dengan tombol Salin dan Bagikan, dan jumlah barang yang tampil online dengan tautan ke Data barang. Tabel "Barang yang tampil di halaman toko" tidak dibuat; centang "Tampilkan di toko online" ada di form barang.
 - **Keterangan Akun pekerja** mengikuti Keputusan 11: "Pekerja hanya bisa membuka Catat jual, Pesanan online, Sisa stok, dan Catatan toko."
-- **Tombol "Tanya lewat WhatsApp"** di kartu Paket disembunyikan sampai nomor admin SMITH ditentukan.
+- **Tombol "Tanya lewat WhatsApp"** di kartu Paket disembunyikan sampai nomor admin WarungKita ditentukan.
 
 ## Catatan penerapan (tahap 5e, saran Claude, perlu dikonfirmasi pengguna)
 
@@ -69,6 +69,6 @@ DIPUTUSKAN (pengguna, 2 Desember 2026), kecuali butir bertanda saran.
 
 ## Sisa pekerjaan
 
-- Tombol "Tanya lewat WhatsApp" di kartu Paket: menunggu nomor admin SMITH.
+- Tombol "Tanya lewat WhatsApp" di kartu Paket: menunggu nomor admin WarungKita.
 - Halaman `/kebijakan` (kebijakan keamanan) belum dibangun.
 

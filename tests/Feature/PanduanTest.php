@@ -240,13 +240,13 @@ class PanduanTest extends TestCase
     {
         $this->selesaikanLangkahToko();
 
-        config(['smith.whatsapp_tim' => '6281200000000']);
+        config(['warungkita.whatsapp_tim' => '6281200000000']);
         $this->get('/panduan/barang')
             ->assertSeeTextInOrder(['Foto daftar barang, rak, atau nota pembelian terakhir.', 'Kirim lewat WhatsApp ke tim kami.',
                 'Data barang muncul di toko Anda, lalu tinggal diperiksa.', 'Kirim foto lewat WhatsApp'])
-            ->assertSee('href="https://wa.me/6281200000000?text=Halo%20tim%20SMITH', false);
+            ->assertSee('href="https://wa.me/6281200000000?text=Halo%20tim%20WarungKita', false);
 
-        config(['smith.whatsapp_tim' => null]);
+        config(['warungkita.whatsapp_tim' => null]);
         $this->get('/panduan/barang')->assertDontSee('wa.me', false)->assertSeeText('Nomor WhatsApp tim belum tersedia.');
     }
 

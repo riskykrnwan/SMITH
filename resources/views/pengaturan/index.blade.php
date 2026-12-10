@@ -146,7 +146,7 @@
                         <li><b>Pendampingan</b><span>Kami isi data barang dan melatih pekerja</span></li>
                     </ul>
                     <p class="s-pengaturan__keterangan">Harga diumumkan setelah masa uji coba.</p>
-                    {{-- Tombol "Tanya lewat WhatsApp" menunggu nomor admin SMITH (pengaturan.md, sisa pekerjaan). --}}
+                    {{-- Tombol "Tanya lewat WhatsApp" menunggu nomor admin WarungKita (pengaturan.md, sisa pekerjaan). --}}
                 </section>
             </aside>
         </div>

@@ -21,8 +21,8 @@
         <main class="s-lembar" id="isi-utama">
             <header class="s-lembar__kepala">
                 <div class="s-lembar__merek">
-                    <img src="{{ asset('aset/logo-smith.svg') }}" alt="" width="36" height="36">
-                    <span>SMITH</span>
+                    <img src="{{ asset('aset/logo-warungkita.svg') }}" alt="" width="36" height="36">
+                    <span>WarungKita</span>
                 </div>
                 <div class="s-lembar__judul">
                     <h1>{{ $judulCetak }}</h1>

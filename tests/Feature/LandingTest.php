@@ -23,15 +23,15 @@ class LandingTest extends TestCase
             'Daftar toko gratis', 'Lihat cara kerja',
             'Gratis selama masa uji coba. Bisa dibuka di HP, tablet, dan laptop.',
             'Dari lapak ke layar pemilik', 'Angka di atas hanya contoh tampilan.',
-            'Yang dikerjakan SMITH setiap hari',
+            'Yang dikerjakan WarungKita setiap hari',
             'Penjualan tercatat dalam beberapa ketukan', 'Beli per karton, jual per botol',
             'Pesan ke pemasok tanpa mengetik ulang', 'Rekap harian saat toko tutup',
             'Satu hari di toko pasar', '07.00', 'Toko buka', '21.00', 'Toko tutup',
             'Pemilik dan pekerja melihat menu yang berbeda',
             'Paket', 'Gratis', 'Toko', 'Pendampingan',
             'Pertanyaan yang sering muncul', 'Berapa harganya?',
-            'Coba SMITH di toko Anda selama masa uji coba',
-            '© 2026 SMITH',
+            'Coba WarungKita di toko Anda selama masa uji coba',
+            '© 2026 WarungKita',
         ]);
 
         // Tanpa kerangka aplikasi (tidak ada menu samping) dan tanpa sisa halaman bawaan Laravel.
@@ -78,11 +78,11 @@ class LandingTest extends TestCase
 
     public function test_tanya_lewat_whatsapp_memakai_nomor_tim_dari_konfigurasi(): void
     {
-        config(['smith.whatsapp_tim' => '6281200000000']);
+        config(['warungkita.whatsapp_tim' => '6281200000000']);
         $this->get('/')->assertSee('href="https://wa.me/6281200000000?text=', false)->assertSeeText('Tanya lewat WhatsApp');
 
         // Nomor belum diatur: tidak ada tautan WhatsApp yang dikarang.
-        config(['smith.whatsapp_tim' => null]);
+        config(['warungkita.whatsapp_tim' => null]);
         $this->get('/')->assertDontSee('wa.me', false)->assertSeeText('Kontak tim menyusul');
     }
 
@@ -104,7 +104,7 @@ class LandingTest extends TestCase
             $html = $this->get($url)->assertOk()->assertSeeText('Halaman depan')->getContent();
             $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('awal'), '/').'" class="s-tamu__depan">/', $html);
             // Logo di HP juga menuju halaman depan.
-            $this->assertStringContainsString('class="s-tamu__merek s-tamu__merek--hp" aria-label="SMITH, halaman depan"', $html);
+            $this->assertStringContainsString('class="s-tamu__merek s-tamu__merek--hp" aria-label="WarungKita, halaman depan"', $html);
         }
     }
 }

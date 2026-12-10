@@ -109,7 +109,7 @@ class TokoOnlineTest extends TestCase
             ->assertSeeInOrder(['Beras', 'Rp14.000', '/ kg', 'Minyak goreng', 'Gula pasir'])
             ->assertSee('name="jumlah['.$this->beras->id.']"', false)
             ->assertSee('data-max="25"', false)
-            ->assertSeeText('Barang yang habis tidak ditampilkan. Halaman ini dibuat dengan SMITH.')
+            ->assertSeeText('Barang yang habis tidak ditampilkan. Halaman ini dibuat dengan WarungKita.')
             ->assertSeeText('Lanjut pesan')
             ->assertSee('href="'.$this->url('toko.cek').'"', false)
             ->assertDontSeeText('Barang tersembunyi')

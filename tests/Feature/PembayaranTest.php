@@ -303,7 +303,7 @@ class PembayaranTest extends TestCase
         $nomor = 'J-'.str_pad((string) $p->id, 6, '0', STR_PAD_LEFT);
 
         $this->actingAs($this->toko['pekerja'])->get(route('penjualan.struk', $p))->assertOk()
-            ->assertSee('<title>Struk '.$nomor.' | SMITH</title>', false)
+            ->assertSee('<title>Struk '.$nomor.' | WarungKita</title>', false)
             ->assertSeeInOrder(['Toko Berkah Jaya', 'Pasar Sentral, Blok B no. 12', 'WA 0812 3456 0000',
                 'Tanggal', '7 Des 2026, 10.42 WIB', 'No.', $nomor, 'Kasir', 'kasir1',
                 'Beras', '2 kg x Rp14.000', 'Rp28.000', 'Minyak goreng', '1 botol x Rp18.000', 'Rp18.000',

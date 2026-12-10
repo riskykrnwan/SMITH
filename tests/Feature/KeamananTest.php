@@ -86,7 +86,7 @@ class KeamananTest extends TestCase
             ->assertSee('data-bs-target="#dialog-lupa-sandi"', false)
             ->assertSee('id="dialog-lupa-sandi"', false)
             ->assertSeeText('minta pemilik toko mengganti kata sandi Anda di Pengaturan.')
-            ->assertSeeText('hubungi admin SMITH untuk memulihkan akun.');
+            ->assertSeeText('hubungi admin WarungKita untuk memulihkan akun.');
     }
 
     public function test_galat_masuk_di_kotak_tanpa_menyebut_kolom_dan_kata_sandi_tidak_disimpan_di_sesi(): void

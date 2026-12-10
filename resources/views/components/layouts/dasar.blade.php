@@ -6,8 +6,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ $judul ? $judul.' | SMITH' : 'SMITH' }}</title>
-        <link rel="icon" href="{{ asset('aset/logo-smith.svg') }}" type="image/svg+xml">
+        <title>{{ $judul ? $judul.' | WarungKita' : 'WarungKita' }}</title>
+        <link rel="icon" href="{{ asset('aset/logo-warungkita.svg') }}" type="image/svg+xml">
 
         {{-- Plus Jakarta Sans (huruf latin) dimuat lebih awal supaya teks tidak berganti huruf setelah tampil. --}}
         @foreach ([400, 500, 600, 700, 800] as $tebal)

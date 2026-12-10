@@ -1,6 +1,6 @@
 {{--
     Kerangka halaman toko publik untuk pelanggan tanpa akun (docs/desain/layar/toko-online.md).
-    Tanpa sidebar dan top bar SMITH. Kepala: ubin storefront, nama toko, lokasi (laptop) dan jam buka, badge Buka/Tutup.
+    Tanpa sidebar dan top bar WarungKita. Kepala: ubin storefront, nama toko, lokasi (laptop) dan jam buka, badge Buka/Tutup.
     Pesanan tetap boleh dikirim saat toko tutup.
 --}}
 @props(['toko', 'buka' => true, 'judul' => null, 'bawah' => null])

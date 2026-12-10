@@ -7,7 +7,7 @@
 // - Kamera selalu dimatikan saat dialog ditutup, halaman berpindah, atau tab tersembunyi.
 
 const JEDA_KODE_SAMA = 1500;
-const KUNCI_BIP = 'smith.bip';
+const KUNCI_BIP = 'warungkita.bip';
 const FORMAT = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf', 'qr_code'];
 
 function bacaBip() {

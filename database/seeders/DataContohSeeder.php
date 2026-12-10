@@ -490,7 +490,7 @@ class DataContohSeeder extends Seeder
     {
         $catatan = [
             ['sop', 'Stok', 'Menerima barang dari pemasok', 'barang-masuk', 4, implode("\n", [
-                'Dipakai setiap kali barang datang dari pemasok, supaya sisa stok di SMITH sama dengan barang di rak.',
+                'Dipakai setiap kali barang datang dari pemasok, supaya sisa stok di WarungKita sama dengan barang di rak.',
                 '1. Cocokkan nama pemasok dan barang di nota dengan barang yang datang.',
                 '2. Hitung jumlah per satuan beli (karton, dus, karung). Pisahkan barang yang rusak atau bocor.',
                 '3. Buka Barang masuk, salin isi nota. Stok bertambah otomatis dalam satuan jual.',

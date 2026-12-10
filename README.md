@@ -1,4 +1,4 @@
-# SMITH
+# WarungKita
 
 **Sistem Manajemen Informasi Toko Harian.** Aplikasi web untuk mencatat stok dan penjualan toko kebutuhan harian (kelontong, sembako, minimarket kecil). Satu tampilan responsif yang bisa dipakai di HP, tablet, dan laptop.
 

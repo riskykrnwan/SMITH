@@ -26,7 +26,7 @@ Cara utama: **VS Code + ekstensi Claude Code** di komputer sendiri (Windows, Lar
    ├── app/  resources/  routes/  ...
    ```
 4. **Siapkan database.** Di Laragon, jalankan MySQL, buat database `smith` (HeidiSQL atau `mysql`), lalu isi `.env`: `DB_CONNECTION=mysql`, `DB_DATABASE=smith`, `DB_USERNAME=root`, `DB_PASSWORD=` (kosong bila bawaan Laragon). Pakai MySQL, bukan SQLite, karena alur stok memakai penguncian baris (`lockForUpdate`) yang tidak berlaku di SQLite.
-5. **Git lokal.** `git init`, `git add .`, `git commit -m "Dasar proyek SMITH"`. Setelah itu commit setiap selesai satu layar. Bila hasil sebuah layar berantakan, `git restore .` atau `git reset --hard` mengembalikannya.
+5. **Git lokal.** `git init`, `git add .`, `git commit -m "Dasar proyek WarungKita"`. Setelah itu commit setiap selesai satu layar. Bila hasil sebuah layar berantakan, `git restore .` atau `git reset --hard` mengembalikannya.
 6. **Buka di VS Code.** `code .` di folder `smith`, pasang ekstensi **Claude Code** (anthropic.claude-code), masuk dengan akun Claude, lalu mulai sesi baru. `CLAUDE.md` terbaca otomatis. Di panel Claude Code, gunakan mode rencana (plan) untuk tahap besar supaya rencananya bisa Anda setujui dulu.
 7. **Pemeriksaan lingkungan di sesi pertama:**
    ```

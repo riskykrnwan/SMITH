@@ -29,10 +29,10 @@
     @endif
 
     <div class="s-tamu">
-        <aside class="s-tamu__panel" aria-label="Tentang SMITH">
+        <aside class="s-tamu__panel" aria-label="Tentang WarungKita">
             <span class="s-tamu__merek">
-                <img src="{{ asset('aset/logo-smith.svg') }}" alt="" width="40" height="40">
-                <span>SMITH</span>
+                <img src="{{ asset('aset/logo-warungkita.svg') }}" alt="" width="40" height="40">
+                <span>WarungKita</span>
             </span>
             <div class="s-tamu__ajak">
                 <p class="s-tamu__slogan">Toko Anda, tercatat rapi setiap hari</p>
@@ -44,9 +44,9 @@
         <main id="isi-utama" class="s-tamu__utama">
             {{-- Tautan "Halaman depan" ke Landing (masuk-daftar.md; ditampilkan lagi setelah Landing dibangun, tahap 8). --}}
             <div class="s-tamu__atas">
-                <a href="{{ route('awal') }}" class="s-tamu__merek s-tamu__merek--hp" aria-label="SMITH, halaman depan">
-                    <img src="{{ asset('aset/logo-smith.svg') }}" alt="" width="34" height="34">
-                    <span>SMITH</span>
+                <a href="{{ route('awal') }}" class="s-tamu__merek s-tamu__merek--hp" aria-label="WarungKita, halaman depan">
+                    <img src="{{ asset('aset/logo-warungkita.svg') }}" alt="" width="34" height="34">
+                    <span>WarungKita</span>
                 </a>
                 <a href="{{ route('awal') }}" class="s-tamu__depan">
                     <i class="ph-bold ph-caret-left" aria-hidden="true"></i>Halaman depan
@@ -134,7 +134,7 @@
         {{-- Lupa kata sandi (masuk-daftar.md keputusan 1): belum ada pemulihan otomatis. --}}
         <x-modal id="dialog-lupa-sandi" judul="Lupa kata sandi?">
             <p><strong>Pekerja:</strong> minta pemilik toko mengganti kata sandi Anda di Pengaturan.</p>
-            <p><strong>Pemilik:</strong> hubungi admin SMITH untuk memulihkan akun.</p>
+            <p><strong>Pemilik:</strong> hubungi admin WarungKita untuk memulihkan akun.</p>
             <x-slot:aksi><x-button penuh data-bs-dismiss="modal">Mengerti</x-button></x-slot:aksi>
         </x-modal>
     @endif

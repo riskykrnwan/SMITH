@@ -11,7 +11,7 @@ use Tests\TestCase;
 
 /**
  * Mode demo (tahap 9, docs/demo.md): APP_DEBUG=false. Halaman galat 403, 404, 419, 429, dan 500 tampil sebagai
- * halaman SMITH berbahasa Indonesia, tanpa jejak teknis. Halaman uji /_ui tidak terdaftar.
+ * halaman WarungKita berbahasa Indonesia, tanpa jejak teknis. Halaman uji /_ui tidak terdaftar.
  * Konfigurasi diubah hanya di dalam uji; berkas .env tidak disentuh.
  */
 class ModeDemoTest extends TestCase
@@ -56,7 +56,7 @@ class ModeDemoTest extends TestCase
             $this->tanpaJejakTeknis($respons);
         }
 
-        // 404 untuk tamu juga halaman SMITH.
+        // 404 untuk tamu juga halaman WarungKita.
         auth()->logout();
         $tamu = $this->get('/alamat/acak')->assertNotFound()->assertSeeText('Halaman ini tidak ada');
         $this->tanpaJejakTeknis($tamu);

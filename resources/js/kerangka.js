@@ -2,7 +2,7 @@
 // dan respon navigasi (item menu langsung aktif, bilah muat, perpindahan halaman).
 
 const akar = document.documentElement;
-const KUNCI_MENU = 'smith.menu';
+const KUNCI_MENU = 'warungkita.menu';
 
 function perbaruiTombolCiut() {
     const ciut = akar.classList.contains('menu-ciut');

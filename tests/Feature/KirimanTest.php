@@ -129,7 +129,7 @@ class KirimanTest extends TestCase
     {
         $kirim = fn (array $isian) => $this->actingAs($this->akunAgen)->post(route('pemasok-saya.kirim.simpan'), $isian);
 
-        $kirim($this->isian([$this->minyak->id => ['jumlah' => '', 'harga' => '']], '', '03/12/2026'))
+        $kirim($this->isian([$this->minyak->id => ['jumlah' => '', 'harga' => '']], '', now()->addDay()->format('d/m/Y')))
             ->assertSessionHasErrors(['nomor_surat_jalan' => 'Isi nomor surat jalan atau nota.',
                 'tanggal_kirim' => 'Tanggal kirim tidak boleh setelah hari ini.', 'item' => 'Isi jumlah paling sedikit satu barang.']);
         $kirim($this->isian([$this->minyak->id => ['jumlah' => '1,2345', 'harga' => 'Rp195.000']]))

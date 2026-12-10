@@ -196,7 +196,7 @@ class PanduanController extends Controller
             'namaJual' => 'botol',
             'barang' => Barang::with(['satuanBeli', 'satuanJual'])->orderBy('id')->get()
                 ->map(fn (Barang $b) => ['nama' => $b->nama, 'detail' => 'Sisa '.$b->teksSisa().', dijual per '.$b->satuanJual->nama]),
-            'whatsappTim' => self::urlTim('Halo tim SMITH, saya ingin dibantu mengisi data barang toko '.$toko->nama.'.'),
+            'whatsappTim' => self::urlTim('Halo tim WarungKita, saya ingin dibantu mengisi data barang toko '.$toko->nama.'.'),
         ];
     }
 
@@ -225,10 +225,10 @@ class PanduanController extends Controller
         return str_replace(':', '.', substr($jam, 0, 5));
     }
 
-    /** Tautan wa.me ke tim SMITH (config smith.whatsapp_tim), atau null bila nomornya belum diatur. */
+    /** Tautan wa.me ke tim WarungKita (config warungkita.whatsapp_tim), atau null bila nomornya belum diatur. */
     public static function urlTim(string $pesan): ?string
     {
-        $nomor = preg_replace('/\D+/', '', (string) config('smith.whatsapp_tim'));
+        $nomor = preg_replace('/\D+/', '', (string) config('warungkita.whatsapp_tim'));
 
         return $nomor !== '' ? 'https://wa.me/'.$nomor.'?text='.rawurlencode($pesan) : null;
     }

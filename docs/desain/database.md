@@ -1,4 +1,4 @@
-# Database SMITH
+# Database WarungKita
 
 Rancangan database untuk Laravel + MySQL. 18 tabel (15 awal, ditambah `kiriman`, `item_kiriman`, dan `pemberitahuan` pada 2 Desember 2026). Sumber ERD: `database/erd.svg` (dan `erd.png`). Bentuk lain dari skema yang sama: `database/smith.dbml` (tempel ke dbdiagram.io) dan diagram Mermaid di bawah. **Catatan 2 Desember 2026:** `erd.svg` dan `erd.png` belum memuat `pengguna.pemasok_id` dan `pemasok.jadwal_kirim` (peran pemasok); `smith.dbml`, Mermaid, dan tabel di bawah sudah. Buat ulang gambarnya dari `smith.dbml`. Gambar itu juga belum memuat `kiriman`, `item_kiriman`, `pemberitahuan`, `pemasok.kabari_otomatis`, dan `barang.status_diberitahukan` (kiriman dari pemasok dan pemberitahuan stok, 2 Desember 2026).
 
@@ -6,7 +6,7 @@ Aturan baca: bagian **"saran"** dan **"keputusan terbuka"** tidak digambar di de
 
 ## ERD
 
-![ERD SMITH](database/erd.png)
+![ERD WarungKita](database/erd.png)
 
 `erd.svg` dan `erd.png` diperbarui tahap 9 untuk kolom `toko.panduan_selesai_pada` (SVG disunting langsung, PNG dirender dengan Playwright dan font Plus Jakarta Sans lokal).
 

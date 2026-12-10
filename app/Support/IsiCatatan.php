@@ -7,7 +7,7 @@ namespace App\Support;
  * menjadi paragraf dan langkah bernomor (baris yang diawali "1." atau "1)"). Hasilnya hanya data teks: view
  * menampilkannya dengan {{ }}, jadi tag HTML dari pengguna tampil sebagai teks dan tidak pernah dijalankan.
  *
- * Nama layar SMITH di dalam teks (mis. "Barang masuk") ditandai tebal, seperti di desain.
+ * Nama layar WarungKita di dalam teks (mis. "Barang masuk") ditandai tebal, seperti di desain.
  */
 final class IsiCatatan
 {

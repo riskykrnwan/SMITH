@@ -1,6 +1,6 @@
 # Halaman toko untuk pelanggan (tamu)
 
-Layar baru untuk tugas MIS 10. Dibuka pelanggan tanpa akun. Tidak memakai kerangka aplikasi (tanpa sidebar dan top bar SMITH).
+Layar baru untuk tugas MIS 10. Dibuka pelanggan tanpa akun. Tidak memakai kerangka aplikasi (tanpa sidebar dan top bar WarungKita).
 
 Screenshot (`screenshot/baru/`): `TokoOnlineHP.png`, `TokoOnlineLaptop.png`, `TokoPesanHP.png`, `TokoStatusHP.png`. HP adalah tampilan utama karena pelanggan membuka dari tautan WhatsApp.
 
@@ -10,7 +10,7 @@ Rute saran: `/toko/{slug}` (katalog), `/toko/{slug}/pesan` (data pemesan), `/tok
 
 **Kepala (semua halaman):** ubin `storefront` (latar daun), nama toko tebal, baris kecil "Buka 07.00 sampai 21.00" (laptop: diawali lokasi), badge "Buka" hijau di kanan. Saran: badge "Tutup" netral di luar jam buka; pesanan tetap boleh dikirim dan diproses saat toko buka.
 
-**Katalog HP:** judul 22px "Pesan dari rumah, ambil atau diantar", subjudul "Pilih barang, kirim pesanan, lalu toko menghubungi Anda. Bayar saat barang diterima."; kolom cari "Cari barang"; chip kategori (Semua aktif hijau); kisi kartu barang minimal 150px (area gambar barang, nama, harga tebal + "/ satuan jual"; tombol "+ Tambah" atau stepper −/+ bila sudah dipilih, kartu terpilih bertepi hijau 2px); catatan kecil "Barang yang habis tidak ditampilkan. Halaman ini dibuat dengan SMITH."; bilah bawah: jumlah barang + total 20px/800, tombol hijau "Lanjut pesan".
+**Katalog HP:** judul 22px "Pesan dari rumah, ambil atau diantar", subjudul "Pilih barang, kirim pesanan, lalu toko menghubungi Anda. Bayar saat barang diterima."; kolom cari "Cari barang"; chip kategori (Semua aktif hijau); kisi kartu barang minimal 150px (area gambar barang, nama, harga tebal + "/ satuan jual"; tombol "+ Tambah" atau stepper −/+ bila sudah dipilih, kartu terpilih bertepi hijau 2px); catatan kecil "Barang yang habis tidak ditampilkan. Halaman ini dibuat dengan WarungKita."; bilah bawah: jumlah barang + total 20px/800, tombol hijau "Lanjut pesan".
 
 **Katalog laptop:** isi maksimal 1120px di tengah; kiri katalog (kartu minimal 170px), kanan panel "Pesanan Anda" 340px (daftar barang dipilih, total 26px, tombol "Lanjut pesan", catatan "Bayar saat barang diterima. ...").
 
