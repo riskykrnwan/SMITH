@@ -699,6 +699,8 @@ Layar baru (halaman toko publik, Pesanan masuk, Catatan toko) berasal dari tugas
 
 Isi dari `data-contoh.md`: satu `toko` (Toko Berkah Jaya, `paket` = `uji_coba`), tiga `pengguna` (pemilik, kasir1, pelayan1), dua `pemasok`, daftar awal `kategori` dan `satuan`, lima `barang` dengan stok awal sesuai tabel (setiap stok awal ditulis sebagai satu baris `riwayat_stok` jenis `hitung_ulang` supaya `stok_jual` dan riwayat konsisten), dua `nota_masuk`, dan beberapa `penjualan` contoh. Seeder diberi label "data contoh" dan hanya dijalankan di lingkungan lokal atau demo.
 
+Kata sandi akun contoh dibaca dari `SMITH_DEMO_PASSWORD` lewat `config('smith.demo_password')`, paling sedikit 12 karakter. Di `local` dan `testing` boleh kosong (seeder memakai kata sandi contoh bawaan, `docs/demo.md`); di lingkungan lain wajib, dan bila kosong atau terlalu pendek `DataContohSeeder` berhenti sebelum membuat akun atau data apa pun. Di `production` `DatabaseSeeder` tidak menjalankan data contoh.
+
 ## Keputusan (yang bertanda DIPUTUSKAN sudah final; sisanya masih terbuka, tanyakan ke pengguna, jangan dikarang)
 
 1. **Nama pengguna pekerja. DIPUTUSKAN (saran Claude, disetujui pengguna).** Form masuk tidak diubah. Pemilik mengetik nama pendek (mis. `kasir1`), sistem menyimpan `kasir1.<kode-toko>` supaya unik global dan menampilkannya ke pemilik saat akun dibuat. Pekerja boleh juga masuk dengan nomor HP bila diisi. Alternatif bila nanti merepotkan: tambah kolom kode toko di form masuk.

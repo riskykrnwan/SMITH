@@ -16,4 +16,11 @@ return [
     | kolom toko.paket tetap ada dan tetap diisi. true = kartu tampil lagi untuk toko berpaket uji coba.
     */
     'tampil_paket' => (bool) env('SMITH_TAMPIL_PAKET', false),
+
+    /*
+    | Kata sandi semua akun data contoh (DataContohSeeder). Paling sedikit 12 karakter. Wajib di luar lingkungan
+    | local dan testing: bila kosong atau terlalu pendek, seeder berhenti sebelum membuat data apa pun. Di local dan
+    | testing boleh kosong; seeder lalu memakai kata sandi contoh bawaan (docs/demo.md).
+    */
+    'demo_password' => env('SMITH_DEMO_PASSWORD'),
 ];

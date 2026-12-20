@@ -33,7 +33,14 @@ Demo memakai **data contoh** (Toko Berkah Jaya, Beras, Minyak goreng, dan seteru
 
 ## b. Akun contoh
 
-Kata sandi semua akun: `rahasia123`.
+Kata sandi semua akun diatur lewat `SMITH_DEMO_PASSWORD` di `.env` (paling sedikit 12 karakter), dibaca seeder lewat `config('smith.demo_password')`:
+
+- `APP_ENV=local` atau `testing` dan `SMITH_DEMO_PASSWORD` kosong: kata sandi contoh bawaan `rahasia123` (hanya untuk lokal dan tes).
+- Lingkungan lain (mis. `production`, `demo`): `SMITH_DEMO_PASSWORD` wajib diisi. Bila kosong atau kurang dari 12 karakter, seeder berhenti dengan pesan dan tidak membuat akun atau data apa pun. Kata sandi dari `.env` tidak ditampilkan di layar saat seeding.
+- `SMITH_DEMO_PASSWORD` yang diisi tetapi kurang dari 12 karakter ditolak di lingkungan mana pun, termasuk lokal.
+- Di `production`, `php artisan db:seed` tidak memuat data contoh sama sekali (`DatabaseSeeder` melewatinya).
+
+Setelah mengubah `.env`, jalankan `php artisan config:clear` bila konfigurasi pernah di-cache.
 
 | Peran | Nama pengguna | Mendarat di |
 |---|---|---|

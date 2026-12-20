@@ -35,7 +35,16 @@ use RuntimeException;
  */
 class DataContohSeeder extends Seeder
 {
-    public const KATA_SANDI = 'rahasia123';
+    /** Kata sandi bawaan, hanya bila SMITH_DEMO_PASSWORD kosong di lingkungan local atau testing. */
+    public const KATA_SANDI_LOKAL = 'rahasia123';
+
+    /** Panjang paling sedikit untuk SMITH_DEMO_PASSWORD (config smith.demo_password). */
+    public const PANJANG_MINIMAL = 12;
+
+    /** Lingkungan yang boleh memakai KATA_SANDI_LOKAL bila SMITH_DEMO_PASSWORD kosong. */
+    private const LINGKUNGAN_LOKAL = ['local', 'testing'];
+
+    private string $kataSandi;
 
     /** Penjualan 7 hari (hari ke-6 lalu sampai kemarin), dari data-contoh.md bagian Beranda. */
     private const PENJUALAN_HARI_LALU = [6 => 1_900_000, 5 => 2_100_000, 4 => 2_000_000, 3 => 1_750_000, 2 => 2_450_000, 1 => 2_200_000];
@@ -76,6 +85,8 @@ class DataContohSeeder extends Seeder
 
     public function run(StokService $stok, PesananService $pesananService): void
     {
+        // Diperiksa paling awal: bila kata sandi tidak sah, seeder berhenti sebelum membuat akun atau data apa pun.
+        $this->kataSandi = self::kataSandi();
         $this->stok = $stok;
         $this->pesananService = $pesananService;
         $this->hariIni = Carbon::today();
@@ -99,7 +110,44 @@ class DataContohSeeder extends Seeder
 
         $this->command?->info('Data contoh Toko Berkah Jaya dimuat (bukan data lapangan).');
         $this->command?->line('  Masuk sebagai pemilik.berkah-jaya, kasir1.berkah-jaya, pelayan1.berkah-jaya, atau agen-sembako.berkah-jaya (pemasok)');
-        $this->command?->line('  Kata sandi semua akun contoh: '.self::KATA_SANDI);
+        // Kata sandi dari SMITH_DEMO_PASSWORD tidak ditulis ke layar atau log; hanya kata sandi bawaan lokal yang ditampilkan.
+        $this->command?->line('  Kata sandi semua akun contoh: '.(filled(config('smith.demo_password'))
+            ? 'nilai SMITH_DEMO_PASSWORD di .env'
+            : self::KATA_SANDI_LOKAL));
+    }
+
+    /**
+     * Kata sandi akun contoh dari config smith.demo_password (env SMITH_DEMO_PASSWORD), paling sedikit 12 karakter.
+     * Kosong: KATA_SANDI_LOKAL di local dan testing, selain itu berhenti. Terisi tetapi terlalu pendek: berhenti di
+     * lingkungan mana pun.
+     *
+     * @throws RuntimeException dengan pesan yang menjelaskan cara memperbaikinya
+     */
+    public static function kataSandi(): string
+    {
+        $nilai = (string) config('smith.demo_password');
+        $lingkungan = app()->environment();
+
+        if ($nilai === '') {
+            if (app()->environment(self::LINGKUNGAN_LOKAL)) {
+                return self::KATA_SANDI_LOKAL;
+            }
+
+            throw new RuntimeException(
+                "Data contoh tidak dimuat: SMITH_DEMO_PASSWORD belum diisi di .env (lingkungan {$lingkungan}). "
+                .'Isi dengan kata sandi paling sedikit '.self::PANJANG_MINIMAL.' karakter untuk akun contoh, '
+                .'lalu jalankan php artisan config:clear. Tidak ada akun atau data yang dibuat.'
+            );
+        }
+
+        if (mb_strlen($nilai) < self::PANJANG_MINIMAL) {
+            throw new RuntimeException(
+                'Data contoh tidak dimuat: SMITH_DEMO_PASSWORD terlalu pendek ('.mb_strlen($nilai).' karakter). '
+                .'Pakai paling sedikit '.self::PANJANG_MINIMAL.' karakter. Tidak ada akun atau data yang dibuat.'
+            );
+        }
+
+        return $nilai;
     }
 
     private function buatDataInduk(): void
@@ -124,7 +172,7 @@ class DataContohSeeder extends Seeder
             'toko_id' => $this->toko->id,
             'nama' => $nama,
             'nama_pengguna' => Pengguna::namaPenggunaUntuk($pendek, $this->toko),
-            'kata_sandi' => self::KATA_SANDI,
+            'kata_sandi' => $this->kataSandi,
             'peran' => $peran,
             'jabatan' => $jabatan,
             'status' => 'aktif',
@@ -148,7 +196,7 @@ class DataContohSeeder extends Seeder
             'pemasok_id' => $this->pemasok['agen']->id,
             'nama' => 'Agen Sembako Maju',
             'nama_pengguna' => Pengguna::namaPenggunaUntuk('agen-sembako', $this->toko),
-            'kata_sandi' => self::KATA_SANDI,
+            'kata_sandi' => $this->kataSandi,
             'peran' => Pengguna::PEMASOK,
             'status' => 'aktif',
         ]);
