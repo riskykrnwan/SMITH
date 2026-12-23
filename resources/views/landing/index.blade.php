@@ -297,7 +297,8 @@ Terima kasih.</span>
                             </ul>
                             @if ($ajak === 'Tanya lewat WhatsApp')
                                 @if ($whatsappTim)
-                                    <a href="{{ $whatsappTim }}" target="_blank" rel="noopener noreferrer" class="s-landing-paket__tombol">{{ $ajak }}</a>
+                                    {{-- Teks tombol: "WhatsApp 0812...", nomor tim dari config smith.whatsapp_tim dalam format lokal. --}}
+                                    <a href="{{ $whatsappTim }}" target="_blank" rel="noopener noreferrer" class="s-landing-paket__tombol">WhatsApp {{ \App\Models\Pengguna::normalkanNoHp(config('smith.whatsapp_tim')) }}</a>
                                 @else
                                     <span class="s-landing-paket__tombol s-landing-paket__tombol--mati">Kontak tim menyusul</span>
                                 @endif

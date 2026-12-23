@@ -79,7 +79,7 @@ class LandingTest extends TestCase
     public function test_tanya_lewat_whatsapp_memakai_nomor_tim_dari_konfigurasi(): void
     {
         config(['smith.whatsapp_tim' => '6281200000000']);
-        $this->get('/')->assertSee('href="https://wa.me/6281200000000?text=', false)->assertSeeText('Tanya lewat WhatsApp');
+        $this->get('/')->assertSee('href="https://wa.me/6281200000000?text=', false)->assertSeeText('WhatsApp 081200000000');
 
         // Nomor belum diatur: tidak ada tautan WhatsApp yang dikarang.
         config(['smith.whatsapp_tim' => null]);
