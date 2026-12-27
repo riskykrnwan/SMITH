@@ -13,7 +13,7 @@ Judul "Pesanan online", subjudul "Pesanan pelanggan dari halaman toko. Stok berk
 2. Segmented di atas panel (latar putih, pilihan aktif daun): Baru 2, Diproses 1, Siap 1, Selesai, Dibatalkan. Angka hanya untuk status yang berjalan.
 3. Dua kolom: daftar pesanan (laptop 340px, tablet 300px) dan kartu detail.
    - Kartu daftar: nama pelanggan tebal, badge status di kanan; baris kode dan "Masuk 10.48"; badge cara terima (`truck` Antar, `storefront` Ambil di toko), jumlah barang, total. Kartu terpilih bertepi hijau 2px dan latar `#F4F8F4`.
-   - Di bawah daftar: alamat halaman toko (`smith.id/toko/berkah-jaya`, tidak boleh patah baris).
+   - Di bawah daftar: alamat halaman toko (`warungkita.id/toko/berkah-jaya`, tidak boleh patah baris).
 4. Kartu detail (padding 24px): kode dan waktu, nama pelanggan 20px, badge status; empat bilah langkah Baru, Diproses, Siap, Selesai (bilah aktif hijau); kisi info dua kolom (Pelanggan, Nomor HP, Cara terima dan alamat, Catatan pelanggan) dengan ikon duotone; daftar barang (ikon barang, nama, jumlah x harga, subtotal); total 24px/800 dengan label "Total, dibayar saat diterima"; kotak info "Stok belum berkurang. Saat pesanan ditandai Selesai, pesanan dicatat sebagai penjualan dan stok berkurang otomatis."; tombol: utama mengikuti status (lihat Perilaku), "Hubungi" (`whatsapp-logo`, putih), "Batalkan" (teks merah, tepi netral).
 
 **HP**
@@ -49,5 +49,5 @@ Butir bertanda DIPUTUSKAN sudah disetujui pengguna; sisanya saran yang belum dik
 5. DIPUTUSKAN (disetujui pengguna, 29 November 2026). **Pemeriksaan pesanan baru** tiap 30 detik ke `GET /pesanan/cek` (JSON jumlah Baru dan id terbaru), hanya saat tab terlihat dan pengguna berinteraksi (memuat halaman, mengetuk, mengetik) dalam 30 menit terakhir. Setelah itu pemeriksaan berhenti supaya sesi tetap bisa berakhir; paling lama sesi bertahan 30 + 120 menit sejak interaksi terakhir. Pemeriksaan dicatat sebagai aktivitas untuk lembar "Sesi berakhir". Kabar "Ada pesanan baru" memuat daftar Baru.
 6. **Dialog Batalkan:** "Batalkan pesanan PSN-...?", kolom "Alasan singkat (boleh kosong)" maks 255 karakter, tombol "Batalkan pesanan" dan "Kembali". Alasan tampil di detail pesanan yang dibatalkan, tidak di halaman pelanggan.
 7. **Peringatan stok kurang** saat Tandai selesai memakai dialog "Tetap catat?" seperti Catat jual, dengan kalimat "dipesan" menggantikan "dijual".
-8. **Alamat halaman toko** di bawah daftar dan tombol "Salin tautan toko" memakai alamat sebenarnya dari rute (`/toko/{slug}`), bukan `smith.id`. Bila toko belum menerima pesanan online, catatannya mengatakan begitu.
+8. **Alamat halaman toko** di bawah daftar dan tombol "Salin tautan toko" memakai alamat sebenarnya dari rute (`/toko/{slug}`), bukan `warungkita.id`. Bila toko belum menerima pesanan online, catatannya mengatakan begitu.
 

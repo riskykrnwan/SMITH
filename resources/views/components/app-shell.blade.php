@@ -19,14 +19,14 @@
     // Teks kotak cari mengikuti yang boleh dicari tiap peran (CariService).
     $teksCari = $pengguna->adalahPemilik() ? 'Cari barang, nota, pemasok, pesanan' : 'Cari barang atau pesanan';
     $inisial = mb_strtoupper(mb_substr($pengguna->nama, 0, 1));
-    // Kartu paket disembunyikan sampai fitur langganan dibuat (config smith.tampil_paket, 00-kerangka.md).
-    $ujiCoba = config('smith.tampil_paket') && $pengguna->adalahPemilik() && $pengguna->toko?->paket === 'uji_coba';
+    // Kartu paket disembunyikan sampai fitur langganan dibuat (config warungkita.tampil_paket, 00-kerangka.md).
+    $ujiCoba = config('warungkita.tampil_paket') && $pengguna->adalahPemilik() && $pengguna->toko?->paket === 'uji_coba';
 @endphp
 
 <x-layouts.dasar :judul="$judul" class="s-badan-aplikasi">
     <x-slot:kepala>
         {{-- Pasang keadaan sidebar sebelum halaman digambar supaya tidak berkedip. --}}
-        <script>try { if (localStorage.getItem('smith.menu') === 'ciut') document.documentElement.classList.add('menu-ciut'); } catch (e) {}</script>
+        <script>try { if (localStorage.getItem('warungkita.menu') === 'ciut') document.documentElement.classList.add('menu-ciut'); } catch (e) {}</script>
     </x-slot:kepala>
 
     <a href="#isi-utama" class="s-lewati">Langsung ke isi</a>
@@ -34,9 +34,9 @@
     <div class="s-app">
         <aside id="menu-samping" class="s-samping" aria-label="Menu">
             <div class="s-samping__kepala">
-                <a href="{{ $pengguna->halamanAwal() }}" class="s-logo" aria-label="SMITH, halaman awal">
-                    <img src="{{ asset('aset/logo-smith.svg') }}" alt="" class="s-logo__gambar" width="40" height="40">
-                    <span class="s-logo__teks" aria-hidden="true">SMITH</span>
+                <a href="{{ $pengguna->halamanAwal() }}" class="s-logo" aria-label="WarungKita, halaman awal">
+                    <img src="{{ asset('aset/logo-warungkita.svg') }}" alt="" class="s-logo__gambar" width="40" height="40">
+                    <span class="s-logo__teks" aria-hidden="true">WarungKita</span>
                 </a>
                 <button type="button" class="s-samping__tombol s-samping__ciutkan" data-menu-ciut="ciutkan"
                         aria-controls="menu-samping" aria-expanded="true" aria-label="Ciutkan menu" title="Ciutkan menu">
@@ -55,7 +55,7 @@
             @if ($ujiCoba)
                 <div class="s-promo">
                     <span class="s-promo__kepala">
-                        <span class="s-promo__logo"><img src="{{ asset('aset/logo-smith.svg') }}" alt="" width="28" height="28"></span>
+                        <span class="s-promo__logo"><img src="{{ asset('aset/logo-warungkita.svg') }}" alt="" width="28" height="28"></span>
                         <span class="s-promo__judul">Masa uji coba</span>
                     </span>
                     <span class="s-promo__teks">Semua fitur terbuka sampai uji coba selesai.</span>
@@ -69,9 +69,9 @@
                 <x-button varian="icon" ikon="list" gaya-ikon="bold" class="d-lg-none"
                           data-bs-toggle="offcanvas" data-bs-target="#laci-menu" aria-controls="laci-menu" aria-label="Buka menu" />
 
-                <a href="{{ $pengguna->halamanAwal() }}" class="s-logo s-topbar__logo d-md-none" aria-label="SMITH, halaman awal">
-                    <img src="{{ asset('aset/logo-smith.svg') }}" alt="" class="s-logo__gambar" width="32" height="32">
-                    <span class="s-logo__teks" aria-hidden="true">SMITH</span>
+                <a href="{{ $pengguna->halamanAwal() }}" class="s-logo s-topbar__logo d-md-none" aria-label="WarungKita, halaman awal">
+                    <img src="{{ asset('aset/logo-warungkita.svg') }}" alt="" class="s-logo__gambar" width="32" height="32">
+                    <span class="s-logo__teks" aria-hidden="true">WarungKita</span>
                 </a>
 
                 {{-- Pencarian (cari.js). Tablet dan laptop: kotak di header. HP: panel selebar layar dari tombol kaca pembesar. --}}
@@ -198,8 +198,8 @@
     {{-- Laci menu (HP dan tablet). Perilaku dari Bootstrap Offcanvas: aria-modal, fokus terkunci, Esc, klik di luar. --}}
     <div class="offcanvas offcanvas-start s-laci" id="laci-menu" tabindex="-1" aria-label="Menu">
         <div class="s-laci__kepala">
-            <img src="{{ asset('aset/logo-smith.svg') }}" alt="" class="s-logo__gambar" width="40" height="40">
-            <span class="s-logo__teks" aria-hidden="true">SMITH</span>
+            <img src="{{ asset('aset/logo-warungkita.svg') }}" alt="" class="s-logo__gambar" width="40" height="40">
+            <span class="s-logo__teks" aria-hidden="true">WarungKita</span>
             <x-button varian="icon" ikon="x" gaya-ikon="bold" data-bs-dismiss="offcanvas" aria-label="Tutup menu" />
         </div>
         <nav class="s-laci__nav" aria-label="Menu utama">

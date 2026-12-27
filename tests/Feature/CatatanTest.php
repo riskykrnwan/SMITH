@@ -29,7 +29,7 @@ class CatatanTest extends TestCase
         $this->toko['pemilik']->update(['nama' => 'Pemilik toko']);
 
         $this->menerima = $this->catatan('sop', 'Stok', 'Menerima barang dari pemasok', 'barang-masuk', '2026-12-03', implode("\n", [
-            'Dipakai setiap kali barang datang dari pemasok, supaya sisa stok di SMITH sama dengan barang di rak.',
+            'Dipakai setiap kali barang datang dari pemasok, supaya sisa stok di WarungKita sama dengan barang di rak.',
             '1. Cocokkan nama pemasok dan barang di nota dengan barang yang datang.',
             '2. Hitung jumlah per satuan beli (karton, dus, karung).',
             '3. Buka Barang masuk, salin isi nota.',
@@ -92,7 +92,7 @@ class CatatanTest extends TestCase
                 'ph-question', 'Pembeli minta barang yang tercatat habis', 'Tanya jawab', 'Kasir', 'Diubah 2 Des'], false)
             // Panel baca catatan pertama.
             ->assertSeeText('Ditulis Pemilik toko. Diubah 3 Des 2026.')
-            ->assertSeeText('Dipakai setiap kali barang datang dari pemasok, supaya sisa stok di SMITH sama dengan barang di rak.')
+            ->assertSeeText('Dipakai setiap kali barang datang dari pemasok, supaya sisa stok di WarungKita sama dengan barang di rak.')
             ->assertSeeInOrder(['<li value="1">', 'Cocokkan nama pemasok', '<li value="2">', '<li value="5">', 'Simpan nota kertas'], false)
             ->assertSee('<span>Buka </span><b>Barang masuk</b><span>, salin isi nota.</span>', false)
             ->assertSee('<b>Retur dan penyesuaian</b>', false)

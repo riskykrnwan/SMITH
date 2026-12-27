@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Cookie;
  */
 final class PenandaSesi
 {
-    public const COOKIE = 'smith_pernah_masuk';
+    public const COOKIE = 'warungkita_pernah_masuk';
 
     /** 30 hari. Lebih lama dari itu cukup tampil sebagai halaman Masuk biasa. */
     public const MENIT = 60 * 24 * 30;

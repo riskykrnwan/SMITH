@@ -1,4 +1,4 @@
-# Panduan demo SMITH di localhost
+# Panduan demo WarungKita di localhost
 
 Demo memakai **data contoh** (Toko Berkah Jaya, Beras, Minyak goreng, dan seterusnya). Semua nama, harga, dan nomor di demo adalah contoh, bukan data lapangan.
 
@@ -20,10 +20,10 @@ Demo memakai **data contoh** (Toko Berkah Jaya, Beras, Minyak goreng, dan seteru
    Barang tanpa foto tetap memakai ikon kategori, jadi langkah ini hanya perlu bila Anda mengunggah foto.
 4. **Ubah `.env` untuk demo** (lalu jalankan `php artisan config:clear` bila konfigurasi pernah di-cache):
    ```
-   APP_NAME=SMITH
+   APP_NAME=WarungKita
    APP_DEBUG=false
    ```
-   Biarkan `APP_ENV=local`. Dengan `APP_DEBUG=false` halaman galat tampil sebagai halaman SMITH tanpa detail teknis, dan halaman uji `/_ui` tidak terdaftar. Jangan menyetel `SESSION_SECURE_COOKIE=true` karena demo memakai `http`. Isi `SMITH_WHATSAPP_TIM=62...` bila ingin tombol "Minta dibantu" dan "Tanya lewat WhatsApp" tampil; kosong pun tidak apa-apa.
+   Biarkan `APP_ENV=local`. Dengan `APP_DEBUG=false` halaman galat tampil sebagai halaman WarungKita tanpa detail teknis, dan halaman uji `/_ui` tidak terdaftar. Jangan menyetel `SESSION_SECURE_COOKIE=true` karena demo memakai `http`. Isi `WARUNGKITA_WHATSAPP_TIM=62...` bila ingin tombol "Minta dibantu" dan "Tanya lewat WhatsApp" tampil; kosong pun tidak apa-apa.
 5. **Jalankan server agar bisa dibuka dari HP di Wi-Fi yang sama:**
    ```
    php artisan serve --host=0.0.0.0 --port=8000
@@ -33,11 +33,12 @@ Demo memakai **data contoh** (Toko Berkah Jaya, Beras, Minyak goreng, dan seteru
 
 ## b. Akun contoh
 
-Kata sandi semua akun diatur lewat `SMITH_DEMO_PASSWORD` di `.env` (paling sedikit 12 karakter), dibaca seeder lewat `config('smith.demo_password')`:
+Kata sandi semua akun diatur lewat `WARUNGKITA_DEMO_PASSWORD` di `.env` (paling sedikit 12 karakter), dibaca seeder lewat `config('warungkita.demo_password')`:
 
-- `APP_ENV=local` atau `testing` dan `SMITH_DEMO_PASSWORD` kosong: kata sandi contoh bawaan `rahasia123` (hanya untuk lokal dan tes).
-- Lingkungan lain (mis. `production`, `demo`): `SMITH_DEMO_PASSWORD` wajib diisi. Bila kosong atau kurang dari 12 karakter, seeder berhenti dengan pesan dan tidak membuat akun atau data apa pun. Kata sandi dari `.env` tidak ditampilkan di layar saat seeding.
-- `SMITH_DEMO_PASSWORD` yang diisi tetapi kurang dari 12 karakter ditolak di lingkungan mana pun, termasuk lokal.
+- `APP_ENV=local` atau `testing` dan `WARUNGKITA_DEMO_PASSWORD` kosong: kata sandi contoh bawaan `rahasia123` (hanya untuk lokal dan tes).
+- Lingkungan lain (mis. `production`, `demo`): `WARUNGKITA_DEMO_PASSWORD` wajib diisi. Bila kosong atau kurang dari 12 karakter, seeder berhenti dengan pesan dan tidak membuat akun atau data apa pun. Kata sandi dari `.env` tidak ditampilkan di layar saat seeding.
+- `WARUNGKITA_DEMO_PASSWORD` yang diisi tetapi kurang dari 12 karakter ditolak di lingkungan mana pun, termasuk lokal.
+- Nama env lama `SMITH_DEMO_PASSWORD` (dari sebelum ganti nama) masih dibaca sebagai cadangan bila `WARUNGKITA_DEMO_PASSWORD` tidak ada.
 - Di `production`, `php artisan db:seed` tidak memuat data contoh sama sekali (`DatabaseSeeder` melewatinya).
 
 Setelah mengubah `.env`, jalankan `php artisan config:clear` bila konfigurasi pernah di-cache.
@@ -74,7 +75,7 @@ Bonus: Daftar toko baru dari `/daftar` untuk menunjukkan Panduan awal empat lang
 
 | Layar | Peran | Fitur utama |
 |---|---|---|
-| Halaman depan `/` | Tamu | Penjelasan SMITH, paket (harga menyusul), pertanyaan |
+| Halaman depan `/` | Tamu | Penjelasan WarungKita, paket (harga menyusul), pertanyaan |
 | Masuk, Daftar | Tamu | Masuk dengan nama pengguna atau nomor HP; daftar toko baru |
 | Panduan awal | Pemilik baru | Toko, barang pertama dengan stok awal, akun pekerja, ringkasan |
 | Beranda | Pemilik | Statistik hari ini, pembayaran per metode, grafik, stok menipis, analisis 7 hari |

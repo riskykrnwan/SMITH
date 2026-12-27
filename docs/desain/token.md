@@ -1,4 +1,4 @@
-# Token desain SMITH
+# Token desain WarungKita
 
 Sumber: logo kelompok (hijau, kuning, krem) dan desain di `screenshot/`. Semua nilai di bawah dipakai persis. Jangan menambah warna baru tanpa alasan.
 
@@ -47,7 +47,7 @@ Plus Jakarta Sans, dipasang lokal. Bobot: 400 (isi), 500 (menu), 600 (label), 70
 | Isi dan label | 15px / 400–600 | |
 | Teks kecil, tabel, badge | 14px / 500–700 | |
 | Keterangan | 12–13px | label sumbu grafik |
-| Teks logo "SMITH" | 18px / 800 | letter-spacing 0.06em, warna hijau tua |
+| Teks logo "WarungKita" | 18px / 800 | letter-spacing 0.06em, warna hijau tua |
 
 Teks sekunder dan tersier tetap minimal 14px untuk konten yang harus dibaca.
 
@@ -85,7 +85,7 @@ Ikon lain yang dipakai: `download-simple` (Unduh rekap), `paper-plane-tilt` (Kir
 
 - Ikon barang: `aset/barang-*.svg`, 40x40, di dalam ubin krem berradius 12px (48px di kartu barang, 36px di baris tabel).
 - Ilustrasi: `aset/ilustrasi-*.svg`. Hanya benda dan toko, tanpa manusia.
-- Logo: `aset/logo-smith.svg` (toko dengan kanopi kuning dan hijau). Ini gambar ulang dalam SVG. Ganti dengan berkas logo asli kelompok bila ada.
+- Logo: `aset/logo-warungkita.svg` (toko dengan kanopi kuning dan hijau). Berkas ini **sementara**: isinya sama dengan logo lama SMITH (gambar ulang dalam SVG), dipakai sampai logo asli WarungKita (PNG) dipasang. `aset/logo-smith.svg` disimpan sebagai arsip.
 
 ## Gerak
 

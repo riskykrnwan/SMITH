@@ -135,7 +135,7 @@ class PengaturanTest extends TestCase
                 'Gratis', 'Satu akun, jumlah barang dan rekap dibatasi', 'Toko', 'Semua fitur dan beberapa akun pekerja',
                 'Pendampingan', 'Kami isi data barang dan melatih pekerja', 'Harga diumumkan setelah masa uji coba.'])
             ->assertDontSeeText('Tanya lewat WhatsApp')
-            // Kartu Masa uji coba di sidebar disembunyikan bawaan (tahap 10, config smith.tampil_paket).
+            // Kartu Masa uji coba di sidebar disembunyikan bawaan (tahap 10, config warungkita.tampil_paket).
             ->assertDontSee('href="'.route('pengaturan').'#paket"', false);
     }
 

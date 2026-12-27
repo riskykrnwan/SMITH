@@ -47,9 +47,9 @@
 @else
     <x-layouts.dasar :judul="$judul" class="s-badan-galat">
         <div class="s-galat-tamu">
-            <a href="{{ url('/') }}" class="s-logo s-galat-tamu__logo" aria-label="SMITH, halaman awal">
-                <img src="{{ asset('aset/logo-smith.svg') }}" alt="" class="s-logo__gambar" width="36" height="36">
-                <span class="s-logo__teks" aria-hidden="true">SMITH</span>
+            <a href="{{ url('/') }}" class="s-logo s-galat-tamu__logo" aria-label="WarungKita, halaman awal">
+                <img src="{{ asset('aset/logo-warungkita.svg') }}" alt="" class="s-logo__gambar" width="36" height="36">
+                <span class="s-logo__teks" aria-hidden="true">WarungKita</span>
             </a>
             <main id="isi-utama" class="s-kartu s-kartu--besar s-galat">
                 <span @class(['s-galat__ubin', 's-galat__ubin--netral' => $nada === 'netral']) aria-hidden="true"><i class="ph-duotone ph-{{ $ikon }}"></i></span>

@@ -1,6 +1,6 @@
 {{--
     Langkah 2: Isi barang pertama. "Isi sendiri" memakai aturan Tambah barang (Data barang) ditambah sisa sekarang
-    sebagai stok awal; "Minta dibantu" hanya tautan WhatsApp ke tim SMITH (database.md, tanpa tabel).
+    sebagai stok awal; "Minta dibantu" hanya tautan WhatsApp ke tim WarungKita (database.md, tanpa tabel).
     Pilihan cara mengisi hanya mengganti tampilan (CSS :has), tidak dikirim ke server.
 --}}
 @php

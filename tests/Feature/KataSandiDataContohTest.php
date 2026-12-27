@@ -15,7 +15,7 @@ use RuntimeException;
 use Tests\TestCase;
 
 /**
- * Kata sandi akun data contoh dari SMITH_DEMO_PASSWORD (config smith.demo_password), paling sedikit 12 karakter.
+ * Kata sandi akun data contoh dari WARUNGKITA_DEMO_PASSWORD (config warungkita.demo_password), paling sedikit 12 karakter.
  * Di luar local dan testing wajib diisi; bila tidak sah, seeder berhenti sebelum membuat data apa pun.
  */
 class KataSandiDataContohTest extends TestCase
@@ -27,7 +27,7 @@ class KataSandiDataContohTest extends TestCase
     private function lingkungan(string $nama, ?string $sandi): void
     {
         $this->app['env'] = $nama;
-        config(['smith.demo_password' => $sandi]);
+        config(['warungkita.demo_password' => $sandi]);
     }
 
     private function seedContoh(): string
@@ -53,7 +53,7 @@ class KataSandiDataContohTest extends TestCase
                 $this->seedContoh();
                 $this->fail('Seeder seharusnya berhenti.');
             } catch (RuntimeException $e) {
-                $this->assertStringStartsWith('Data contoh tidak dimuat: SMITH_DEMO_PASSWORD belum diisi di .env (lingkungan production).', $e->getMessage());
+                $this->assertStringStartsWith('Data contoh tidak dimuat: WARUNGKITA_DEMO_PASSWORD belum diisi di .env (lingkungan production).', $e->getMessage());
                 $this->assertStringContainsString('Tidak ada akun atau data yang dibuat.', $e->getMessage());
             }
 
@@ -70,7 +70,7 @@ class KataSandiDataContohTest extends TestCase
                 $this->seedContoh();
                 $this->fail("Seeder seharusnya berhenti di {$nama}.");
             } catch (RuntimeException $e) {
-                $this->assertSame('Data contoh tidak dimuat: SMITH_DEMO_PASSWORD terlalu pendek (11 karakter). '
+                $this->assertSame('Data contoh tidak dimuat: WARUNGKITA_DEMO_PASSWORD terlalu pendek (11 karakter). '
                     .'Pakai paling sedikit 12 karakter. Tidak ada akun atau data yang dibuat.', $e->getMessage());
             }
 
@@ -90,7 +90,7 @@ class KataSandiDataContohTest extends TestCase
             $this->assertFalse(Hash::check(DataContohSeeder::KATA_SANDI_LOKAL, $akun->kata_sandi), $akun->nama_pengguna);
         }
         $this->assertStringNotContainsString(self::SANDI_SAH, $keluaran);
-        $this->assertStringContainsString('nilai SMITH_DEMO_PASSWORD di .env', $keluaran);
+        $this->assertStringContainsString('nilai WARUNGKITA_DEMO_PASSWORD di .env', $keluaran);
 
         // Masuk diuji di lingkungan testing (pemeriksaan CSRF hanya dilewati di sana); data tetap dari seed production.
         $this->app['env'] = 'testing';
@@ -141,6 +141,34 @@ class KataSandiDataContohTest extends TestCase
             Artisan::call('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true]);
         } finally {
             $this->assertTanpaData();
+        }
+    }
+
+    public function test_nama_env_lama_smith_demo_password_masih_dibaca_sebagai_cadangan(): void
+    {
+        $atur = function (string $nama, ?string $nilai): void {
+            if ($nilai === null) {
+                putenv($nama);
+                unset($_ENV[$nama], $_SERVER[$nama]);
+            } else {
+                putenv("{$nama}={$nilai}");
+                $_ENV[$nama] = $_SERVER[$nama] = $nilai;
+            }
+        };
+        $semula = ['WARUNGKITA_DEMO_PASSWORD' => $_SERVER['WARUNGKITA_DEMO_PASSWORD'] ?? null, 'SMITH_DEMO_PASSWORD' => $_SERVER['SMITH_DEMO_PASSWORD'] ?? null];
+
+        try {
+            $atur('WARUNGKITA_DEMO_PASSWORD', null);
+            $atur('SMITH_DEMO_PASSWORD', 'sandi-nama-lama-2026');
+            $this->assertSame('sandi-nama-lama-2026', (require config_path('warungkita.php'))['demo_password']);
+
+            // Nama baru menang bila keduanya ada.
+            $atur('WARUNGKITA_DEMO_PASSWORD', self::SANDI_SAH);
+            $this->assertSame(self::SANDI_SAH, (require config_path('warungkita.php'))['demo_password']);
+        } finally {
+            foreach ($semula as $nama => $nilai) {
+                $atur($nama, $nilai);
+            }
         }
     }
 }

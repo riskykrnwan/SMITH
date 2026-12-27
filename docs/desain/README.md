@@ -1,6 +1,6 @@
-# Paket desain SMITH
+# Paket desain WarungKita
 
-Acuan desain untuk membangun SMITH di Laravel. Dibuat dari desain responsif satu web (HP, tablet, laptop) dengan dua peran, pemilik dan pekerja. Peran ketiga, pemasok, ditambahkan 2 Desember 2026 tanpa desain visual (`layar/pemasok-masuk.md`).
+Acuan desain untuk membangun WarungKita di Laravel. Dibuat dari desain responsif satu web (HP, tablet, laptop) dengan dua peran, pemilik dan pekerja. Peran ketiga, pemasok, ditambahkan 2 Desember 2026 tanpa desain visual (`layar/pemasok-masuk.md`).
 
 Mulai dari `../../CLAUDE.md` di root repositori, lalu `urutan-kerja.md`.
 
@@ -58,6 +58,6 @@ Mulai dari `../../CLAUDE.md` di root repositori, lalu `urutan-kerja.md`.
 
 - **Data contoh.** Nama toko, barang, harga, dan angka di desain adalah data contoh, bukan data lapangan. Jangan menyajikannya sebagai data nyata.
 - **Saran dan desain.** Di spesifikasi, bagian berjudul atau berawalan "saran" adalah usulan implementasi yang tidak digambar di desain. Selebihnya mengikuti desain. Bila ragu, screenshot menang.
-- **Logo.** `aset/logo-smith.svg` adalah gambar ulang dalam SVG dari logo kelompok. Ganti dengan berkas logo asli bila ada.
+- **Logo.** `aset/logo-warungkita.svg` untuk sementara sama dengan logo lama SMITH (gambar ulang dalam SVG), sampai logo asli WarungKita (PNG) dipasang. `aset/logo-smith.svg` disimpan sebagai arsip.
 - **Hal yang belum digambar di desain:** keadaan hover dan fokus tombol, dialog "Impor dari Excel", form tambah/ubah pemasok, form tambah akun pekerja, keadaan galat, keadaan kosong selain panel pesanan. Bangun dengan token dan komponen yang ada.
 - **Cacat yang diketahui di desain:** tabel Akun pekerja di `PengaturanHP.png` terpotong; truk pemasok di hero `LandingHP` terpotong; nota contoh di Barang masuk menaruh air mineral di bawah pemasok yang salah; sapaan "Selamat pagi" di Beranda tetap, tidak mengikuti jam.

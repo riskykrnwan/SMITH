@@ -1,4 +1,4 @@
-# Database SMITH
+# Database WarungKita
 
 Rancangan database untuk Laravel + MySQL. 18 tabel (15 awal, ditambah `kiriman`, `item_kiriman`, dan `pemberitahuan` pada 2 Desember 2026). Sumber ERD: `database/erd.svg` (dan `erd.png`). Bentuk lain dari skema yang sama: `database/smith.dbml` (tempel ke dbdiagram.io) dan diagram Mermaid di bawah. **Catatan 2 Desember 2026:** `erd.svg` dan `erd.png` belum memuat `pengguna.pemasok_id` dan `pemasok.jadwal_kirim` (peran pemasok); `smith.dbml`, Mermaid, dan tabel di bawah sudah. Buat ulang gambarnya dari `smith.dbml`. Gambar itu juga belum memuat `kiriman`, `item_kiriman`, `pemberitahuan`, `pemasok.kabari_otomatis`, dan `barang.status_diberitahukan` (kiriman dari pemasok dan pemberitahuan stok, 2 Desember 2026).
 
@@ -6,7 +6,7 @@ Aturan baca: bagian **"saran"** dan **"keputusan terbuka"** tidak digambar di de
 
 ## ERD
 
-![ERD SMITH](database/erd.png)
+![ERD WarungKita](database/erd.png)
 
 `erd.svg` dan `erd.png` diperbarui tahap 9 untuk kolom `toko.panduan_selesai_pada` (SVG disunting langsung, PNG dirender dengan Playwright dan font Plus Jakarta Sans lokal).
 
@@ -699,7 +699,7 @@ Layar baru (halaman toko publik, Pesanan masuk, Catatan toko) berasal dari tugas
 
 Isi dari `data-contoh.md`: satu `toko` (Toko Berkah Jaya, `paket` = `uji_coba`), tiga `pengguna` (pemilik, kasir1, pelayan1), dua `pemasok`, daftar awal `kategori` dan `satuan`, lima `barang` dengan stok awal sesuai tabel (setiap stok awal ditulis sebagai satu baris `riwayat_stok` jenis `hitung_ulang` supaya `stok_jual` dan riwayat konsisten), dua `nota_masuk`, dan beberapa `penjualan` contoh. Seeder diberi label "data contoh" dan hanya dijalankan di lingkungan lokal atau demo.
 
-Kata sandi akun contoh dibaca dari `SMITH_DEMO_PASSWORD` lewat `config('smith.demo_password')`, paling sedikit 12 karakter. Di `local` dan `testing` boleh kosong (seeder memakai kata sandi contoh bawaan, `docs/demo.md`); di lingkungan lain wajib, dan bila kosong atau terlalu pendek `DataContohSeeder` berhenti sebelum membuat akun atau data apa pun. Di `production` `DatabaseSeeder` tidak menjalankan data contoh.
+Kata sandi akun contoh dibaca dari `WARUNGKITA_DEMO_PASSWORD` lewat `config('warungkita.demo_password')`, paling sedikit 12 karakter. Di `local` dan `testing` boleh kosong (seeder memakai kata sandi contoh bawaan, `docs/demo.md`); di lingkungan lain wajib, dan bila kosong atau terlalu pendek `DataContohSeeder` berhenti sebelum membuat akun atau data apa pun. Di `production` `DatabaseSeeder` tidak menjalankan data contoh.
 
 ## Keputusan (yang bertanda DIPUTUSKAN sudah final; sisanya masih terbuka, tanyakan ke pengguna, jangan dikarang)
 

@@ -34,7 +34,7 @@
         ['teks-angka-besar', 'Rp2.450.000', 'Angka statistik besar', '30px / 800'],
         ['teks-angka-rekap', 'Rp1.986.000', 'Angka rekap', '28px / 800'],
         ['teks-total', 'Rp46.000', 'Total di panel pesanan', '26px / 800'],
-        ['teks-logo', 'SMITH', 'Teks logo', '18px / 800, spasi 0.06em'],
+        ['teks-logo', 'WarungKita', 'Teks logo', '18px / 800, spasi 0.06em'],
         ['teks-judul-kartu', 'Stok menipis', 'Judul kartu', '17px / 700'],
         ['teks-label', 'Dijual per', 'Label', '15px / 600'],
         ['teks-isi', 'Dihitung otomatis dari penjualan, barang masuk, dan penyesuaian.', 'Isi', '15px / 400'],
@@ -87,7 +87,7 @@
     <main class="ui-uji">
         <header class="ui-uji__kepala">
             <h1>Halaman uji tampilan</h1>
-            <p class="teks-sekunder mt-1 mb-0">Token dan komponen dasar SMITH. Halaman ini hanya ada di lingkungan lokal. Nama barang, angka, dan pemasok di sini adalah data contoh.</p>
+            <p class="teks-sekunder mt-1 mb-0">Token dan komponen dasar WarungKita. Halaman ini hanya ada di lingkungan lokal. Nama barang, angka, dan pemasok di sini adalah data contoh.</p>
         </header>
 
         <section class="ui-uji__kartu" aria-labelledby="judul-palet">

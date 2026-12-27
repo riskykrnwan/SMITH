@@ -72,6 +72,21 @@
   }
 }
 
+// HP: nama "WarungKita" lebih panjang dari nama lama, jadi di header teksnya 18px (token teks logo), dan di layar
+// sempit hanya gambar logo yang tampil (seperti top bar aplikasi di bawah 360px). Tautan tetap punya aria-label.
+@include media-breakpoint-down(md) {
+  .s-landing-atas .s-landing-merek {
+    font-size: 18px;
+  }
+}
+
+// Juga di tablet sempit (700–819px), tempat tautan navigasi dan dua tombol sudah memenuhi baris.
+@media (max-width: 429.98px), (min-width: 700px) and (max-width: 819.98px) {
+  .s-landing-atas .s-landing-merek span {
+    display: none;
+  }
+}
+
 // ---------------------------------------------------------------- Header
 .s-landing-atas {
   &__isi {
@@ -79,6 +94,10 @@
     align-items: center;
     gap: 36px;
     height: 76px;
+
+    @include media-breakpoint-down(md) {
+      gap: 12px;
+    }
   }
 
   &__nav {

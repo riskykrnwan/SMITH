@@ -1,5 +1,5 @@
 {{--
-    Badge status SMITH. Varian: ok, warn, bad, netral.
+    Badge status WarungKita. Varian: ok, warn, bad, netral.
     Contoh:
         <x-badge varian="warn">Menipis</x-badge>
         <x-badge varian="ok" :titik="false">+6%</x-badge>

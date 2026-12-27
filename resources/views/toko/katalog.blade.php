@@ -68,7 +68,7 @@
             @endif
 
             <p class="s-toko__catatan">
-                Barang yang habis tidak ditampilkan. Halaman ini dibuat dengan SMITH.
+                Barang yang habis tidak ditampilkan. Halaman ini dibuat dengan WarungKita.
                 <a href="{{ route('toko.cek', $toko) }}">Sudah memesan? Cek pesanan</a>
             </p>
         </div>

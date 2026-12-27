@@ -1,4 +1,4 @@
-# Keamanan SMITH (tugas MIS 8)
+# Keamanan WarungKita (tugas MIS 8)
 
 Kebijakan, risiko, dan kontrol yang **wajib diimplementasikan**, bukan hanya ditulis di laporan. Tampilan yang berkaitan ada di `layar/keamanan.md`.
 
@@ -86,7 +86,7 @@ Catatan: `APP_DEBUG` harus `false` di server sungguhan. Selama `true` (lokal), g
 | 8 | Kiriman pemasok disalahgunakan: pemasok mengirim barang pemasok lain atau ke toko lain, stok bertambah dua kali karena klik ganda, pekerja mengubah harga beli, atau isi pemberitahuan (harga, stok) terbaca orang lain | Stok dan nilai barang masuk salah, harga beli bocor | Barang dan toko dari akun di server, kunci baris dan status sekali jalan, harga hanya pemilik dan tidak terkirim ke peramban pekerja, pemberitahuan per penerima dengan `toko_id` |
 | 6 | Data hilang karena server rusak atau salah hapus | Riwayat penjualan dan stok hilang | Soft delete, pembatalan tanpa hapus, cadangan harian `mysqldump` (saran, saat hosting) |
 
-## Kebijakan keamanan penggunaan SMITH
+## Kebijakan keamanan penggunaan WarungKita
 
 Kebijakan ini ditampilkan di aplikasi (saran: halaman `/kebijakan`, tautan di layar Masuk dan Pengaturan) dan dipakai di laporan.
 

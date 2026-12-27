@@ -1,4 +1,4 @@
-# Pemetaan tugas MIS 8 sampai 12 ke SMITH
+# Pemetaan tugas MIS 8 sampai 12 ke WarungKita
 
 Ringkasan untuk laporan dan untuk memastikan semua syarat ada di aplikasi. Angka di bawah adalah **data contoh** (lihat `data-contoh.md`), bukan data lapangan.
 
@@ -55,7 +55,7 @@ Contoh satu transaksi memengaruhi data lain: kasir1 menyimpan penjualan minyak g
 - **Pengguna eksternal:** pelanggan toko (warga sekitar, pelanggan langganan) tanpa akun.
 - **Alur:** pelanggan buka tautan dari WhatsApp → pilih barang → isi nama, nomor HP, cara terima → kirim → dapat kode pesanan → pesanan muncul di menu Pesanan online (Baru) dengan lencana → pekerja atau pemilik Proses → Siap → pelanggan mengambil atau diantar dan membayar → Tandai selesai → otomatis jadi penjualan dan stok berkurang → pelanggan melihat status dengan kode + nomor HP. Bisa dibatalkan sebelum Selesai.
 - **Integrasi:** `pesanan` dan `item_pesanan` di database utama; saat Selesai menulis `penjualan`, `item_penjualan`, `riwayat_stok` lewat `StokService`. Muncul di Beranda (kartu Pesanan online, kolom Sumber), Rekap, dan Riwayat.
-- **Manfaat dan model bisnis:** toko menerima pesanan di luar jam ramai tanpa salah catat dari chat; barang habis otomatis tidak tampil. Untuk SMITH sebagai SaaS, pesanan online cocok menjadi fitur paket berbayar ("Toko"); harga dan batas paket belum ditentukan (Keputusan 10 di `database.md`), jangan mengarang angkanya.
+- **Manfaat dan model bisnis:** toko menerima pesanan di luar jam ramai tanpa salah catat dari chat; barang habis otomatis tidak tampil. Untuk WarungKita sebagai SaaS, pesanan online cocok menjadi fitur paket berbayar ("Toko"); harga dan batas paket belum ditentukan (Keputusan 10 di `database.md`), jangan mengarang angkanya.
 
 ## Tugas 11: pengetahuan (Catatan toko)
 

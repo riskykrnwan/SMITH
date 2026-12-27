@@ -35,13 +35,13 @@ use RuntimeException;
  */
 class DataContohSeeder extends Seeder
 {
-    /** Kata sandi bawaan, hanya bila SMITH_DEMO_PASSWORD kosong di lingkungan local atau testing. */
+    /** Kata sandi bawaan, hanya bila WARUNGKITA_DEMO_PASSWORD kosong di lingkungan local atau testing. */
     public const KATA_SANDI_LOKAL = 'rahasia123';
 
-    /** Panjang paling sedikit untuk SMITH_DEMO_PASSWORD (config smith.demo_password). */
+    /** Panjang paling sedikit untuk WARUNGKITA_DEMO_PASSWORD (config warungkita.demo_password). */
     public const PANJANG_MINIMAL = 12;
 
-    /** Lingkungan yang boleh memakai KATA_SANDI_LOKAL bila SMITH_DEMO_PASSWORD kosong. */
+    /** Lingkungan yang boleh memakai KATA_SANDI_LOKAL bila WARUNGKITA_DEMO_PASSWORD kosong. */
     private const LINGKUNGAN_LOKAL = ['local', 'testing'];
 
     private string $kataSandi;
@@ -110,14 +110,14 @@ class DataContohSeeder extends Seeder
 
         $this->command?->info('Data contoh Toko Berkah Jaya dimuat (bukan data lapangan).');
         $this->command?->line('  Masuk sebagai pemilik.berkah-jaya, kasir1.berkah-jaya, pelayan1.berkah-jaya, atau agen-sembako.berkah-jaya (pemasok)');
-        // Kata sandi dari SMITH_DEMO_PASSWORD tidak ditulis ke layar atau log; hanya kata sandi bawaan lokal yang ditampilkan.
-        $this->command?->line('  Kata sandi semua akun contoh: '.(filled(config('smith.demo_password'))
-            ? 'nilai SMITH_DEMO_PASSWORD di .env'
+        // Kata sandi dari WARUNGKITA_DEMO_PASSWORD tidak ditulis ke layar atau log; hanya kata sandi bawaan lokal yang ditampilkan.
+        $this->command?->line('  Kata sandi semua akun contoh: '.(filled(config('warungkita.demo_password'))
+            ? 'nilai WARUNGKITA_DEMO_PASSWORD di .env'
             : self::KATA_SANDI_LOKAL));
     }
 
     /**
-     * Kata sandi akun contoh dari config smith.demo_password (env SMITH_DEMO_PASSWORD), paling sedikit 12 karakter.
+     * Kata sandi akun contoh dari config warungkita.demo_password (env WARUNGKITA_DEMO_PASSWORD), paling sedikit 12 karakter.
      * Kosong: KATA_SANDI_LOKAL di local dan testing, selain itu berhenti. Terisi tetapi terlalu pendek: berhenti di
      * lingkungan mana pun.
      *
@@ -125,7 +125,7 @@ class DataContohSeeder extends Seeder
      */
     public static function kataSandi(): string
     {
-        $nilai = (string) config('smith.demo_password');
+        $nilai = (string) config('warungkita.demo_password');
         $lingkungan = app()->environment();
 
         if ($nilai === '') {
@@ -134,7 +134,7 @@ class DataContohSeeder extends Seeder
             }
 
             throw new RuntimeException(
-                "Data contoh tidak dimuat: SMITH_DEMO_PASSWORD belum diisi di .env (lingkungan {$lingkungan}). "
+                "Data contoh tidak dimuat: WARUNGKITA_DEMO_PASSWORD belum diisi di .env (lingkungan {$lingkungan}). "
                 .'Isi dengan kata sandi paling sedikit '.self::PANJANG_MINIMAL.' karakter untuk akun contoh, '
                 .'lalu jalankan php artisan config:clear. Tidak ada akun atau data yang dibuat.'
             );
@@ -142,7 +142,7 @@ class DataContohSeeder extends Seeder
 
         if (mb_strlen($nilai) < self::PANJANG_MINIMAL) {
             throw new RuntimeException(
-                'Data contoh tidak dimuat: SMITH_DEMO_PASSWORD terlalu pendek ('.mb_strlen($nilai).' karakter). '
+                'Data contoh tidak dimuat: WARUNGKITA_DEMO_PASSWORD terlalu pendek ('.mb_strlen($nilai).' karakter). '
                 .'Pakai paling sedikit '.self::PANJANG_MINIMAL.' karakter. Tidak ada akun atau data yang dibuat.'
             );
         }
@@ -538,7 +538,7 @@ class DataContohSeeder extends Seeder
     {
         $catatan = [
             ['sop', 'Stok', 'Menerima barang dari pemasok', 'barang-masuk', 4, implode("\n", [
-                'Dipakai setiap kali barang datang dari pemasok, supaya sisa stok di SMITH sama dengan barang di rak.',
+                'Dipakai setiap kali barang datang dari pemasok, supaya sisa stok di WarungKita sama dengan barang di rak.',
                 '1. Cocokkan nama pemasok dan barang di nota dengan barang yang datang.',
                 '2. Hitung jumlah per satuan beli (karton, dus, karung). Pisahkan barang yang rusak atau bocor.',
                 '3. Buka Barang masuk, salin isi nota. Stok bertambah otomatis dalam satuan jual.',
